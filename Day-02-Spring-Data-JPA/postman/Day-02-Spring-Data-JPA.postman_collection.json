@@ -1,0 +1,157 @@
+{
+  "info": {
+    "_postman_id": "8f5e8a33-38a2-4f87-ae34-f4d8a2d0ce02",
+    "name": "Day-02-Spring-Data-JPA",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "studentId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET All Students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/students"
+      }
+    },
+    {
+      "name": "GET Student by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/students/{{studentId}}"
+      }
+    },
+    {
+      "name": "POST Create Student 1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response = pm.response.json();",
+              "if (response.studentId) { pm.collectionVariables.set('studentId', response.studentId); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Sai Manikanta\",\n  \"department\": \"Computer Science\",\n  \"email\": \"saimanikanta@example.com\",\n  \"marks\": 85.5\n}",
+          "options": {"raw": {"language": "json"}}
+        },
+        "url": "{{baseUrl}}/students"
+      }
+    },
+    {
+      "name": "POST Create Student 2",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response = pm.response.json();",
+              "if (response.studentId) { pm.collectionVariables.set('studentId', response.studentId); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Anusha Reddy\",\n  \"department\": \"Electronics\",\n  \"email\": \"anusha@example.com\",\n  \"marks\": 72\n}",
+          "options": {"raw": {"language": "json"}}
+        },
+        "url": "{{baseUrl}}/students"
+      }
+    },
+    {
+      "name": "POST Create Student 3",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response = pm.response.json();",
+              "if (response.studentId) { pm.collectionVariables.set('studentId', response.studentId); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Rahul Kumar\",\n  \"department\": \"Mechanical\",\n  \"email\": \"rahul@example.com\",\n  \"marks\": 91\n}",
+          "options": {"raw": {"language": "json"}}
+        },
+        "url": "{{baseUrl}}/students"
+      }
+    },
+    {
+      "name": "PUT Update Student",
+      "request": {
+        "method": "PUT",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Sai Manikanta Updated\",\n  \"department\": \"Computer Science\",\n  \"email\": \"saimanikanta.updated@example.com\",\n  \"marks\": 88\n}",
+          "options": {"raw": {"language": "json"}}
+        },
+        "url": "{{baseUrl}}/students/{{studentId}}"
+      }
+    },
+    {
+      "name": "DELETE Student",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/students/{{studentId}}"
+      }
+    },
+    {
+      "name": "GET Students by Department",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/students/department/Computer Science"
+      }
+    },
+    {
+      "name": "GET Students by Name",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/students/name/Sai Manikanta"
+      }
+    },
+    {
+      "name": "GET Students with Marks Greater Than",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/students/marks/80"
+      }
+    }
+  ]
+}
