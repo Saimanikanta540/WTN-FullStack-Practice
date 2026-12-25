@@ -1,0 +1,546 @@
+{
+  "collection": "WTN Day 09 | Eureka and OpenFeign",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 30,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 31,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 30,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 30,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 30,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 52,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 30,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "timings": {
+    "responseAverage": 179.1,
+    "responseMin": 3,
+    "responseMax": 2833,
+    "responseSd": 528.8597388091983,
+    "dnsAverage": 0,
+    "dnsMin": 0,
+    "dnsMax": 0,
+    "dnsSd": 0,
+    "firstByteAverage": 0,
+    "firstByteMin": 0,
+    "firstByteMax": 0,
+    "firstByteSd": 0,
+    "started": 1798214801113,
+    "completed": 1798214809198
+  },
+  "executions": [
+    {
+      "name": "Get Eureka registry",
+      "method": "GET",
+      "url": "http://localhost:8761/eureka/apps",
+      "status": 200,
+      "responseTimeMs": 34,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "All three services registered",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Verify STUDENT-SERVICE registered",
+      "method": "GET",
+      "url": "http://localhost:8761/eureka/apps/STUDENT-SERVICE",
+      "status": 200,
+      "responseTimeMs": 21,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "STUDENT-SERVICE registered and UP",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Verify COURSE-SERVICE registered",
+      "method": "GET",
+      "url": "http://localhost:8761/eureka/apps/COURSE-SERVICE",
+      "status": 200,
+      "responseTimeMs": 19,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "COURSE-SERVICE registered and UP",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Verify MARKS-SERVICE registered",
+      "method": "GET",
+      "url": "http://localhost:8761/eureka/apps/MARKS-SERVICE",
+      "status": 200,
+      "responseTimeMs": 13,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "MARKS-SERVICE registered and UP",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Create student",
+      "method": "POST",
+      "url": "http://localhost:8081/students",
+      "status": 201,
+      "responseTimeMs": 2833,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Generated studentId",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get all students",
+      "method": "GET",
+      "url": "http://localhost:8081/students",
+      "status": 200,
+      "responseTimeMs": 45,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get student by ID",
+      "method": "GET",
+      "url": "http://localhost:8081/students/19",
+      "status": 200,
+      "responseTimeMs": 16,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Has X-Service-Instance header",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Update student",
+      "method": "PUT",
+      "url": "http://localhost:8081/students/19",
+      "status": 200,
+      "responseTimeMs": 57,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Updated department AI",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Create course",
+      "method": "POST",
+      "url": "http://localhost:8082/courses",
+      "status": 201,
+      "responseTimeMs": 960,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Generated courseId",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get all courses",
+      "method": "GET",
+      "url": "http://localhost:8082/courses",
+      "status": 200,
+      "responseTimeMs": 63,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get course by ID",
+      "method": "GET",
+      "url": "http://localhost:8082/courses/2",
+      "status": 200,
+      "responseTimeMs": 15,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Update course",
+      "method": "PUT",
+      "url": "http://localhost:8082/courses/2",
+      "status": 200,
+      "responseTimeMs": 68,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Updated description",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Create marks with remote validation",
+      "method": "POST",
+      "url": "http://localhost:8083/marks",
+      "status": 201,
+      "responseTimeMs": 531,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Generated marksId",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get all marks",
+      "method": "GET",
+      "url": "http://localhost:8083/marks",
+      "status": 200,
+      "responseTimeMs": 138,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get marks by ID",
+      "method": "GET",
+      "url": "http://localhost:8083/marks/2",
+      "status": 200,
+      "responseTimeMs": 20,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Update marks with remote validation",
+      "method": "PUT",
+      "url": "http://localhost:8083/marks/2",
+      "status": 200,
+      "responseTimeMs": 34,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Updated marks 93",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get aggregated marks details",
+      "method": "GET",
+      "url": "http://localhost:8083/marks/2/details",
+      "status": 200,
+      "responseTimeMs": 29,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Aggregated marks, student, and course",
+          "passed": true
+        },
+        {
+          "name": "Resolved via LoadBalancer instance header",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get marks by studentId",
+      "method": "GET",
+      "url": "http://localhost:8083/marks/student/19",
+      "status": 200,
+      "responseTimeMs": 286,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Contains marksId",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get marks by courseId",
+      "method": "GET",
+      "url": "http://localhost:8083/marks/course/2",
+      "status": 200,
+      "responseTimeMs": 20,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Contains marksId",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Check STUDENT-SERVICE instances in Eureka",
+      "method": "GET",
+      "url": "http://localhost:8761/eureka/apps/STUDENT-SERVICE",
+      "status": 200,
+      "responseTimeMs": 3,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "STUDENT-SERVICE registered and UP",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Call details via service discovery",
+      "method": "GET",
+      "url": "http://localhost:8083/marks/2/details",
+      "status": 200,
+      "responseTimeMs": 25,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Has X-Student-Service-Instance header",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject nonexistent remote studentId",
+      "method": "POST",
+      "url": "http://localhost:8083/marks",
+      "status": 404,
+      "responseTimeMs": 30,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Student not found message",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject nonexistent remote courseId",
+      "method": "POST",
+      "url": "http://localhost:8083/marks",
+      "status": 404,
+      "responseTimeMs": 25,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Course not found message",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject marks above 100",
+      "method": "POST",
+      "url": "http://localhost:8083/marks",
+      "status": 400,
+      "responseTimeMs": 14,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Validation fieldErrors marks",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject negative marks",
+      "method": "POST",
+      "url": "http://localhost:8083/marks",
+      "status": 400,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Validation fieldErrors marks",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject malformed JSON",
+      "method": "POST",
+      "url": "http://localhost:8083/marks",
+      "status": 400,
+      "responseTimeMs": 6,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Malformed JSON message",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get nonexistent marks record",
+      "method": "GET",
+      "url": "http://localhost:8083/marks/999999",
+      "status": 404,
+      "responseTimeMs": 8,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Cleanup: delete temporary marks",
+      "method": "DELETE",
+      "url": "http://localhost:8083/marks/2",
+      "status": 204,
+      "responseTimeMs": 20,
+      "assertions": [
+        {
+          "name": "HTTP 204",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Cleanup: delete temporary student",
+      "method": "DELETE",
+      "url": "http://localhost:8081/students/19",
+      "status": 204,
+      "responseTimeMs": 17,
+      "assertions": [
+        {
+          "name": "HTTP 204",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Cleanup: delete temporary course",
+      "method": "DELETE",
+      "url": "http://localhost:8082/courses/2",
+      "status": 204,
+      "responseTimeMs": 19,
+      "assertions": [
+        {
+          "name": "HTTP 204",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

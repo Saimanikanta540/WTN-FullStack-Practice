@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="WTN Day 09 | Eureka and OpenFeign" tests="30" time="5.373">
+  <testsuite name="Eureka Discovery Server / Get Eureka registry" id="72b46f06-e041-4c97-9342-1a68d3132bad" timestamp="2026-12-25T16:06:41.113Z" tests="2" failures="0" errors="0" time="0.034">
+    <testcase name="HTTP 200" time="0.034" classname="EurekaDiscoveryServerGetEurekaRegistry"/>
+    <testcase name="All three services registered" time="0.034" classname="EurekaDiscoveryServerGetEurekaRegistry"/>
+  </testsuite>
+  <testsuite name="Eureka Discovery Server / Verify STUDENT-SERVICE registered" id="8a087071-2802-40af-9d74-cb8405441551" timestamp="2026-12-25T16:06:41.113Z" tests="2" failures="0" errors="0" time="0.021">
+    <testcase name="HTTP 200" time="0.021" classname="EurekaDiscoveryServerVerifyStudentServiceRegistered"/>
+    <testcase name="STUDENT-SERVICE registered and UP" time="0.021" classname="EurekaDiscoveryServerVerifyStudentServiceRegistered"/>
+  </testsuite>
+  <testsuite name="Eureka Discovery Server / Verify COURSE-SERVICE registered" id="167a2722-7032-4d00-98b9-3ff1a110719f" timestamp="2026-12-25T16:06:41.113Z" tests="2" failures="0" errors="0" time="0.019">
+    <testcase name="HTTP 200" time="0.019" classname="EurekaDiscoveryServerVerifyCourseServiceRegistered"/>
+    <testcase name="COURSE-SERVICE registered and UP" time="0.019" classname="EurekaDiscoveryServerVerifyCourseServiceRegistered"/>
+  </testsuite>
+  <testsuite name="Eureka Discovery Server / Verify MARKS-SERVICE registered" id="df1f9099-ba91-492b-b49e-14e054b8ab3c" timestamp="2026-12-25T16:06:41.113Z" tests="2" failures="0" errors="0" time="0.013">
+    <testcase name="HTTP 200" time="0.013" classname="EurekaDiscoveryServerVerifyMarksServiceRegistered"/>
+    <testcase name="MARKS-SERVICE registered and UP" time="0.013" classname="EurekaDiscoveryServerVerifyMarksServiceRegistered"/>
+  </testsuite>
+  <testsuite name="Student Service / Create student" id="4f27cb37-f7c2-4913-9b91-26b7d2ca3710" timestamp="2026-12-25T16:06:41.113Z" tests="2" failures="0" errors="0" time="2.833">
+    <testcase name="HTTP 201" time="2.833" classname="StudentServiceCreateStudent"/>
+    <testcase name="Generated studentId" time="2.833" classname="StudentServiceCreateStudent"/>
+  </testsuite>
+  <testsuite name="Student Service / Get all students" id="a5975044-6d6b-4a99-886c-6ba79bcee299" timestamp="2026-12-25T16:06:41.113Z" tests="1" failures="0" errors="0" time="0.045">
+    <testcase name="HTTP 200" time="0.045" classname="StudentServiceGetAllStudents"/>
+  </testsuite>
+  <testsuite name="Student Service / Get student by ID" id="9159f38d-de6a-4040-acf9-515e60336559" timestamp="2026-12-25T16:06:41.113Z" tests="2" failures="0" errors="0" time="0.016">
+    <testcase name="HTTP 200" time="0.016" classname="StudentServiceGetStudentById"/>
+    <testcase name="Has X-Service-Instance header" time="0.016" classname="StudentServiceGetStudentById"/>
+  </testsuite>
+  <testsuite name="Student Service / Update student" id="700888b9-e16e-4ad2-8897-b4d94044ddf0" timestamp="2026-12-25T16:06:41.113Z" tests="2" failures="0" errors="0" time="0.057">
+    <testcase name="HTTP 200" time="0.057" classname="StudentServiceUpdateStudent"/>
+    <testcase name="Updated department AI" time="0.057" classname="StudentServiceUpdateStudent"/>
+  </testsuite>
+  <testsuite name="Course Service / Create course" id="3cb3009e-38bb-469d-891c-f27fc3aeb9f3" timestamp="2026-12-25T16:06:41.113Z" tests="2" failures="0" errors="0" time="0.960">
+    <testcase name="HTTP 201" time="0.960" classname="CourseServiceCreateCourse"/>
+    <testcase name="Generated courseId" time="0.960" classname="CourseServiceCreateCourse"/>
+  </testsuite>
+  <testsuite name="Course Service / Get all courses" id="44c926d9-13c1-4b56-8107-535b6affe6ca" timestamp="2026-12-25T16:06:41.113Z" tests="1" failures="0" errors="0" time="0.063">
+    <testcase name="HTTP 200" time="0.063" classname="CourseServiceGetAllCourses"/>
+  </testsuite>
+  <testsuite name="Course Service / Get course by ID" id="e81794ae-57c1-406d-bbea-23395e613e11" timestamp="2026-12-25T16:06:41.113Z" tests="1" failures="0" errors="0" time="0.015">
+    <testcase name="HTTP 200" time="0.015" classname="CourseServiceGetCourseById"/>
+  </testsuite>
+  <testsuite name="Course Service / Update course" id="29660d26-f4fa-40dd-8661-8393659cb4ac" timestamp="2026-12-25T16:06:41.113Z" tests="2" failures="0" errors="0" time="0.068">
+    <testcase name="HTTP 200" time="0.068" classname="CourseServiceUpdateCourse"/>
+    <testcase name="Updated description" time="0.068" classname="CourseServiceUpdateCourse"/>
+  </testsuite>
+  <testsuite name="Marks Service / Create marks with remote validation" id="72db458b-67c4-4c37-9dd4-4aaeb994b2c0" timestamp="2026-12-25T16:06:41.113Z" tests="2" failures="0" errors="0" time="0.531">
+    <testcase name="HTTP 201" time="0.531" classname="MarksServiceCreateMarksWithRemoteValidation"/>
+    <testcase name="Generated marksId" time="0.531" classname="MarksServiceCreateMarksWithRemoteValidation"/>
+  </testsuite>
+  <testsuite name="Marks Service / Get all marks" id="a1365603-585d-434c-9e16-9030be820df5" timestamp="2026-12-25T16:06:41.113Z" tests="1" failures="0" errors="0" time="0.138">
+    <testcase name="HTTP 200" time="0.138" classname="MarksServiceGetAllMarks"/>
+  </testsuite>
+  <testsuite name="Marks Service / Get marks by ID" id="733ee1a1-5f9e-49c5-983a-7a2b426bb0bd" timestamp="2026-12-25T16:06:41.113Z" tests="1" failures="0" errors="0" time="0.020">
+    <testcase name="HTTP 200" time="0.020" classname="MarksServiceGetMarksById"/>
+  </testsuite>
+  <testsuite name="Marks Service / Update marks with remote validation" id="64485b7e-535b-4b3c-b990-e82e32f1be6e" timestamp="2026-12-25T16:06:41.113Z" tests="2" failures="0" errors="0" time="0.034">
+    <testcase name="HTTP 200" time="0.034" classname="MarksServiceUpdateMarksWithRemoteValidation"/>
+    <testcase name="Updated marks 93" time="0.034" classname="MarksServiceUpdateMarksWithRemoteValidation"/>
+  </testsuite>
+  <testsuite name="OpenFeign Communication / Get aggregated marks details" id="62b3854f-efca-4759-9bcb-50e2434d332b" timestamp="2026-12-25T16:06:41.113Z" tests="3" failures="0" errors="0" time="0.029">
+    <testcase name="HTTP 200" time="0.029" classname="OpenFeignCommunicationGetAggregatedMarksDetails"/>
+    <testcase name="Aggregated marks, student, and course" time="0.029" classname="OpenFeignCommunicationGetAggregatedMarksDetails"/>
+    <testcase name="Resolved via LoadBalancer instance header" time="0.029" classname="OpenFeignCommunicationGetAggregatedMarksDetails"/>
+  </testsuite>
+  <testsuite name="OpenFeign Communication / Get marks by studentId" id="e586b80d-79e9-477a-9553-293a80a5b1c8" timestamp="2026-12-25T16:06:41.113Z" tests="2" failures="0" errors="0" time="0.286">
+    <testcase name="HTTP 200" time="0.286" classname="OpenFeignCommunicationGetMarksByStudentId"/>
+    <testcase name="Contains marksId" time="0.286" classname="OpenFeignCommunicationGetMarksByStudentId"/>
+  </testsuite>
+  <testsuite name="OpenFeign Communication / Get marks by courseId" id="4d2c5bdc-2bb7-483c-9f6d-9a33c80bf294" timestamp="2026-12-25T16:06:41.113Z" tests="2" failures="0" errors="0" time="0.020">
+    <testcase name="HTTP 200" time="0.020" classname="OpenFeignCommunicationGetMarksByCourseId"/>
+    <testcase name="Contains marksId" time="0.020" classname="OpenFeignCommunicationGetMarksByCourseId"/>
+  </testsuite>
+  <testsuite name="LoadBalancer Verification / Check STUDENT-SERVICE instances in Eureka" id="31be7003-ca63-4a9c-be9c-9dd1bd13380b" timestamp="2026-12-25T16:06:41.113Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="HTTP 200" time="0.003" classname="LoadBalancerVerificationCheckStudentServiceInstancesInEureka"/>
+    <testcase name="STUDENT-SERVICE registered and UP" time="0.003" classname="LoadBalancerVerificationCheckStudentServiceInstancesInEureka"/>
+  </testsuite>
+  <testsuite name="LoadBalancer Verification / Call details via service discovery" id="f8871053-38cc-4160-aea0-0e80b9e042d1" timestamp="2026-12-25T16:06:41.113Z" tests="2" failures="0" errors="0" time="0.025">
+    <testcase name="HTTP 200" time="0.025" classname="LoadBalancerVerificationCallDetailsViaServiceDiscovery"/>
+    <testcase name="Has X-Student-Service-Instance header" time="0.025" classname="LoadBalancerVerificationCallDetailsViaServiceDiscovery"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / Reject nonexistent remote studentId" id="bba125a5-fd7c-4831-b445-28b886661e6e" timestamp="2026-12-25T16:06:41.113Z" tests="2" failures="0" errors="0" time="0.030">
+    <testcase name="HTTP 404" time="0.030" classname="NegativeTestCasesRejectNonexistentRemoteStudentId"/>
+    <testcase name="Student not found message" time="0.030" classname="NegativeTestCasesRejectNonexistentRemoteStudentId"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / Reject nonexistent remote courseId" id="cc9a7300-b1ee-4fa1-b9e9-d7c2f4049afd" timestamp="2026-12-25T16:06:41.113Z" tests="2" failures="0" errors="0" time="0.025">
+    <testcase name="HTTP 404" time="0.025" classname="NegativeTestCasesRejectNonexistentRemoteCourseId"/>
+    <testcase name="Course not found message" time="0.025" classname="NegativeTestCasesRejectNonexistentRemoteCourseId"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / Reject marks above 100" id="45304dd9-9ddb-4c77-8d9f-3fc8d3e88045" timestamp="2026-12-25T16:06:41.113Z" tests="2" failures="0" errors="0" time="0.014">
+    <testcase name="HTTP 400" time="0.014" classname="NegativeTestCasesRejectMarksAbove100"/>
+    <testcase name="Validation fieldErrors marks" time="0.014" classname="NegativeTestCasesRejectMarksAbove100"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / Reject negative marks" id="6d45e946-ddc2-481f-a953-c160a2fcd144" timestamp="2026-12-25T16:06:41.113Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="HTTP 400" time="0.004" classname="NegativeTestCasesRejectNegativeMarks"/>
+    <testcase name="Validation fieldErrors marks" time="0.004" classname="NegativeTestCasesRejectNegativeMarks"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / Reject malformed JSON" id="200c2831-52d4-4ef0-8d1b-0ab679dc087a" timestamp="2026-12-25T16:06:41.113Z" tests="2" failures="0" errors="0" time="0.006">
+    <testcase name="HTTP 400" time="0.006" classname="NegativeTestCasesRejectMalformedJson"/>
+    <testcase name="Malformed JSON message" time="0.006" classname="NegativeTestCasesRejectMalformedJson"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / Get nonexistent marks record" id="b0c94e96-7d51-4a33-8dcd-15e2d297c418" timestamp="2026-12-25T16:06:41.113Z" tests="1" failures="0" errors="0" time="0.008">
+    <testcase name="HTTP 404" time="0.008" classname="NegativeTestCasesGetNonexistentMarksRecord"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / Cleanup: delete temporary marks" id="ad18ebff-d8f7-4fe9-b8fd-f3a75d9e86d5" timestamp="2026-12-25T16:06:41.113Z" tests="1" failures="0" errors="0" time="0.020">
+    <testcase name="HTTP 204" time="0.020" classname="NegativeTestCasesCleanupDeleteTemporaryMarks"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / Cleanup: delete temporary student" id="19329c36-2787-4b77-8077-6ebf653d73b1" timestamp="2026-12-25T16:06:41.113Z" tests="1" failures="0" errors="0" time="0.017">
+    <testcase name="HTTP 204" time="0.017" classname="NegativeTestCasesCleanupDeleteTemporaryStudent"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / Cleanup: delete temporary course" id="88b79a47-9e44-447d-a65e-98d268235d0e" timestamp="2026-12-25T16:06:41.113Z" tests="1" failures="0" errors="0" time="0.019">
+    <testcase name="HTTP 204" time="0.019" classname="NegativeTestCasesCleanupDeleteTemporaryCourse"/>
+  </testsuite>
+</testsuites>
