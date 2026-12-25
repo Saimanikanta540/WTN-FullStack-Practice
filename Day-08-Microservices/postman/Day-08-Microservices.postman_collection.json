@@ -1,0 +1,1346 @@
+{
+  "info": {
+    "_postman_id": "a7ecf2ac-77f3-417b-a416-e1f0bcf5157d",
+    "name": "WTN Day 08 | Microservices",
+    "description": "Tests all three independent Day 08 microservices: Student Service (8081 / studentdb), Course Service (8082 / coursedb), and Marks Service (8083 / marksdb). Run folders in order with No Environment. All temporary records are deleted at the end of their folder.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "studentBaseUrl",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "courseBaseUrl",
+      "value": "http://localhost:8082"
+    },
+    {
+      "key": "marksBaseUrl",
+      "value": "http://localhost:8083"
+    },
+    {
+      "key": "studentId",
+      "value": ""
+    },
+    {
+      "key": "courseId",
+      "value": ""
+    },
+    {
+      "key": "marksId",
+      "value": ""
+    },
+    {
+      "key": "runTag",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "id": "7f207136-21b9-4e46-84ab-8cab0206da5e",
+      "name": "Student Service",
+      "item": [
+        {
+          "id": "061ffa1f-d629-463b-a39b-9ccf6f09baa2",
+          "name": "Create valid student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Day08 Student\",\n  \"department\": \"CSE\",\n  \"email\": \"day08-{{runTag}}@example.test\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"runTag\", pm.variables.replaceIn(\"{{$guid}}\").slice(0, 8));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Generated studentId and fields\", () => {",
+                  "    pm.expect(b.studentId).to.be.a(\"number\").and.greaterThan(0);",
+                  "    pm.expect(b.studentName).to.equal(\"Day08 Student\");",
+                  "    pm.expect(b.department).to.equal(\"CSE\");",
+                  "});",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"studentId\", b.studentId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "715daec5-4e31-42b6-9418-b2560158432a",
+          "name": "Get all students",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const id = Number(pm.collectionVariables.get(\"studentId\"));",
+                  "pm.test(\"List contains created student\", () => pm.expect(pm.response.json().some(s => s.studentId === id)).to.equal(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "b862ca4d-6c04-46cc-9458-cc004b75be6b",
+          "name": "Get student by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students/{{studentId}}",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{studentId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Student matches ID\", () => pm.expect(b.studentId).to.equal(Number(pm.collectionVariables.get(\"studentId\"))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "97b96523-97f3-41b8-a49e-11d746c55cbb",
+          "name": "Update student",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students/{{studentId}}",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{studentId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Day08 Student Updated\",\n  \"department\": \"AI\",\n  \"email\": \"day08-{{runTag}}@example.test\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Updated fields persisted\", () => { pm.expect(b.studentName).to.equal(\"Day08 Student Updated\"); pm.expect(b.department).to.equal(\"AI\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "17731a1c-d3f5-4af4-be60-4cf172bcb68c",
+          "name": "Reject duplicate student email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Duplicate\",\n  \"department\": \"CSE\",\n  \"email\": \"day08-{{runTag}}@example.test\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Error response structure\", () => {",
+                  "    pm.expect(b.status).to.equal(409);",
+                  "    pm.expect(b.error).to.equal(\"Conflict\");",
+                  "    pm.expect(b.path).to.equal(pm.variables.replaceIn(\"/students\"));",
+                  "    pm.expect(b).to.not.have.property(\"trace\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "fc6fa9b8-4077-40d1-a743-24f1147f15eb",
+          "name": "Reject missing required student fields",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \" \",\n  \"department\": \"\",\n  \"email\": \"not-an-email\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Error response structure\", () => {",
+                  "    pm.expect(b.status).to.equal(400);",
+                  "    pm.expect(b.error).to.equal(\"Bad Request\");",
+                  "    pm.expect(b.path).to.equal(pm.variables.replaceIn(\"/students\"));",
+                  "    pm.expect(b).to.not.have.property(\"trace\");",
+                  "});",
+                  "pm.test(\"Validation fieldErrors\", () => pm.expect(b.fieldErrors).to.include.keys(\"studentName\", \"department\", \"email\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "a6e80069-6621-4c8b-91c5-c90e059f4f8f",
+          "name": "Reject malformed student JSON",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentName\": \"Broken\", \"email\": }"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Error response structure\", () => {",
+                  "    pm.expect(b.status).to.equal(400);",
+                  "    pm.expect(b.error).to.equal(\"Bad Request\");",
+                  "    pm.expect(b.path).to.equal(pm.variables.replaceIn(\"/students\"));",
+                  "    pm.expect(b).to.not.have.property(\"trace\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "0ee65ee3-7ea8-4b51-af6a-1bdd73fdfda1",
+          "name": "Get nonexistent student",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students/999999",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students",
+                "999999"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Error response structure\", () => {",
+                  "    pm.expect(b.status).to.equal(404);",
+                  "    pm.expect(b.error).to.equal(\"Not Found\");",
+                  "    pm.expect(b.path).to.equal(pm.variables.replaceIn(\"/students/999999\"));",
+                  "    pm.expect(b).to.not.have.property(\"trace\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "c3e56949-7bb9-4309-a929-2f864fc5df4b",
+          "name": "Delete temporary student",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students/{{studentId}}",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{studentId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+                  "pm.test(\"Empty body\", () => pm.expect(pm.response.text()).to.equal(\"\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "d36baac6-7684-4b5e-b945-7790644fc610",
+          "name": "Verify deleted student returns 404",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students/{{studentId}}",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{studentId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Error response structure\", () => {",
+                  "    pm.expect(b.status).to.equal(404);",
+                  "    pm.expect(b.error).to.equal(\"Not Found\");",
+                  "    pm.expect(b.path).to.equal(pm.variables.replaceIn(\"/students/{{studentId}}\"));",
+                  "    pm.expect(b).to.not.have.property(\"trace\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "186344ee-9e60-4b72-868c-7f74d383df30",
+      "name": "Course Service",
+      "item": [
+        {
+          "id": "b56e3b3e-e783-42f8-a6a5-a66745ec5ca5",
+          "name": "Create valid course",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{courseBaseUrl}}/courses",
+              "host": [
+                "{{courseBaseUrl}}"
+              ],
+              "path": [
+                "courses"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseName\": \"Day08 Microservices {{runTag}}\",\n  \"courseCode\": \"D8-{{runTag}}\",\n  \"description\": \"Temporary test course\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Generated courseId and fields\", () => {",
+                  "    pm.expect(b.courseId).to.be.a(\"number\").and.greaterThan(0);",
+                  "    pm.expect(b.courseCode).to.equal((\"D8-\" + pm.collectionVariables.get(\"runTag\")).toUpperCase());",
+                  "});",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"courseId\", b.courseId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "9557567c-8fcf-44be-a162-693300d6cdf8",
+          "name": "Get all courses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{courseBaseUrl}}/courses",
+              "host": [
+                "{{courseBaseUrl}}"
+              ],
+              "path": [
+                "courses"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const id = Number(pm.collectionVariables.get(\"courseId\"));",
+                  "pm.test(\"List contains created course\", () => pm.expect(pm.response.json().some(c => c.courseId === id)).to.equal(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "bc7a959d-c03d-4b2a-868f-57bb11eba4a7",
+          "name": "Get course by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{courseBaseUrl}}/courses/{{courseId}}",
+              "host": [
+                "{{courseBaseUrl}}"
+              ],
+              "path": [
+                "courses",
+                "{{courseId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Course matches ID\", () => pm.expect(pm.response.json().courseId).to.equal(Number(pm.collectionVariables.get(\"courseId\"))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "697c67d4-62fe-4000-a24e-3890d95496a9",
+          "name": "Update course",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{courseBaseUrl}}/courses/{{courseId}}",
+              "host": [
+                "{{courseBaseUrl}}"
+              ],
+              "path": [
+                "courses",
+                "{{courseId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseName\": \"Day08 Spring Cloud Prep {{runTag}}\",\n  \"courseCode\": \"D8-{{runTag}}\",\n  \"description\": \"Updated temporary course\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Updated description\", () => pm.expect(pm.response.json().description).to.equal(\"Updated temporary course\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "7d52a0bd-f063-4bc6-b6f3-e94fbe6b3a0e",
+          "name": "Reject duplicate course code",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{courseBaseUrl}}/courses",
+              "host": [
+                "{{courseBaseUrl}}"
+              ],
+              "path": [
+                "courses"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseName\": \"Another Course {{runTag}}\",\n  \"courseCode\": \"D8-{{runTag}}\",\n  \"description\": \"Duplicate code\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Error response structure\", () => {",
+                  "    pm.expect(b.status).to.equal(409);",
+                  "    pm.expect(b.error).to.equal(\"Conflict\");",
+                  "    pm.expect(b.path).to.equal(pm.variables.replaceIn(\"/courses\"));",
+                  "    pm.expect(b).to.not.have.property(\"trace\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "3f7c09e7-b326-40f8-9d4c-52a71fdf14b1",
+          "name": "Reject missing required course fields",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{courseBaseUrl}}/courses",
+              "host": [
+                "{{courseBaseUrl}}"
+              ],
+              "path": [
+                "courses"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseName\": \" \",\n  \"courseCode\": \"\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Error response structure\", () => {",
+                  "    pm.expect(b.status).to.equal(400);",
+                  "    pm.expect(b.error).to.equal(\"Bad Request\");",
+                  "    pm.expect(b.path).to.equal(pm.variables.replaceIn(\"/courses\"));",
+                  "    pm.expect(b).to.not.have.property(\"trace\");",
+                  "});",
+                  "pm.test(\"Validation fieldErrors\", () => pm.expect(b.fieldErrors).to.include.keys(\"courseName\", \"courseCode\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "c9b32a77-c698-4c5b-8f96-c062cf264dae",
+          "name": "Reject malformed course JSON",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{courseBaseUrl}}/courses",
+              "host": [
+                "{{courseBaseUrl}}"
+              ],
+              "path": [
+                "courses"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"courseName\": \"Broken\", \"courseCode\": }"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Error response structure\", () => {",
+                  "    pm.expect(b.status).to.equal(400);",
+                  "    pm.expect(b.error).to.equal(\"Bad Request\");",
+                  "    pm.expect(b.path).to.equal(pm.variables.replaceIn(\"/courses\"));",
+                  "    pm.expect(b).to.not.have.property(\"trace\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "c98f394a-013d-4da9-870e-f0eb89162d23",
+          "name": "Get nonexistent course",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{courseBaseUrl}}/courses/999999",
+              "host": [
+                "{{courseBaseUrl}}"
+              ],
+              "path": [
+                "courses",
+                "999999"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Error response structure\", () => {",
+                  "    pm.expect(b.status).to.equal(404);",
+                  "    pm.expect(b.error).to.equal(\"Not Found\");",
+                  "    pm.expect(b.path).to.equal(pm.variables.replaceIn(\"/courses/999999\"));",
+                  "    pm.expect(b).to.not.have.property(\"trace\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "3f7172ad-fe5d-4fb5-9b76-45e70afb0e15",
+          "name": "Delete temporary course",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{courseBaseUrl}}/courses/{{courseId}}",
+              "host": [
+                "{{courseBaseUrl}}"
+              ],
+              "path": [
+                "courses",
+                "{{courseId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+                  "pm.test(\"Empty body\", () => pm.expect(pm.response.text()).to.equal(\"\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "7d00d1d7-ab32-4a6b-b447-353b0ea08c0d",
+          "name": "Verify deleted course returns 404",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{courseBaseUrl}}/courses/{{courseId}}",
+              "host": [
+                "{{courseBaseUrl}}"
+              ],
+              "path": [
+                "courses",
+                "{{courseId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Error response structure\", () => {",
+                  "    pm.expect(b.status).to.equal(404);",
+                  "    pm.expect(b.error).to.equal(\"Not Found\");",
+                  "    pm.expect(b.path).to.equal(pm.variables.replaceIn(\"/courses/{{courseId}}\"));",
+                  "    pm.expect(b).to.not.have.property(\"trace\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8dbf833f-2e60-4d71-bd84-1e4b7e71d3b9",
+      "name": "Marks Service",
+      "item": [
+        {
+          "id": "33f33b64-65a0-48ee-baa7-02a1bce14115",
+          "name": "Create valid marks record",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{marksBaseUrl}}/marks",
+              "host": [
+                "{{marksBaseUrl}}"
+              ],
+              "path": [
+                "marks"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": {{studentId}},\n  \"courseId\": {{courseId}},\n  \"marks\": 87.5\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Generated marksId and scalar IDs\", () => {",
+                  "    pm.expect(b.marksId).to.be.a(\"number\").and.greaterThan(0);",
+                  "    pm.expect(b.studentId).to.equal(Number(pm.collectionVariables.get(\"studentId\")));",
+                  "    pm.expect(b.courseId).to.equal(Number(pm.collectionVariables.get(\"courseId\")));",
+                  "    pm.expect(b.marks).to.equal(87.5);",
+                  "});",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"marksId\", b.marksId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "aa2461c8-d0a6-45bc-924a-d299bf13d71f",
+          "name": "Get all marks",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{marksBaseUrl}}/marks",
+              "host": [
+                "{{marksBaseUrl}}"
+              ],
+              "path": [
+                "marks"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const id = Number(pm.collectionVariables.get(\"marksId\"));",
+                  "pm.test(\"List contains created marks\", () => pm.expect(pm.response.json().some(m => m.marksId === id)).to.equal(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "0a91c121-8e0d-43e1-b367-03493fcde3e5",
+          "name": "Get marks by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{marksBaseUrl}}/marks/{{marksId}}",
+              "host": [
+                "{{marksBaseUrl}}"
+              ],
+              "path": [
+                "marks",
+                "{{marksId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Matches marksId\", () => pm.expect(pm.response.json().marksId).to.equal(Number(pm.collectionVariables.get(\"marksId\"))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "c9674e47-033c-44a0-8054-e3bf961e4474",
+          "name": "Get marks by studentId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{marksBaseUrl}}/marks/student/{{studentId}}",
+              "host": [
+                "{{marksBaseUrl}}"
+              ],
+              "path": [
+                "marks",
+                "student",
+                "{{studentId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const id = Number(pm.collectionVariables.get(\"marksId\"));",
+                  "pm.test(\"Contains student marks record\", () => pm.expect(pm.response.json().some(m => m.marksId === id)).to.equal(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "b141646c-8782-4442-bb4b-59a6b4a002b8",
+          "name": "Get marks by courseId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{marksBaseUrl}}/marks/course/{{courseId}}",
+              "host": [
+                "{{marksBaseUrl}}"
+              ],
+              "path": [
+                "marks",
+                "course",
+                "{{courseId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const id = Number(pm.collectionVariables.get(\"marksId\"));",
+                  "pm.test(\"Contains course marks record\", () => pm.expect(pm.response.json().some(m => m.marksId === id)).to.equal(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "d55b9053-a443-4ba1-8be6-a396eb8cc552",
+          "name": "Update marks record",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{marksBaseUrl}}/marks/{{marksId}}",
+              "host": [
+                "{{marksBaseUrl}}"
+              ],
+              "path": [
+                "marks",
+                "{{marksId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": {{studentId}},\n  \"courseId\": {{courseId}},\n  \"marks\": 94.0\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Updated marks value\", () => pm.expect(pm.response.json().marks).to.equal(94));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "4ff73767-061e-4553-b929-cabfb4632567",
+          "name": "Reject marks above 100",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{marksBaseUrl}}/marks",
+              "host": [
+                "{{marksBaseUrl}}"
+              ],
+              "path": [
+                "marks"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": {{studentId}},\n  \"courseId\": {{courseId}},\n  \"marks\": 105\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Error response structure\", () => {",
+                  "    pm.expect(b.status).to.equal(400);",
+                  "    pm.expect(b.error).to.equal(\"Bad Request\");",
+                  "    pm.expect(b.path).to.equal(pm.variables.replaceIn(\"/marks\"));",
+                  "    pm.expect(b).to.not.have.property(\"trace\");",
+                  "});",
+                  "pm.test(\"Validation fieldErrors\", () => pm.expect(b.fieldErrors).to.include.keys(\"marks\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "6c8c5393-d751-40b5-8161-9496bc012ce7",
+          "name": "Reject negative marks",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{marksBaseUrl}}/marks",
+              "host": [
+                "{{marksBaseUrl}}"
+              ],
+              "path": [
+                "marks"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": {{studentId}},\n  \"courseId\": {{courseId}},\n  \"marks\": -10\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Error response structure\", () => {",
+                  "    pm.expect(b.status).to.equal(400);",
+                  "    pm.expect(b.error).to.equal(\"Bad Request\");",
+                  "    pm.expect(b.path).to.equal(pm.variables.replaceIn(\"/marks\"));",
+                  "    pm.expect(b).to.not.have.property(\"trace\");",
+                  "});",
+                  "pm.test(\"Validation fieldErrors\", () => pm.expect(b.fieldErrors).to.include.keys(\"marks\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "6c70c5fa-d5eb-4455-96d0-677cc53683fa",
+          "name": "Reject missing required marks fields",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{marksBaseUrl}}/marks",
+              "host": [
+                "{{marksBaseUrl}}"
+              ],
+              "path": [
+                "marks"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Error response structure\", () => {",
+                  "    pm.expect(b.status).to.equal(400);",
+                  "    pm.expect(b.error).to.equal(\"Bad Request\");",
+                  "    pm.expect(b.path).to.equal(pm.variables.replaceIn(\"/marks\"));",
+                  "    pm.expect(b).to.not.have.property(\"trace\");",
+                  "});",
+                  "pm.test(\"Validation fieldErrors\", () => pm.expect(b.fieldErrors).to.include.keys(\"studentId\", \"courseId\", \"marks\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "511ac09e-c54c-4646-aeb3-bc0480092529",
+          "name": "Reject malformed marks JSON",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{marksBaseUrl}}/marks",
+              "host": [
+                "{{marksBaseUrl}}"
+              ],
+              "path": [
+                "marks"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentId\": 1, \"marks\": }"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Error response structure\", () => {",
+                  "    pm.expect(b.status).to.equal(400);",
+                  "    pm.expect(b.error).to.equal(\"Bad Request\");",
+                  "    pm.expect(b.path).to.equal(pm.variables.replaceIn(\"/marks\"));",
+                  "    pm.expect(b).to.not.have.property(\"trace\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "dbe8e161-45f4-467c-b730-0039e9ed1995",
+          "name": "Get nonexistent marks record",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{marksBaseUrl}}/marks/999999",
+              "host": [
+                "{{marksBaseUrl}}"
+              ],
+              "path": [
+                "marks",
+                "999999"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Error response structure\", () => {",
+                  "    pm.expect(b.status).to.equal(404);",
+                  "    pm.expect(b.error).to.equal(\"Not Found\");",
+                  "    pm.expect(b.path).to.equal(pm.variables.replaceIn(\"/marks/999999\"));",
+                  "    pm.expect(b).to.not.have.property(\"trace\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "1d02e0b3-97e5-4bc2-ba71-ac60f8416319",
+          "name": "Delete temporary marks record",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{marksBaseUrl}}/marks/{{marksId}}",
+              "host": [
+                "{{marksBaseUrl}}"
+              ],
+              "path": [
+                "marks",
+                "{{marksId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+                  "pm.test(\"Empty body\", () => pm.expect(pm.response.text()).to.equal(\"\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "d6a208de-71c7-4e60-a9d4-68f7d4269157",
+          "name": "Verify deleted marks returns 404",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{marksBaseUrl}}/marks/{{marksId}}",
+              "host": [
+                "{{marksBaseUrl}}"
+              ],
+              "path": [
+                "marks",
+                "{{marksId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Error response structure\", () => {",
+                  "    pm.expect(b.status).to.equal(404);",
+                  "    pm.expect(b.error).to.equal(\"Not Found\");",
+                  "    pm.expect(b.path).to.equal(pm.variables.replaceIn(\"/marks/{{marksId}}\"));",
+                  "    pm.expect(b).to.not.have.property(\"trace\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

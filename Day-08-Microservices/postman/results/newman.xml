@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="WTN Day 08 | Microservices" tests="33" time="1.963">
+  <testsuite name="Student Service / Create valid student" id="061ffa1f-d629-463b-a39b-9ccf6f09baa2" timestamp="2026-12-25T15:57:30.696Z" tests="2" failures="0" errors="0" time="0.495">
+    <testcase name="HTTP 201" time="0.495" classname="StudentServiceCreateValidStudent"/>
+    <testcase name="Generated studentId and fields" time="0.495" classname="StudentServiceCreateValidStudent"/>
+  </testsuite>
+  <testsuite name="Student Service / Get all students" id="715daec5-4e31-42b6-9418-b2560158432a" timestamp="2026-12-25T15:57:30.696Z" tests="2" failures="0" errors="0" time="0.019">
+    <testcase name="HTTP 200" time="0.019" classname="StudentServiceGetAllStudents"/>
+    <testcase name="List contains created student" time="0.019" classname="StudentServiceGetAllStudents"/>
+  </testsuite>
+  <testsuite name="Student Service / Get student by ID" id="b862ca4d-6c04-46cc-9458-cc004b75be6b" timestamp="2026-12-25T15:57:30.696Z" tests="2" failures="0" errors="0" time="0.015">
+    <testcase name="HTTP 200" time="0.015" classname="StudentServiceGetStudentById"/>
+    <testcase name="Student matches ID" time="0.015" classname="StudentServiceGetStudentById"/>
+  </testsuite>
+  <testsuite name="Student Service / Update student" id="97b96523-97f3-41b8-a49e-11d746c55cbb" timestamp="2026-12-25T15:57:30.696Z" tests="2" failures="0" errors="0" time="0.040">
+    <testcase name="HTTP 200" time="0.040" classname="StudentServiceUpdateStudent"/>
+    <testcase name="Updated fields persisted" time="0.040" classname="StudentServiceUpdateStudent"/>
+  </testsuite>
+  <testsuite name="Student Service / Reject duplicate student email" id="17731a1c-d3f5-4af4-be60-4cf172bcb68c" timestamp="2026-12-25T15:57:30.696Z" tests="2" failures="0" errors="0" time="0.015">
+    <testcase name="HTTP 409" time="0.015" classname="StudentServiceRejectDuplicateStudentEmail"/>
+    <testcase name="Error response structure" time="0.015" classname="StudentServiceRejectDuplicateStudentEmail"/>
+  </testsuite>
+  <testsuite name="Student Service / Reject missing required student fields" id="fc6fa9b8-4077-40d1-a743-24f1147f15eb" timestamp="2026-12-25T15:57:30.696Z" tests="3" failures="0" errors="0" time="0.016">
+    <testcase name="HTTP 400" time="0.016" classname="StudentServiceRejectMissingRequiredStudentFields"/>
+    <testcase name="Error response structure" time="0.016" classname="StudentServiceRejectMissingRequiredStudentFields"/>
+    <testcase name="Validation fieldErrors" time="0.016" classname="StudentServiceRejectMissingRequiredStudentFields"/>
+  </testsuite>
+  <testsuite name="Student Service / Reject malformed student JSON" id="a6e80069-6621-4c8b-91c5-c90e059f4f8f" timestamp="2026-12-25T15:57:30.696Z" tests="2" failures="0" errors="0" time="0.009">
+    <testcase name="HTTP 400" time="0.009" classname="StudentServiceRejectMalformedStudentJson"/>
+    <testcase name="Error response structure" time="0.009" classname="StudentServiceRejectMalformedStudentJson"/>
+  </testsuite>
+  <testsuite name="Student Service / Get nonexistent student" id="0ee65ee3-7ea8-4b51-af6a-1bdd73fdfda1" timestamp="2026-12-25T15:57:30.696Z" tests="2" failures="0" errors="0" time="0.013">
+    <testcase name="HTTP 404" time="0.013" classname="StudentServiceGetNonexistentStudent"/>
+    <testcase name="Error response structure" time="0.013" classname="StudentServiceGetNonexistentStudent"/>
+  </testsuite>
+  <testsuite name="Student Service / Delete temporary student" id="c3e56949-7bb9-4309-a929-2f864fc5df4b" timestamp="2026-12-25T15:57:30.696Z" tests="2" failures="0" errors="0" time="0.021">
+    <testcase name="HTTP 204" time="0.021" classname="StudentServiceDeleteTemporaryStudent"/>
+    <testcase name="Empty body" time="0.021" classname="StudentServiceDeleteTemporaryStudent"/>
+  </testsuite>
+  <testsuite name="Student Service / Verify deleted student returns 404" id="d36baac6-7684-4b5e-b945-7790644fc610" timestamp="2026-12-25T15:57:30.696Z" tests="2" failures="0" errors="0" time="0.013">
+    <testcase name="HTTP 404" time="0.013" classname="StudentServiceVerifyDeletedStudentReturns404"/>
+    <testcase name="Error response structure" time="0.013" classname="StudentServiceVerifyDeletedStudentReturns404"/>
+  </testsuite>
+  <testsuite name="Course Service / Create valid course" id="b56e3b3e-e783-42f8-a6a5-a66745ec5ca5" timestamp="2026-12-25T15:57:30.696Z" tests="2" failures="0" errors="0" time="0.578">
+    <testcase name="HTTP 201" time="0.578" classname="CourseServiceCreateValidCourse"/>
+    <testcase name="Generated courseId and fields" time="0.578" classname="CourseServiceCreateValidCourse"/>
+  </testsuite>
+  <testsuite name="Course Service / Get all courses" id="9557567c-8fcf-44be-a162-693300d6cdf8" timestamp="2026-12-25T15:57:30.696Z" tests="2" failures="0" errors="0" time="0.024">
+    <testcase name="HTTP 200" time="0.024" classname="CourseServiceGetAllCourses"/>
+    <testcase name="List contains created course" time="0.024" classname="CourseServiceGetAllCourses"/>
+  </testsuite>
+  <testsuite name="Course Service / Get course by ID" id="bc7a959d-c03d-4b2a-868f-57bb11eba4a7" timestamp="2026-12-25T15:57:30.696Z" tests="2" failures="0" errors="0" time="0.012">
+    <testcase name="HTTP 200" time="0.012" classname="CourseServiceGetCourseById"/>
+    <testcase name="Course matches ID" time="0.012" classname="CourseServiceGetCourseById"/>
+  </testsuite>
+  <testsuite name="Course Service / Update course" id="697c67d4-62fe-4000-a24e-3890d95496a9" timestamp="2026-12-25T15:57:30.696Z" tests="2" failures="0" errors="0" time="0.045">
+    <testcase name="HTTP 200" time="0.045" classname="CourseServiceUpdateCourse"/>
+    <testcase name="Updated description" time="0.045" classname="CourseServiceUpdateCourse"/>
+  </testsuite>
+  <testsuite name="Course Service / Reject duplicate course code" id="7d52a0bd-f063-4bc6-b6f3-e94fbe6b3a0e" timestamp="2026-12-25T15:57:30.696Z" tests="2" failures="0" errors="0" time="0.021">
+    <testcase name="HTTP 409" time="0.021" classname="CourseServiceRejectDuplicateCourseCode"/>
+    <testcase name="Error response structure" time="0.021" classname="CourseServiceRejectDuplicateCourseCode"/>
+  </testsuite>
+  <testsuite name="Course Service / Reject missing required course fields" id="3f7c09e7-b326-40f8-9d4c-52a71fdf14b1" timestamp="2026-12-25T15:57:30.696Z" tests="3" failures="0" errors="0" time="0.011">
+    <testcase name="HTTP 400" time="0.011" classname="CourseServiceRejectMissingRequiredCourseFields"/>
+    <testcase name="Error response structure" time="0.011" classname="CourseServiceRejectMissingRequiredCourseFields"/>
+    <testcase name="Validation fieldErrors" time="0.011" classname="CourseServiceRejectMissingRequiredCourseFields"/>
+  </testsuite>
+  <testsuite name="Course Service / Reject malformed course JSON" id="c9b32a77-c698-4c5b-8f96-c062cf264dae" timestamp="2026-12-25T15:57:30.696Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="HTTP 400" time="0.005" classname="CourseServiceRejectMalformedCourseJson"/>
+    <testcase name="Error response structure" time="0.005" classname="CourseServiceRejectMalformedCourseJson"/>
+  </testsuite>
+  <testsuite name="Course Service / Get nonexistent course" id="c98f394a-013d-4da9-870e-f0eb89162d23" timestamp="2026-12-25T15:57:30.696Z" tests="2" failures="0" errors="0" time="0.008">
+    <testcase name="HTTP 404" time="0.008" classname="CourseServiceGetNonexistentCourse"/>
+    <testcase name="Error response structure" time="0.008" classname="CourseServiceGetNonexistentCourse"/>
+  </testsuite>
+  <testsuite name="Course Service / Delete temporary course" id="3f7172ad-fe5d-4fb5-9b76-45e70afb0e15" timestamp="2026-12-25T15:57:30.696Z" tests="2" failures="0" errors="0" time="0.017">
+    <testcase name="HTTP 204" time="0.017" classname="CourseServiceDeleteTemporaryCourse"/>
+    <testcase name="Empty body" time="0.017" classname="CourseServiceDeleteTemporaryCourse"/>
+  </testsuite>
+  <testsuite name="Course Service / Verify deleted course returns 404" id="7d00d1d7-ab32-4a6b-b447-353b0ea08c0d" timestamp="2026-12-25T15:57:30.696Z" tests="2" failures="0" errors="0" time="0.007">
+    <testcase name="HTTP 404" time="0.007" classname="CourseServiceVerifyDeletedCourseReturns404"/>
+    <testcase name="Error response structure" time="0.007" classname="CourseServiceVerifyDeletedCourseReturns404"/>
+  </testsuite>
+  <testsuite name="Marks Service / Create valid marks record" id="33f33b64-65a0-48ee-baa7-02a1bce14115" timestamp="2026-12-25T15:57:30.696Z" tests="2" failures="0" errors="0" time="0.149">
+    <testcase name="HTTP 201" time="0.149" classname="MarksServiceCreateValidMarksRecord"/>
+    <testcase name="Generated marksId and scalar IDs" time="0.149" classname="MarksServiceCreateValidMarksRecord"/>
+  </testsuite>
+  <testsuite name="Marks Service / Get all marks" id="aa2461c8-d0a6-45bc-924a-d299bf13d71f" timestamp="2026-12-25T15:57:30.696Z" tests="2" failures="0" errors="0" time="0.011">
+    <testcase name="HTTP 200" time="0.011" classname="MarksServiceGetAllMarks"/>
+    <testcase name="List contains created marks" time="0.011" classname="MarksServiceGetAllMarks"/>
+  </testsuite>
+  <testsuite name="Marks Service / Get marks by ID" id="0a91c121-8e0d-43e1-b367-03493fcde3e5" timestamp="2026-12-25T15:57:30.696Z" tests="2" failures="0" errors="0" time="0.017">
+    <testcase name="HTTP 200" time="0.017" classname="MarksServiceGetMarksById"/>
+    <testcase name="Matches marksId" time="0.017" classname="MarksServiceGetMarksById"/>
+  </testsuite>
+  <testsuite name="Marks Service / Get marks by studentId" id="c9674e47-033c-44a0-8054-e3bf961e4474" timestamp="2026-12-25T15:57:30.696Z" tests="2" failures="0" errors="0" time="0.276">
+    <testcase name="HTTP 200" time="0.276" classname="MarksServiceGetMarksByStudentId"/>
+    <testcase name="Contains student marks record" time="0.276" classname="MarksServiceGetMarksByStudentId"/>
+  </testsuite>
+  <testsuite name="Marks Service / Get marks by courseId" id="b141646c-8782-4442-bb4b-59a6b4a002b8" timestamp="2026-12-25T15:57:30.696Z" tests="2" failures="0" errors="0" time="0.024">
+    <testcase name="HTTP 200" time="0.024" classname="MarksServiceGetMarksByCourseId"/>
+    <testcase name="Contains course marks record" time="0.024" classname="MarksServiceGetMarksByCourseId"/>
+  </testsuite>
+  <testsuite name="Marks Service / Update marks record" id="d55b9053-a443-4ba1-8be6-a396eb8cc552" timestamp="2026-12-25T15:57:30.696Z" tests="2" failures="0" errors="0" time="0.020">
+    <testcase name="HTTP 200" time="0.020" classname="MarksServiceUpdateMarksRecord"/>
+    <testcase name="Updated marks value" time="0.020" classname="MarksServiceUpdateMarksRecord"/>
+  </testsuite>
+  <testsuite name="Marks Service / Reject marks above 100" id="4ff73767-061e-4553-b929-cabfb4632567" timestamp="2026-12-25T15:57:30.696Z" tests="3" failures="0" errors="0" time="0.022">
+    <testcase name="HTTP 400" time="0.022" classname="MarksServiceRejectMarksAbove100"/>
+    <testcase name="Error response structure" time="0.022" classname="MarksServiceRejectMarksAbove100"/>
+    <testcase name="Validation fieldErrors" time="0.022" classname="MarksServiceRejectMarksAbove100"/>
+  </testsuite>
+  <testsuite name="Marks Service / Reject negative marks" id="6c8c5393-d751-40b5-8161-9496bc012ce7" timestamp="2026-12-25T15:57:30.696Z" tests="3" failures="0" errors="0" time="0.008">
+    <testcase name="HTTP 400" time="0.008" classname="MarksServiceRejectNegativeMarks"/>
+    <testcase name="Error response structure" time="0.008" classname="MarksServiceRejectNegativeMarks"/>
+    <testcase name="Validation fieldErrors" time="0.008" classname="MarksServiceRejectNegativeMarks"/>
+  </testsuite>
+  <testsuite name="Marks Service / Reject missing required marks fields" id="6c70c5fa-d5eb-4455-96d0-677cc53683fa" timestamp="2026-12-25T15:57:30.696Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="HTTP 400" time="0.004" classname="MarksServiceRejectMissingRequiredMarksFields"/>
+    <testcase name="Error response structure" time="0.004" classname="MarksServiceRejectMissingRequiredMarksFields"/>
+    <testcase name="Validation fieldErrors" time="0.004" classname="MarksServiceRejectMissingRequiredMarksFields"/>
+  </testsuite>
+  <testsuite name="Marks Service / Reject malformed marks JSON" id="511ac09e-c54c-4646-aeb3-bc0480092529" timestamp="2026-12-25T15:57:30.696Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="HTTP 400" time="0.005" classname="MarksServiceRejectMalformedMarksJson"/>
+    <testcase name="Error response structure" time="0.005" classname="MarksServiceRejectMalformedMarksJson"/>
+  </testsuite>
+  <testsuite name="Marks Service / Get nonexistent marks record" id="dbe8e161-45f4-467c-b730-0039e9ed1995" timestamp="2026-12-25T15:57:30.696Z" tests="2" failures="0" errors="0" time="0.013">
+    <testcase name="HTTP 404" time="0.013" classname="MarksServiceGetNonexistentMarksRecord"/>
+    <testcase name="Error response structure" time="0.013" classname="MarksServiceGetNonexistentMarksRecord"/>
+  </testsuite>
+  <testsuite name="Marks Service / Delete temporary marks record" id="1d02e0b3-97e5-4bc2-ba71-ac60f8416319" timestamp="2026-12-25T15:57:30.696Z" tests="2" failures="0" errors="0" time="0.018">
+    <testcase name="HTTP 204" time="0.018" classname="MarksServiceDeleteTemporaryMarksRecord"/>
+    <testcase name="Empty body" time="0.018" classname="MarksServiceDeleteTemporaryMarksRecord"/>
+  </testsuite>
+  <testsuite name="Marks Service / Verify deleted marks returns 404" id="d6a208de-71c7-4e60-a9d4-68f7d4269157" timestamp="2026-12-25T15:57:30.696Z" tests="2" failures="0" errors="0" time="0.012">
+    <testcase name="HTTP 404" time="0.012" classname="MarksServiceVerifyDeletedMarksReturns404"/>
+    <testcase name="Error response structure" time="0.012" classname="MarksServiceVerifyDeletedMarksReturns404"/>
+  </testsuite>
+</testsuites>

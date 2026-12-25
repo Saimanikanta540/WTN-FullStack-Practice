@@ -1,0 +1,649 @@
+{
+  "collection": "WTN Day 08 | Microservices",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 33,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 34,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 33,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 33,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 33,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 71,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 33,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "timings": {
+    "responseAverage": 59.48484848484846,
+    "responseMin": 4,
+    "responseMax": 578,
+    "responseSd": 131.4937770649062,
+    "dnsAverage": 0,
+    "dnsMin": 0,
+    "dnsMax": 0,
+    "dnsSd": 0,
+    "firstByteAverage": 0,
+    "firstByteMin": 0,
+    "firstByteMax": 0,
+    "firstByteSd": 0,
+    "started": 1798214250696,
+    "completed": 1798214255518
+  },
+  "executions": [
+    {
+      "name": "Create valid student",
+      "method": "POST",
+      "url": "http://localhost:8081/students",
+      "status": 201,
+      "responseTimeMs": 495,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Generated studentId and fields",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get all students",
+      "method": "GET",
+      "url": "http://localhost:8081/students",
+      "status": 200,
+      "responseTimeMs": 19,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "List contains created student",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get student by ID",
+      "method": "GET",
+      "url": "http://localhost:8081/students/18",
+      "status": 200,
+      "responseTimeMs": 15,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Student matches ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Update student",
+      "method": "PUT",
+      "url": "http://localhost:8081/students/18",
+      "status": 200,
+      "responseTimeMs": 40,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Updated fields persisted",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject duplicate student email",
+      "method": "POST",
+      "url": "http://localhost:8081/students",
+      "status": 409,
+      "responseTimeMs": 15,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Error response structure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject missing required student fields",
+      "method": "POST",
+      "url": "http://localhost:8081/students",
+      "status": 400,
+      "responseTimeMs": 16,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Error response structure",
+          "passed": true
+        },
+        {
+          "name": "Validation fieldErrors",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject malformed student JSON",
+      "method": "POST",
+      "url": "http://localhost:8081/students",
+      "status": 400,
+      "responseTimeMs": 9,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Error response structure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get nonexistent student",
+      "method": "GET",
+      "url": "http://localhost:8081/students/999999",
+      "status": 404,
+      "responseTimeMs": 13,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Error response structure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Delete temporary student",
+      "method": "DELETE",
+      "url": "http://localhost:8081/students/18",
+      "status": 204,
+      "responseTimeMs": 21,
+      "assertions": [
+        {
+          "name": "HTTP 204",
+          "passed": true
+        },
+        {
+          "name": "Empty body",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Verify deleted student returns 404",
+      "method": "GET",
+      "url": "http://localhost:8081/students/18",
+      "status": 404,
+      "responseTimeMs": 13,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Error response structure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Create valid course",
+      "method": "POST",
+      "url": "http://localhost:8082/courses",
+      "status": 201,
+      "responseTimeMs": 578,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Generated courseId and fields",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get all courses",
+      "method": "GET",
+      "url": "http://localhost:8082/courses",
+      "status": 200,
+      "responseTimeMs": 24,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "List contains created course",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get course by ID",
+      "method": "GET",
+      "url": "http://localhost:8082/courses/1",
+      "status": 200,
+      "responseTimeMs": 12,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Course matches ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Update course",
+      "method": "PUT",
+      "url": "http://localhost:8082/courses/1",
+      "status": 200,
+      "responseTimeMs": 45,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Updated description",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject duplicate course code",
+      "method": "POST",
+      "url": "http://localhost:8082/courses",
+      "status": 409,
+      "responseTimeMs": 21,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Error response structure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject missing required course fields",
+      "method": "POST",
+      "url": "http://localhost:8082/courses",
+      "status": 400,
+      "responseTimeMs": 11,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Error response structure",
+          "passed": true
+        },
+        {
+          "name": "Validation fieldErrors",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject malformed course JSON",
+      "method": "POST",
+      "url": "http://localhost:8082/courses",
+      "status": 400,
+      "responseTimeMs": 5,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Error response structure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get nonexistent course",
+      "method": "GET",
+      "url": "http://localhost:8082/courses/999999",
+      "status": 404,
+      "responseTimeMs": 8,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Error response structure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Delete temporary course",
+      "method": "DELETE",
+      "url": "http://localhost:8082/courses/1",
+      "status": 204,
+      "responseTimeMs": 17,
+      "assertions": [
+        {
+          "name": "HTTP 204",
+          "passed": true
+        },
+        {
+          "name": "Empty body",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Verify deleted course returns 404",
+      "method": "GET",
+      "url": "http://localhost:8082/courses/1",
+      "status": 404,
+      "responseTimeMs": 7,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Error response structure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Create valid marks record",
+      "method": "POST",
+      "url": "http://localhost:8083/marks",
+      "status": 201,
+      "responseTimeMs": 149,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Generated marksId and scalar IDs",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get all marks",
+      "method": "GET",
+      "url": "http://localhost:8083/marks",
+      "status": 200,
+      "responseTimeMs": 11,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "List contains created marks",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get marks by ID",
+      "method": "GET",
+      "url": "http://localhost:8083/marks/1",
+      "status": 200,
+      "responseTimeMs": 17,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Matches marksId",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get marks by studentId",
+      "method": "GET",
+      "url": "http://localhost:8083/marks/student/18",
+      "status": 200,
+      "responseTimeMs": 276,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Contains student marks record",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get marks by courseId",
+      "method": "GET",
+      "url": "http://localhost:8083/marks/course/1",
+      "status": 200,
+      "responseTimeMs": 24,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Contains course marks record",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Update marks record",
+      "method": "PUT",
+      "url": "http://localhost:8083/marks/1",
+      "status": 200,
+      "responseTimeMs": 20,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Updated marks value",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject marks above 100",
+      "method": "POST",
+      "url": "http://localhost:8083/marks",
+      "status": 400,
+      "responseTimeMs": 22,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Error response structure",
+          "passed": true
+        },
+        {
+          "name": "Validation fieldErrors",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject negative marks",
+      "method": "POST",
+      "url": "http://localhost:8083/marks",
+      "status": 400,
+      "responseTimeMs": 8,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Error response structure",
+          "passed": true
+        },
+        {
+          "name": "Validation fieldErrors",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject missing required marks fields",
+      "method": "POST",
+      "url": "http://localhost:8083/marks",
+      "status": 400,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Error response structure",
+          "passed": true
+        },
+        {
+          "name": "Validation fieldErrors",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject malformed marks JSON",
+      "method": "POST",
+      "url": "http://localhost:8083/marks",
+      "status": 400,
+      "responseTimeMs": 5,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Error response structure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get nonexistent marks record",
+      "method": "GET",
+      "url": "http://localhost:8083/marks/999999",
+      "status": 404,
+      "responseTimeMs": 13,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Error response structure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Delete temporary marks record",
+      "method": "DELETE",
+      "url": "http://localhost:8083/marks/1",
+      "status": 204,
+      "responseTimeMs": 18,
+      "assertions": [
+        {
+          "name": "HTTP 204",
+          "passed": true
+        },
+        {
+          "name": "Empty body",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Verify deleted marks returns 404",
+      "method": "GET",
+      "url": "http://localhost:8083/marks/1",
+      "status": 404,
+      "responseTimeMs": 12,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Error response structure",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

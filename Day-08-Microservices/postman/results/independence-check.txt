@@ -1,0 +1,2 @@
+﻿WHILE course-service (PID 13932) STOPPED -> student(8081)=200 course(8082)Up=False marks(8083)=200
+AFTER RESTART -> course(8082)=200 (ready=True) student(8081)=200 marks(8083)=200
