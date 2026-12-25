@@ -1,0 +1,710 @@
+{
+  "info": {
+    "_postman_id": "474f4c46-4062-4849-a70e-f376bf4b3c9b",
+    "name": "WTN Day 05 | Spring Testing and Mocking",
+    "description": "Collection v2.1 covering the Student Management REST endpoints verified by Day 05 Mockito unit tests and MockMvc integration tests. Run folders in order with No Environment. The temporary student created in Student CRUD is deleted at the end of that folder.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    }
+  ],
+  "item": [
+    {
+      "id": "166a73f1-e4ce-4458-8a5f-145461bbbf8a",
+      "name": "Student CRUD",
+      "item": [
+        {
+          "id": "a0e92ea0-64af-4ca2-a147-3ba9aebbd9d3",
+          "name": "Create valid student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/students",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Day05 Demo\",\n  \"email\": \"day05-demo-{{run}}@example.test\",\n  \"marks\": 84\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"run\", pm.variables.replaceIn(\"{{$guid}}\"));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Created student fields\", () => {",
+                  "    pm.expect(b.studentId).to.be.a(\"number\").and.greaterThan(0);",
+                  "    pm.expect(b.studentName).to.equal(\"Day05 Demo\");",
+                  "    pm.expect(b.marks).to.equal(84);",
+                  "});",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"tempId\", b.studentId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "e6a69657-23f5-402e-84e6-fe850b484c4c",
+          "name": "Get all students",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "const id = Number(pm.collectionVariables.get(\"tempId\"));",
+                  "pm.test(\"Contains created student\", () => pm.expect(b.some(s => s.studentId === id)).to.equal(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "04685be9-d0f1-4b46-96f4-c435119b4ce7",
+          "name": "Get existing student",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/{{tempId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{tempId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Matches created student\", () => pm.expect(b.studentName).to.equal(\"Day05 Demo\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "8d828dea-8601-4e1a-971f-714688fa3132",
+          "name": "Update existing student",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/students/{{tempId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{tempId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Day05 Updated\",\n  \"email\": \"day05-demo-{{run}}@example.test\",\n  \"marks\": 92\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Updated values\", () => {",
+                  "    pm.expect(b.studentName).to.equal(\"Day05 Updated\");",
+                  "    pm.expect(b.marks).to.equal(92);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "b353428b-3bc9-41b5-89f9-05e0f8930adf",
+          "name": "Patch marks valid",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/{{tempId}}/marks?marks=88",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{tempId}}",
+                "marks"
+              ],
+              "query": [
+                {
+                  "key": "marks",
+                  "value": "88"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Updated marks\", () => pm.expect(pm.response.json().marks).to.equal(88));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "e21b0ec9-3d2e-4db8-9aa1-ad895e9a6ac1",
+          "name": "Delete temporary student",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/{{tempId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{tempId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+                  "pm.test(\"Empty body\", () => pm.expect(pm.response.text()).to.equal(\"\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2d219204-9c8c-4552-ae4d-cff3b41c0486",
+      "name": "Student Not Found",
+      "item": [
+        {
+          "id": "aba35b05-6c34-4779-a88c-66d1af6fde6e",
+          "name": "GET deleted student",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/{{tempId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{tempId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Safe error structure\", () => {",
+                  "    pm.expect(b.status).to.equal(404);",
+                  "    pm.expect(b.error).to.equal(\"Not Found\");",
+                  "    pm.expect(b.path).to.equal(pm.variables.replaceIn(\"/students/{{tempId}}\"));",
+                  "    pm.expect(b).to.not.have.property(\"trace\");",
+                  "});",
+                  "pm.test(\"Error message\", () => pm.expect(b.message).to.equal(pm.variables.replaceIn(\"Student not found with ID {{tempId}}\")));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "6473e157-e268-4d10-a973-7a258151d8c5",
+          "name": "PUT missing student",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/students/999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "999999"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Ghost\",\n  \"email\": \"ghost-{{run}}@example.test\",\n  \"marks\": 50\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Safe error structure\", () => {",
+                  "    pm.expect(b.status).to.equal(404);",
+                  "    pm.expect(b.error).to.equal(\"Not Found\");",
+                  "    pm.expect(b.path).to.equal(pm.variables.replaceIn(\"/students/999999\"));",
+                  "    pm.expect(b).to.not.have.property(\"trace\");",
+                  "});",
+                  "pm.test(\"Error message\", () => pm.expect(b.message).to.equal(pm.variables.replaceIn(\"Student not found with ID 999999\")));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "b3bf09bc-30e6-44d6-882a-cb024294439c",
+          "name": "DELETE missing student",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "999999"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Safe error structure\", () => {",
+                  "    pm.expect(b.status).to.equal(404);",
+                  "    pm.expect(b.error).to.equal(\"Not Found\");",
+                  "    pm.expect(b.path).to.equal(pm.variables.replaceIn(\"/students/999999\"));",
+                  "    pm.expect(b).to.not.have.property(\"trace\");",
+                  "});",
+                  "pm.test(\"Error message\", () => pm.expect(b.message).to.equal(pm.variables.replaceIn(\"Student not found with ID 999999\")));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b0d89111-8bcc-45cc-8efd-8f141f6de66c",
+      "name": "Validation and Error Handling",
+      "item": [
+        {
+          "id": "bde5ffe7-03b0-468c-abcd-36b1c845d841",
+          "name": "Reject blank name",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/students",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"   \",\n  \"email\": \"valid-{{run}}@example.test\",\n  \"marks\": 75\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Safe error structure\", () => {",
+                  "    pm.expect(b.status).to.equal(400);",
+                  "    pm.expect(b.error).to.equal(\"Bad Request\");",
+                  "    pm.expect(b.path).to.equal(pm.variables.replaceIn(\"/students\"));",
+                  "    pm.expect(b).to.not.have.property(\"trace\");",
+                  "});",
+                  "pm.test(\"Error message\", () => pm.expect(b.message).to.equal(pm.variables.replaceIn(\"Validation failed\")));",
+                  "pm.test(\"Field error studentName\", () => pm.expect(b.fieldErrors).to.have.property(\"studentName\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "9aa44330-83a3-4d1b-990e-861fc5d8d41e",
+          "name": "Reject invalid email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/students",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Day05 Demo\",\n  \"email\": \"not-an-email\",\n  \"marks\": 75\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Safe error structure\", () => {",
+                  "    pm.expect(b.status).to.equal(400);",
+                  "    pm.expect(b.error).to.equal(\"Bad Request\");",
+                  "    pm.expect(b.path).to.equal(pm.variables.replaceIn(\"/students\"));",
+                  "    pm.expect(b).to.not.have.property(\"trace\");",
+                  "});",
+                  "pm.test(\"Error message\", () => pm.expect(b.message).to.equal(pm.variables.replaceIn(\"Validation failed\")));",
+                  "pm.test(\"Field error email\", () => pm.expect(b.fieldErrors).to.have.property(\"email\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "7f43211f-b9dd-4204-8bd2-74f04f449eba",
+          "name": "Reject out-of-range marks",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/students",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Day05 Demo\",\n  \"email\": \"marks-{{run}}@example.test\",\n  \"marks\": 120\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Safe error structure\", () => {",
+                  "    pm.expect(b.status).to.equal(400);",
+                  "    pm.expect(b.error).to.equal(\"Bad Request\");",
+                  "    pm.expect(b.path).to.equal(pm.variables.replaceIn(\"/students\"));",
+                  "    pm.expect(b).to.not.have.property(\"trace\");",
+                  "});",
+                  "pm.test(\"Error message\", () => pm.expect(b.message).to.equal(pm.variables.replaceIn(\"Validation failed\")));",
+                  "pm.test(\"Field error marks\", () => pm.expect(b.fieldErrors).to.have.property(\"marks\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "aa619c7b-6d6d-42d7-b47e-b78b916b9fec",
+          "name": "Reject malformed JSON",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/students",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"studentName\": \"Broken\", \"marks\": }"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Safe error structure\", () => {",
+                  "    pm.expect(b.status).to.equal(400);",
+                  "    pm.expect(b.error).to.equal(\"Bad Request\");",
+                  "    pm.expect(b.path).to.equal(pm.variables.replaceIn(\"/students\"));",
+                  "    pm.expect(b).to.not.have.property(\"trace\");",
+                  "});",
+                  "pm.test(\"Error message\", () => pm.expect(b.message).to.equal(pm.variables.replaceIn(\"Malformed JSON request\")));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "7363a380-5900-4536-a656-76ee23011005",
+          "name": "Reject invalid path variable type",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/not-a-number",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "not-a-number"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Safe error structure\", () => {",
+                  "    pm.expect(b.status).to.equal(400);",
+                  "    pm.expect(b.error).to.equal(\"Bad Request\");",
+                  "    pm.expect(b.path).to.equal(pm.variables.replaceIn(\"/students/not-a-number\"));",
+                  "    pm.expect(b).to.not.have.property(\"trace\");",
+                  "});",
+                  "pm.test(\"Error message\", () => pm.expect(b.message).to.equal(pm.variables.replaceIn(\"Invalid request parameter\")));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fb52b512-9d5b-40e4-a49e-1f689b300710",
+      "name": "Pagination and Sorting",
+      "item": [
+        {
+          "id": "20088330-a569-445f-8fe0-eaab340ff968",
+          "name": "Paginated students",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/paginated?page=0&size=5&sortBy=marks&direction=desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "paginated"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "5"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "marks"
+                },
+                {
+                  "key": "direction",
+                  "value": "desc"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Has pagination metadata\", () => pm.expect(b).to.include.keys(\"content\",\"pageNumber\",\"pageSize\",\"totalElements\",\"totalPages\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "751b2051-0ce3-4806-8a72-4115bb9c06e0",
+          "name": "Sorted students by name",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/sorted?sortBy=studentName&direction=asc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "sorted"
+              ],
+              "query": [
+                {
+                  "key": "sortBy",
+                  "value": "studentName"
+                },
+                {
+                  "key": "direction",
+                  "value": "asc"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Returns array\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
