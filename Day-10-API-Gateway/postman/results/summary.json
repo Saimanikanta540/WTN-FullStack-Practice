@@ -1,0 +1,664 @@
+{
+  "collection": "WTN Day 10 | API Gateway",
+  "note": "Executed with --env-var gatewayBaseUrl=http://localhost:18080 due to pre-existing PID 8156 on port 8080; exported collection default remains http://localhost:8080.",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 39,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 40,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 39,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 39,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 39,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 61,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 39,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "timings": {
+    "responseAverage": 199.48717948717947,
+    "responseMin": 9,
+    "responseMax": 2108,
+    "responseSd": 446.1667431086132,
+    "dnsAverage": 0,
+    "dnsMin": 0,
+    "dnsMax": 0,
+    "dnsSd": 0,
+    "firstByteAverage": 0,
+    "firstByteMin": 0,
+    "firstByteMax": 0,
+    "firstByteSd": 0,
+    "started": 1798216874358,
+    "completed": 1798216885617
+  },
+  "executions": [
+    {
+      "name": "Get Eureka registry",
+      "method": "GET",
+      "url": "http://localhost:8761/eureka/apps",
+      "status": 200,
+      "responseTimeMs": 53,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "All 4 Eureka clients registered",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Verify API-GATEWAY UP",
+      "method": "GET",
+      "url": "http://localhost:8761/eureka/apps/API-GATEWAY",
+      "status": 200,
+      "responseTimeMs": 19,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "API-GATEWAY UP",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Verify STUDENT-SERVICE UP",
+      "method": "GET",
+      "url": "http://localhost:8761/eureka/apps/STUDENT-SERVICE",
+      "status": 200,
+      "responseTimeMs": 14,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "STUDENT-SERVICE UP",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Verify COURSE-SERVICE UP",
+      "method": "GET",
+      "url": "http://localhost:8761/eureka/apps/COURSE-SERVICE",
+      "status": 200,
+      "responseTimeMs": 13,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "COURSE-SERVICE UP",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Verify MARKS-SERVICE UP",
+      "method": "GET",
+      "url": "http://localhost:8761/eureka/apps/MARKS-SERVICE",
+      "status": 200,
+      "responseTimeMs": 13,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "MARKS-SERVICE UP",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "POST /api/students",
+      "method": "POST",
+      "url": "http://localhost:18080/api/students",
+      "status": 201,
+      "responseTimeMs": 2108,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Generated studentId",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "GET /api/students",
+      "method": "GET",
+      "url": "http://localhost:18080/api/students",
+      "status": 200,
+      "responseTimeMs": 116,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Contains created student",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "GET /api/students/{id}",
+      "method": "GET",
+      "url": "http://localhost:18080/api/students/21",
+      "status": 200,
+      "responseTimeMs": 75,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Forwarded via Student Service",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "PUT /api/students/{id}",
+      "method": "PUT",
+      "url": "http://localhost:18080/api/students/21",
+      "status": 200,
+      "responseTimeMs": 160,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Updated department AI",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "POST /api/courses",
+      "method": "POST",
+      "url": "http://localhost:18080/api/courses",
+      "status": 201,
+      "responseTimeMs": 1726,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Generated courseId",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "GET /api/courses",
+      "method": "GET",
+      "url": "http://localhost:18080/api/courses",
+      "status": 200,
+      "responseTimeMs": 142,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "GET /api/courses/{id}",
+      "method": "GET",
+      "url": "http://localhost:18080/api/courses/4",
+      "status": 200,
+      "responseTimeMs": 60,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "PUT /api/courses/{id}",
+      "method": "PUT",
+      "url": "http://localhost:18080/api/courses/4",
+      "status": 200,
+      "responseTimeMs": 92,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Updated description",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "POST /api/marks",
+      "method": "POST",
+      "url": "http://localhost:18080/api/marks",
+      "status": 201,
+      "responseTimeMs": 1143,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Generated marksId",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "GET /api/marks",
+      "method": "GET",
+      "url": "http://localhost:18080/api/marks",
+      "status": 200,
+      "responseTimeMs": 248,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "GET /api/marks/{id}",
+      "method": "GET",
+      "url": "http://localhost:18080/api/marks/4",
+      "status": 200,
+      "responseTimeMs": 41,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "PUT /api/marks/{id}",
+      "method": "PUT",
+      "url": "http://localhost:18080/api/marks/4",
+      "status": 200,
+      "responseTimeMs": 87,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Updated marks 95",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "GET /api/marks/student/{studentId}",
+      "method": "GET",
+      "url": "http://localhost:18080/api/marks/student/21",
+      "status": 200,
+      "responseTimeMs": 607,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "GET /api/marks/course/{courseId}",
+      "method": "GET",
+      "url": "http://localhost:18080/api/marks/course/4",
+      "status": 200,
+      "responseTimeMs": 54,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "GET /api/marks/{id}/details",
+      "method": "GET",
+      "url": "http://localhost:18080/api/marks/4/details",
+      "status": 200,
+      "responseTimeMs": 107,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Aggregated student, course, marks match",
+          "passed": true
+        },
+        {
+          "name": "Has X-Student-Service-Instance header",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Direct GET student",
+      "method": "GET",
+      "url": "http://localhost:8081/students/21",
+      "status": 200,
+      "responseTimeMs": 36,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Gateway GET student matches direct",
+      "method": "GET",
+      "url": "http://localhost:18080/api/students/21",
+      "status": 200,
+      "responseTimeMs": 41,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Body equals direct Student response",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Direct GET course",
+      "method": "GET",
+      "url": "http://localhost:8082/courses/4",
+      "status": 200,
+      "responseTimeMs": 29,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Gateway GET course matches direct",
+      "method": "GET",
+      "url": "http://localhost:18080/api/courses/4",
+      "status": 200,
+      "responseTimeMs": 36,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Body equals direct Course response",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Direct GET marks",
+      "method": "GET",
+      "url": "http://localhost:8083/marks/4",
+      "status": 200,
+      "responseTimeMs": 32,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Gateway GET marks matches direct",
+      "method": "GET",
+      "url": "http://localhost:18080/api/marks/4",
+      "status": 200,
+      "responseTimeMs": 36,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Body equals direct Marks response",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Direct GET marks details",
+      "method": "GET",
+      "url": "http://localhost:8083/marks/4/details",
+      "status": 200,
+      "responseTimeMs": 81,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Gateway GET marks details matches direct",
+      "method": "GET",
+      "url": "http://localhost:18080/api/marks/4/details",
+      "status": 200,
+      "responseTimeMs": 81,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Body equals direct Marks details response",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Inspect STUDENT-SERVICE instances",
+      "method": "GET",
+      "url": "http://localhost:8761/eureka/apps/STUDENT-SERVICE",
+      "status": 200,
+      "responseTimeMs": 9,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "STUDENT-SERVICE UP",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Route student request via lb://student-service",
+      "method": "GET",
+      "url": "http://localhost:18080/api/students/21",
+      "status": 200,
+      "responseTimeMs": 35,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Instance header matches pattern",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Unknown Gateway route",
+      "method": "GET",
+      "url": "http://localhost:18080/api/unknown",
+      "status": 404,
+      "responseTimeMs": 97,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Nonexistent student via Gateway",
+      "method": "GET",
+      "url": "http://localhost:18080/api/students/999999",
+      "status": 404,
+      "responseTimeMs": 32,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Nonexistent course via Gateway",
+      "method": "GET",
+      "url": "http://localhost:18080/api/courses/999999",
+      "status": 404,
+      "responseTimeMs": 29,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Nonexistent marks via Gateway",
+      "method": "GET",
+      "url": "http://localhost:18080/api/marks/999999",
+      "status": 404,
+      "responseTimeMs": 54,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Invalid request body via Gateway",
+      "method": "POST",
+      "url": "http://localhost:18080/api/students",
+      "status": 400,
+      "responseTimeMs": 27,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Invalid marks (>100) via Gateway",
+      "method": "POST",
+      "url": "http://localhost:18080/api/marks",
+      "status": 400,
+      "responseTimeMs": 52,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Validation fieldErrors marks",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/marks/{id} (cleanup)",
+      "method": "DELETE",
+      "url": "http://localhost:18080/api/marks/4",
+      "status": 204,
+      "responseTimeMs": 64,
+      "assertions": [
+        {
+          "name": "HTTP 204",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/students/{id} (cleanup)",
+      "method": "DELETE",
+      "url": "http://localhost:18080/api/students/21",
+      "status": 204,
+      "responseTimeMs": 67,
+      "assertions": [
+        {
+          "name": "HTTP 204",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "DELETE /api/courses/{id} (cleanup)",
+      "method": "DELETE",
+      "url": "http://localhost:18080/api/courses/4",
+      "status": 204,
+      "responseTimeMs": 64,
+      "assertions": [
+        {
+          "name": "HTTP 204",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

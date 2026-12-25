@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="WTN Day 10 | API Gateway" tests="39" time="7.780">
+  <testsuite name="Eureka Registry / Get Eureka registry" id="8313cdc4-de12-4197-9f58-cad2399be0a0" timestamp="2026-12-25T16:41:14.358Z" tests="2" failures="0" errors="0" time="0.053">
+    <testcase name="HTTP 200" time="0.053" classname="EurekaRegistryGetEurekaRegistry"/>
+    <testcase name="All 4 Eureka clients registered" time="0.053" classname="EurekaRegistryGetEurekaRegistry"/>
+  </testsuite>
+  <testsuite name="Eureka Registry / Verify API-GATEWAY UP" id="356e65fd-f2b6-40d9-bf7d-cef82e49cb7d" timestamp="2026-12-25T16:41:14.358Z" tests="2" failures="0" errors="0" time="0.019">
+    <testcase name="HTTP 200" time="0.019" classname="EurekaRegistryVerifyApiGatewayUp"/>
+    <testcase name="API-GATEWAY UP" time="0.019" classname="EurekaRegistryVerifyApiGatewayUp"/>
+  </testsuite>
+  <testsuite name="Eureka Registry / Verify STUDENT-SERVICE UP" id="dccc43d3-6bf4-4e92-9496-67a971f9b117" timestamp="2026-12-25T16:41:14.358Z" tests="2" failures="0" errors="0" time="0.014">
+    <testcase name="HTTP 200" time="0.014" classname="EurekaRegistryVerifyStudentServiceUp"/>
+    <testcase name="STUDENT-SERVICE UP" time="0.014" classname="EurekaRegistryVerifyStudentServiceUp"/>
+  </testsuite>
+  <testsuite name="Eureka Registry / Verify COURSE-SERVICE UP" id="2cb12c53-c60a-4850-8f80-3158499fec76" timestamp="2026-12-25T16:41:14.358Z" tests="2" failures="0" errors="0" time="0.013">
+    <testcase name="HTTP 200" time="0.013" classname="EurekaRegistryVerifyCourseServiceUp"/>
+    <testcase name="COURSE-SERVICE UP" time="0.013" classname="EurekaRegistryVerifyCourseServiceUp"/>
+  </testsuite>
+  <testsuite name="Eureka Registry / Verify MARKS-SERVICE UP" id="e48e9fe5-eba1-4055-ae4b-394f9300c255" timestamp="2026-12-25T16:41:14.358Z" tests="2" failures="0" errors="0" time="0.013">
+    <testcase name="HTTP 200" time="0.013" classname="EurekaRegistryVerifyMarksServiceUp"/>
+    <testcase name="MARKS-SERVICE UP" time="0.013" classname="EurekaRegistryVerifyMarksServiceUp"/>
+  </testsuite>
+  <testsuite name="Student Service via Gateway / POST /api/students" id="ada569cc-cfb1-4f11-be66-50a37a0a571e" timestamp="2026-12-25T16:41:14.358Z" tests="2" failures="0" errors="0" time="2.108">
+    <testcase name="HTTP 201" time="2.108" classname="StudentServiceViaGatewayPostApiStudents"/>
+    <testcase name="Generated studentId" time="2.108" classname="StudentServiceViaGatewayPostApiStudents"/>
+  </testsuite>
+  <testsuite name="Student Service via Gateway / GET /api/students" id="e2a3007b-739f-40ef-afbb-3f51b9af9c4d" timestamp="2026-12-25T16:41:14.358Z" tests="2" failures="0" errors="0" time="0.116">
+    <testcase name="HTTP 200" time="0.116" classname="StudentServiceViaGatewayGetApiStudents"/>
+    <testcase name="Contains created student" time="0.116" classname="StudentServiceViaGatewayGetApiStudents"/>
+  </testsuite>
+  <testsuite name="Student Service via Gateway / GET /api/students/{id}" id="43fe6a8a-1e4b-4464-98e1-0b6c19480dfc" timestamp="2026-12-25T16:41:14.358Z" tests="2" failures="0" errors="0" time="0.075">
+    <testcase name="HTTP 200" time="0.075" classname="StudentServiceViaGatewayGetApiStudentsId"/>
+    <testcase name="Forwarded via Student Service" time="0.075" classname="StudentServiceViaGatewayGetApiStudentsId"/>
+  </testsuite>
+  <testsuite name="Student Service via Gateway / PUT /api/students/{id}" id="a894b45c-35e2-433d-86ca-1fee3a339021" timestamp="2026-12-25T16:41:14.358Z" tests="2" failures="0" errors="0" time="0.160">
+    <testcase name="HTTP 200" time="0.160" classname="StudentServiceViaGatewayPutApiStudentsId"/>
+    <testcase name="Updated department AI" time="0.160" classname="StudentServiceViaGatewayPutApiStudentsId"/>
+  </testsuite>
+  <testsuite name="Course Service via Gateway / POST /api/courses" id="c29d9a79-08bb-4c1e-acf4-d46808a71bec" timestamp="2026-12-25T16:41:14.358Z" tests="2" failures="0" errors="0" time="1.726">
+    <testcase name="HTTP 201" time="1.726" classname="CourseServiceViaGatewayPostApiCourses"/>
+    <testcase name="Generated courseId" time="1.726" classname="CourseServiceViaGatewayPostApiCourses"/>
+  </testsuite>
+  <testsuite name="Course Service via Gateway / GET /api/courses" id="50771709-0b47-477e-9c64-c0ddd0ed0946" timestamp="2026-12-25T16:41:14.358Z" tests="1" failures="0" errors="0" time="0.142">
+    <testcase name="HTTP 200" time="0.142" classname="CourseServiceViaGatewayGetApiCourses"/>
+  </testsuite>
+  <testsuite name="Course Service via Gateway / GET /api/courses/{id}" id="3b1b334d-311c-4ad7-9b64-03185f2ade74" timestamp="2026-12-25T16:41:14.358Z" tests="1" failures="0" errors="0" time="0.060">
+    <testcase name="HTTP 200" time="0.060" classname="CourseServiceViaGatewayGetApiCoursesId"/>
+  </testsuite>
+  <testsuite name="Course Service via Gateway / PUT /api/courses/{id}" id="5c879624-5824-4f04-a5ef-07e291ec1e49" timestamp="2026-12-25T16:41:14.358Z" tests="2" failures="0" errors="0" time="0.092">
+    <testcase name="HTTP 200" time="0.092" classname="CourseServiceViaGatewayPutApiCoursesId"/>
+    <testcase name="Updated description" time="0.092" classname="CourseServiceViaGatewayPutApiCoursesId"/>
+  </testsuite>
+  <testsuite name="Marks Service via Gateway / POST /api/marks" id="c0a17772-260b-4fe1-ad0a-84fcbac87946" timestamp="2026-12-25T16:41:14.358Z" tests="2" failures="0" errors="0" time="1.143">
+    <testcase name="HTTP 201" time="1.143" classname="MarksServiceViaGatewayPostApiMarks"/>
+    <testcase name="Generated marksId" time="1.143" classname="MarksServiceViaGatewayPostApiMarks"/>
+  </testsuite>
+  <testsuite name="Marks Service via Gateway / GET /api/marks" id="d95ae92b-a6ed-45fa-adc6-a555a71a68bf" timestamp="2026-12-25T16:41:14.358Z" tests="1" failures="0" errors="0" time="0.248">
+    <testcase name="HTTP 200" time="0.248" classname="MarksServiceViaGatewayGetApiMarks"/>
+  </testsuite>
+  <testsuite name="Marks Service via Gateway / GET /api/marks/{id}" id="d7a897f1-0fd3-4115-b4ed-ae40d911fee5" timestamp="2026-12-25T16:41:14.358Z" tests="1" failures="0" errors="0" time="0.041">
+    <testcase name="HTTP 200" time="0.041" classname="MarksServiceViaGatewayGetApiMarksId"/>
+  </testsuite>
+  <testsuite name="Marks Service via Gateway / PUT /api/marks/{id}" id="9abe3950-efba-4530-8240-7260b1263556" timestamp="2026-12-25T16:41:14.358Z" tests="2" failures="0" errors="0" time="0.087">
+    <testcase name="HTTP 200" time="0.087" classname="MarksServiceViaGatewayPutApiMarksId"/>
+    <testcase name="Updated marks 95" time="0.087" classname="MarksServiceViaGatewayPutApiMarksId"/>
+  </testsuite>
+  <testsuite name="Marks Service via Gateway / GET /api/marks/student/{studentId}" id="106728fc-5710-485d-a9de-4db7663c30d5" timestamp="2026-12-25T16:41:14.358Z" tests="1" failures="0" errors="0" time="0.607">
+    <testcase name="HTTP 200" time="0.607" classname="MarksServiceViaGatewayGetApiMarksStudentStudentId"/>
+  </testsuite>
+  <testsuite name="Marks Service via Gateway / GET /api/marks/course/{courseId}" id="ea462b0a-c565-44e1-ab63-30d131f35567" timestamp="2026-12-25T16:41:14.358Z" tests="1" failures="0" errors="0" time="0.054">
+    <testcase name="HTTP 200" time="0.054" classname="MarksServiceViaGatewayGetApiMarksCourseCourseId"/>
+  </testsuite>
+  <testsuite name="OpenFeign via Gateway / GET /api/marks/{id}/details" id="08c9ae65-02a8-4b63-bfd3-02f550b2c864" timestamp="2026-12-25T16:41:14.358Z" tests="3" failures="0" errors="0" time="0.107">
+    <testcase name="HTTP 200" time="0.107" classname="OpenFeignViaGatewayGetApiMarksIdDetails"/>
+    <testcase name="Aggregated student, course, marks match" time="0.107" classname="OpenFeignViaGatewayGetApiMarksIdDetails"/>
+    <testcase name="Has X-Student-Service-Instance header" time="0.107" classname="OpenFeignViaGatewayGetApiMarksIdDetails"/>
+  </testsuite>
+  <testsuite name="Direct vs Gateway Comparison / Direct GET student" id="a11101f8-edb5-4cbc-914c-37eef21916bd" timestamp="2026-12-25T16:41:14.358Z" tests="1" failures="0" errors="0" time="0.036">
+    <testcase name="HTTP 200" time="0.036" classname="DirectVsGatewayComparisonDirectGetStudent"/>
+  </testsuite>
+  <testsuite name="Direct vs Gateway Comparison / Gateway GET student matches direct" id="6a61fb93-5a5d-44a2-ab41-0b7a05d893c0" timestamp="2026-12-25T16:41:14.358Z" tests="2" failures="0" errors="0" time="0.041">
+    <testcase name="HTTP 200" time="0.041" classname="DirectVsGatewayComparisonGatewayGetStudentMatchesDirect"/>
+    <testcase name="Body equals direct Student response" time="0.041" classname="DirectVsGatewayComparisonGatewayGetStudentMatchesDirect"/>
+  </testsuite>
+  <testsuite name="Direct vs Gateway Comparison / Direct GET course" id="627f5058-fa43-4fd6-8e93-9e173091b1b9" timestamp="2026-12-25T16:41:14.358Z" tests="1" failures="0" errors="0" time="0.029">
+    <testcase name="HTTP 200" time="0.029" classname="DirectVsGatewayComparisonDirectGetCourse"/>
+  </testsuite>
+  <testsuite name="Direct vs Gateway Comparison / Gateway GET course matches direct" id="136c240d-5255-413c-84bc-831ebfc7b61c" timestamp="2026-12-25T16:41:14.358Z" tests="2" failures="0" errors="0" time="0.036">
+    <testcase name="HTTP 200" time="0.036" classname="DirectVsGatewayComparisonGatewayGetCourseMatchesDirect"/>
+    <testcase name="Body equals direct Course response" time="0.036" classname="DirectVsGatewayComparisonGatewayGetCourseMatchesDirect"/>
+  </testsuite>
+  <testsuite name="Direct vs Gateway Comparison / Direct GET marks" id="3e601c95-9cc6-4520-8191-2e5965be7e19" timestamp="2026-12-25T16:41:14.358Z" tests="1" failures="0" errors="0" time="0.032">
+    <testcase name="HTTP 200" time="0.032" classname="DirectVsGatewayComparisonDirectGetMarks"/>
+  </testsuite>
+  <testsuite name="Direct vs Gateway Comparison / Gateway GET marks matches direct" id="c1ba4008-f5d1-4c08-b833-5ebf665235dc" timestamp="2026-12-25T16:41:14.358Z" tests="2" failures="0" errors="0" time="0.036">
+    <testcase name="HTTP 200" time="0.036" classname="DirectVsGatewayComparisonGatewayGetMarksMatchesDirect"/>
+    <testcase name="Body equals direct Marks response" time="0.036" classname="DirectVsGatewayComparisonGatewayGetMarksMatchesDirect"/>
+  </testsuite>
+  <testsuite name="Direct vs Gateway Comparison / Direct GET marks details" id="27ae9e52-8dea-4429-97ca-75c5124802fa" timestamp="2026-12-25T16:41:14.358Z" tests="1" failures="0" errors="0" time="0.081">
+    <testcase name="HTTP 200" time="0.081" classname="DirectVsGatewayComparisonDirectGetMarksDetails"/>
+  </testsuite>
+  <testsuite name="Direct vs Gateway Comparison / Gateway GET marks details matches direct" id="62dfc9ea-8e5f-481f-8302-61ff9ba5160f" timestamp="2026-12-25T16:41:14.358Z" tests="2" failures="0" errors="0" time="0.081">
+    <testcase name="HTTP 200" time="0.081" classname="DirectVsGatewayComparisonGatewayGetMarksDetailsMatchesDirect"/>
+    <testcase name="Body equals direct Marks details response" time="0.081" classname="DirectVsGatewayComparisonGatewayGetMarksDetailsMatchesDirect"/>
+  </testsuite>
+  <testsuite name="Service Discovery and LoadBalancer / Inspect STUDENT-SERVICE instances" id="202668e4-db64-4c47-8fa7-0d6467276744" timestamp="2026-12-25T16:41:14.358Z" tests="2" failures="0" errors="0" time="0.009">
+    <testcase name="HTTP 200" time="0.009" classname="ServiceDiscoveryAndLoadBalancerInspectStudentServiceInstances"/>
+    <testcase name="STUDENT-SERVICE UP" time="0.009" classname="ServiceDiscoveryAndLoadBalancerInspectStudentServiceInstances"/>
+  </testsuite>
+  <testsuite name="Service Discovery and LoadBalancer / Route student request via lb://student-service" id="21672938-65b2-4246-ac06-0fe2a27615f8" timestamp="2026-12-25T16:41:14.358Z" tests="2" failures="0" errors="0" time="0.035">
+    <testcase name="HTTP 200" time="0.035" classname="ServiceDiscoveryAndLoadBalancerRouteStudentRequestViaLbStudentService"/>
+    <testcase name="Instance header matches pattern" time="0.035" classname="ServiceDiscoveryAndLoadBalancerRouteStudentRequestViaLbStudentService"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / Unknown Gateway route" id="9000957a-4290-4602-8220-c65556440aca" timestamp="2026-12-25T16:41:14.358Z" tests="1" failures="0" errors="0" time="0.097">
+    <testcase name="HTTP 404" time="0.097" classname="NegativeTestCasesUnknownGatewayRoute"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / Nonexistent student via Gateway" id="895b418c-3723-4188-b092-759f2f604aaf" timestamp="2026-12-25T16:41:14.358Z" tests="1" failures="0" errors="0" time="0.032">
+    <testcase name="HTTP 404" time="0.032" classname="NegativeTestCasesNonexistentStudentViaGateway"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / Nonexistent course via Gateway" id="0fd1af1e-7b10-4487-b990-f184560554c3" timestamp="2026-12-25T16:41:14.358Z" tests="1" failures="0" errors="0" time="0.029">
+    <testcase name="HTTP 404" time="0.029" classname="NegativeTestCasesNonexistentCourseViaGateway"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / Nonexistent marks via Gateway" id="ee58bd50-37ff-4c71-bd57-08345bac38c2" timestamp="2026-12-25T16:41:14.358Z" tests="1" failures="0" errors="0" time="0.054">
+    <testcase name="HTTP 404" time="0.054" classname="NegativeTestCasesNonexistentMarksViaGateway"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / Invalid request body via Gateway" id="b90e27d7-fbcf-4d87-bcf4-21c3dafe3d3d" timestamp="2026-12-25T16:41:14.358Z" tests="1" failures="0" errors="0" time="0.027">
+    <testcase name="HTTP 400" time="0.027" classname="NegativeTestCasesInvalidRequestBodyViaGateway"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / Invalid marks (>100) via Gateway" id="74d634d1-8259-4292-ae77-91fde51d7455" timestamp="2026-12-25T16:41:14.358Z" tests="2" failures="0" errors="0" time="0.052">
+    <testcase name="HTTP 400" time="0.052" classname="NegativeTestCasesInvalidMarks100ViaGateway"/>
+    <testcase name="Validation fieldErrors marks" time="0.052" classname="NegativeTestCasesInvalidMarks100ViaGateway"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / DELETE /api/marks/{id} (cleanup)" id="af8f26ef-0283-427f-9f13-71c50720e733" timestamp="2026-12-25T16:41:14.358Z" tests="1" failures="0" errors="0" time="0.064">
+    <testcase name="HTTP 204" time="0.064" classname="NegativeTestCasesDeleteApiMarksIdCleanup"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / DELETE /api/students/{id} (cleanup)" id="6722803f-571e-4bd1-9bb3-a6e5dd2bcb9f" timestamp="2026-12-25T16:41:14.358Z" tests="1" failures="0" errors="0" time="0.067">
+    <testcase name="HTTP 204" time="0.067" classname="NegativeTestCasesDeleteApiStudentsIdCleanup"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / DELETE /api/courses/{id} (cleanup)" id="180ac9ce-b6f3-4226-a0e6-0e2c0ec4115a" timestamp="2026-12-25T16:41:14.358Z" tests="1" failures="0" errors="0" time="0.064">
+    <testcase name="HTTP 204" time="0.064" classname="NegativeTestCasesDeleteApiCoursesIdCleanup"/>
+  </testsuite>
+</testsuites>

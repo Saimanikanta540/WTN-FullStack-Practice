@@ -1,0 +1,167 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-25T22:10:28.155+05:30  INFO 27796 --- [api-gateway] [           main] c.wtn.apigateway.ApiGatewayApplication   : Starting ApiGatewayApplication v0.0.1-SNAPSHOT using Java 21.0.5 with PID 27796 (D:\WTN-FullStack-Practice\Day-10-API-Gateway\api-gateway\target\api-gateway-0.0.1-SNAPSHOT.jar started by saipa in D:\WTN-FullStack-Practice)
+2026-12-25T22:10:28.171+05:30  INFO 27796 --- [api-gateway] [           main] c.wtn.apigateway.ApiGatewayApplication   : No active profile set, falling back to 1 default profile: "default"
+2026-12-25T22:10:32.979+05:30  INFO 27796 --- [api-gateway] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=9b275e67-60a3-3c0f-808a-00aa34816cc0
+2026-12-25T22:10:38.779+05:30  WARN 27796 --- [api-gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: routes
+2026-12-25T22:10:39.177+05:30  WARN 27796 --- [api-gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: predicates
+2026-12-25T22:10:39.194+05:30  WARN 27796 --- [api-gateway] [           main] o.h.v.i.m.a.CascadingMetaDataBuilder     : HV000271: Using `@Valid` on a container (java.util.List) is deprecated. You should apply the annotation on the type argument(s). Affected element: filters
+2026-12-25T22:10:39.808+05:30  INFO 27796 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2026-12-25T22:10:39.814+05:30  INFO 27796 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2026-12-25T22:10:39.846+05:30  INFO 27796 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2026-12-25T22:10:39.848+05:30  INFO 27796 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2026-12-25T22:10:39.850+05:30  INFO 27796 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2026-12-25T22:10:39.857+05:30  INFO 27796 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2026-12-25T22:10:39.859+05:30  INFO 27796 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2026-12-25T22:10:39.861+05:30  INFO 27796 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2026-12-25T22:10:39.866+05:30  INFO 27796 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2026-12-25T22:10:39.868+05:30  INFO 27796 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2026-12-25T22:10:39.869+05:30  INFO 27796 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2026-12-25T22:10:39.870+05:30  INFO 27796 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Version]
+2026-12-25T22:10:39.870+05:30  INFO 27796 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [XForwardedRemoteAddr]
+2026-12-25T22:10:39.875+05:30  INFO 27796 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2026-12-25T22:10:39.876+05:30  INFO 27796 --- [api-gateway] [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2026-12-25T22:10:40.752+05:30  INFO 27796 --- [api-gateway] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
+2026-12-25T22:10:41.199+05:30  WARN 27796 --- [api-gateway] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-12-25T22:10:41.296+05:30  INFO 27796 --- [api-gateway] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-12-25T22:10:41.381+05:30  INFO 27796 --- [api-gateway] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-12-25T22:10:41.393+05:30  INFO 27796 --- [api-gateway] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-12-25T22:10:41.417+05:30  INFO 27796 --- [api-gateway] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-25T22:10:41.421+05:30  INFO 27796 --- [api-gateway] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-25T22:10:41.437+05:30  INFO 27796 --- [api-gateway] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-25T22:10:41.443+05:30  INFO 27796 --- [api-gateway] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-25T22:10:41.444+05:30  INFO 27796 --- [api-gateway] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-25T22:10:41.446+05:30  INFO 27796 --- [api-gateway] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-12-25T22:10:41.447+05:30  INFO 27796 --- [api-gateway] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-25T22:10:43.361+05:30  INFO 27796 --- [api-gateway] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-25T22:10:43.372+05:30  INFO 27796 --- [api-gateway] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 5
+2026-12-25T22:10:43.375+05:30  INFO 27796 --- [api-gateway] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-12-25T22:10:43.379+05:30  INFO 27796 --- [api-gateway] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1798216843378 with initial instances count: 0
+2026-12-25T22:10:43.384+05:30  INFO 27796 --- [api-gateway] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application API-GATEWAY with eureka with status UP
+2026-12-25T22:10:43.385+05:30  INFO 27796 --- [api-gateway] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1798216843385, current=UP, previous=STARTING]
+2026-12-25T22:10:43.392+05:30  INFO 27796 --- [api-gateway] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_API-GATEWAY/api-gateway:18080: registering service...
+2026-12-25T22:10:43.812+05:30  INFO 27796 --- [api-gateway] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_API-GATEWAY/api-gateway:18080 - registration status: 204
+2026-12-25T22:10:43.938+05:30  INFO 27796 --- [api-gateway] [           main] o.s.boot.reactor.netty.NettyWebServer    : Netty started on port 18080 (http)
+2026-12-25T22:10:43.942+05:30  INFO 27796 --- [api-gateway] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 18080
+2026-12-25T22:10:44.053+05:30  INFO 27796 --- [api-gateway] [           main] c.wtn.apigateway.ApiGatewayApplication   : Started ApiGatewayApplication in 17.964 seconds (process running for 20.357)
+2026-12-25T22:10:48.401+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-25T22:10:48.412+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-25T22:10:48.414+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-25T22:10:48.415+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-25T22:10:48.418+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-25T22:10:48.419+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application version is -1: false
+2026-12-25T22:10:48.420+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-25T22:10:48.430+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-25T22:10:53.473+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-25T22:10:53.477+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-25T22:10:53.478+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-25T22:10:53.479+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-25T22:10:53.480+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-25T22:10:53.481+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application version is -1: false
+2026-12-25T22:10:53.482+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-25T22:10:53.500+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-25T22:10:58.529+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-25T22:10:58.532+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-25T22:10:58.533+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-25T22:10:58.534+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-25T22:10:58.535+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-25T22:10:58.536+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application version is -1: false
+2026-12-25T22:10:58.538+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-25T22:10:58.555+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-25T22:11:03.576+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-25T22:11:03.579+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-25T22:11:03.580+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-25T22:11:03.580+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-25T22:11:03.581+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-25T22:11:03.582+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application version is -1: false
+2026-12-25T22:11:03.582+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-25T22:11:03.626+05:30  INFO 27796 --- [api-gateway] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-25T22:12:34.548+05:30 ERROR 27796 --- [api-gateway] [ctor-http-nio-4] b.w.a.e.AbstractErrorWebExceptionHandler : [e964d3df-41]  500 Server Error for HTTP GET "/api/courses"
+
+io.netty.channel.AbstractChannel$AnnotatedConnectException: Connection refused: getsockopt: /172.30.208.1:8082
+	Suppressed: The stacktrace has been enhanced by Reactor, refer to additional information below: 
+Error has been observed at the following site(s):
+	*__checkpoint ⇢ org.springframework.cloud.gateway.filter.WeightCalculatorWebFilter@2b43f314
+	*__checkpoint ⇢ HTTP GET "/api/courses" [ExceptionHandlingWebHandler]
+Original Stack Trace:
+Caused by: java.net.ConnectException: Connection refused: getsockopt
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method) ~[na:na]
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682) ~[na:na]
+	at java.base/sun.nio.ch.SocketChannelImpl.finishConnect(SocketChannelImpl.java:973) ~[na:na]
+	at io.netty.channel.socket.nio.NioSocketChannel.doFinishConnect(NioSocketChannel.java:330) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.finishConnect(AbstractNioChannel.java:387) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.handle(AbstractNioChannel.java:435) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.channel.nio.NioIoHandler$DefaultNioRegistration.handle(NioIoHandler.java:388) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.channel.nio.NioIoHandler.processSelectedKey(NioIoHandler.java:564) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.channel.nio.NioIoHandler.processSelectedKeysOptimized(NioIoHandler.java:539) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.channel.nio.NioIoHandler.processSelectedKeys(NioIoHandler.java:480) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.channel.nio.NioIoHandler.run(NioIoHandler.java:452) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:299) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:216) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1244) ~[netty-common-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74) ~[netty-common-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30) ~[netty-common-4.2.22.Final.jar!/:4.2.22.Final]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+2026-12-25T22:12:48.754+05:30 ERROR 27796 --- [api-gateway] [ctor-http-nio-4] b.w.a.e.AbstractErrorWebExceptionHandler : [e964d3df-43]  500 Server Error for HTTP GET "/api/courses"
+
+io.netty.channel.AbstractChannel$AnnotatedConnectException: Connection refused: getsockopt: /172.30.208.1:8082
+	Suppressed: The stacktrace has been enhanced by Reactor, refer to additional information below: 
+Error has been observed at the following site(s):
+	*__checkpoint ⇢ org.springframework.cloud.gateway.filter.WeightCalculatorWebFilter@2b43f314
+	*__checkpoint ⇢ HTTP GET "/api/courses" [ExceptionHandlingWebHandler]
+Original Stack Trace:
+Caused by: java.net.ConnectException: Connection refused: getsockopt
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method) ~[na:na]
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682) ~[na:na]
+	at java.base/sun.nio.ch.SocketChannelImpl.finishConnect(SocketChannelImpl.java:973) ~[na:na]
+	at io.netty.channel.socket.nio.NioSocketChannel.doFinishConnect(NioSocketChannel.java:330) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.finishConnect(AbstractNioChannel.java:387) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.handle(AbstractNioChannel.java:435) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.channel.nio.NioIoHandler$DefaultNioRegistration.handle(NioIoHandler.java:388) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.channel.nio.NioIoHandler.processSelectedKey(NioIoHandler.java:564) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.channel.nio.NioIoHandler.processSelectedKeysOptimized(NioIoHandler.java:539) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.channel.nio.NioIoHandler.processSelectedKeys(NioIoHandler.java:480) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.channel.nio.NioIoHandler.run(NioIoHandler.java:452) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:299) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:216) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1244) ~[netty-common-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74) ~[netty-common-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30) ~[netty-common-4.2.22.Final.jar!/:4.2.22.Final]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+2026-12-25T22:12:53.421+05:30 ERROR 27796 --- [api-gateway] [ctor-http-nio-4] b.w.a.e.AbstractErrorWebExceptionHandler : [e964d3df-47]  500 Server Error for HTTP DELETE "/api/courses/5"
+
+io.netty.channel.AbstractChannel$AnnotatedConnectException: Connection refused: getsockopt: /172.30.208.1:8082
+	Suppressed: The stacktrace has been enhanced by Reactor, refer to additional information below: 
+Error has been observed at the following site(s):
+	*__checkpoint ⇢ org.springframework.cloud.gateway.filter.WeightCalculatorWebFilter@2b43f314
+	*__checkpoint ⇢ HTTP DELETE "/api/courses/5" [ExceptionHandlingWebHandler]
+Original Stack Trace:
+Caused by: java.net.ConnectException: Connection refused: getsockopt
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method) ~[na:na]
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:682) ~[na:na]
+	at java.base/sun.nio.ch.SocketChannelImpl.finishConnect(SocketChannelImpl.java:973) ~[na:na]
+	at io.netty.channel.socket.nio.NioSocketChannel.doFinishConnect(NioSocketChannel.java:330) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.finishConnect(AbstractNioChannel.java:387) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.handle(AbstractNioChannel.java:435) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.channel.nio.NioIoHandler$DefaultNioRegistration.handle(NioIoHandler.java:388) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.channel.nio.NioIoHandler.processSelectedKey(NioIoHandler.java:564) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.channel.nio.NioIoHandler.processSelectedKeysOptimized(NioIoHandler.java:539) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.channel.nio.NioIoHandler.processSelectedKeys(NioIoHandler.java:480) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.channel.nio.NioIoHandler.run(NioIoHandler.java:452) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:299) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:216) ~[netty-transport-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1244) ~[netty-common-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74) ~[netty-common-4.2.22.Final.jar!/:4.2.22.Final]
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30) ~[netty-common-4.2.22.Final.jar!/:4.2.22.Final]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+

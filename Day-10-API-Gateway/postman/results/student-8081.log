@@ -1,0 +1,95 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-25T22:10:27.600+05:30  INFO 26088 --- [student-service] [           main] c.w.s.StudentServiceApplication          : Starting StudentServiceApplication v0.0.1-SNAPSHOT using Java 21.0.5 with PID 26088 (D:\WTN-FullStack-Practice\Day-10-API-Gateway\student-service\target\student-service-0.0.1-SNAPSHOT.jar started by saipa in D:\WTN-FullStack-Practice)
+2026-12-25T22:10:27.624+05:30  INFO 26088 --- [student-service] [           main] c.w.s.StudentServiceApplication          : No active profile set, falling back to 1 default profile: "default"
+2026-12-25T22:10:31.633+05:30  INFO 26088 --- [student-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-25T22:10:32.358+05:30  INFO 26088 --- [student-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 635 ms. Found 1 JPA repository interface.
+2026-12-25T22:10:33.053+05:30  INFO 26088 --- [student-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=d5a5ad7a-e2a6-3ca9-823c-8728e878c07b
+2026-12-25T22:10:36.347+05:30  INFO 26088 --- [student-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8081 (http)
+2026-12-25T22:10:36.652+05:30  INFO 26088 --- [student-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-25T22:10:36.669+05:30  INFO 26088 --- [student-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2026-12-25T22:10:36.828+05:30  INFO 26088 --- [student-service] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 8974 ms
+2026-12-25T22:10:37.915+05:30  INFO 26088 --- [student-service] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-25T22:10:38.221+05:30  INFO 26088 --- [student-service] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-25T22:10:40.016+05:30  INFO 26088 --- [student-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-25T22:10:40.120+05:30  INFO 26088 --- [student-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-25T22:10:41.600+05:30  INFO 26088 --- [student-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@19f1be04
+2026-12-25T22:10:41.606+05:30  INFO 26088 --- [student-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-25T22:10:41.848+05:30  INFO 26088 --- [student-service] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/studentdb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.40
+	Default catalog/schema: studentdb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-25T22:10:44.436+05:30  INFO 26088 --- [student-service] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-25T22:10:44.541+05:30  INFO 26088 --- [student-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-25T22:10:44.707+05:30  INFO 26088 --- [student-service] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-25T22:10:47.609+05:30  INFO 26088 --- [student-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
+2026-12-25T22:10:47.912+05:30  WARN 26088 --- [student-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-12-25T22:10:47.997+05:30  INFO 26088 --- [student-service] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-12-25T22:10:48.102+05:30  INFO 26088 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-12-25T22:10:48.111+05:30  INFO 26088 --- [student-service] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-12-25T22:10:48.131+05:30  INFO 26088 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-25T22:10:48.133+05:30  INFO 26088 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-25T22:10:48.135+05:30  INFO 26088 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-25T22:10:48.140+05:30  INFO 26088 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-25T22:10:48.140+05:30  INFO 26088 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-25T22:10:48.141+05:30  INFO 26088 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-12-25T22:10:48.142+05:30  INFO 26088 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-25T22:10:49.500+05:30  INFO 26088 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-25T22:10:49.508+05:30  INFO 26088 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 5
+2026-12-25T22:10:49.513+05:30  INFO 26088 --- [student-service] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-12-25T22:10:49.522+05:30  INFO 26088 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1798216849520 with initial instances count: 0
+2026-12-25T22:10:49.533+05:30  INFO 26088 --- [student-service] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application STUDENT-SERVICE with eureka with status UP
+2026-12-25T22:10:49.536+05:30  INFO 26088 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1798216849536, current=UP, previous=STARTING]
+2026-12-25T22:10:49.542+05:30  INFO 26088 --- [student-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_STUDENT-SERVICE/student-service:8081: registering service...
+2026-12-25T22:10:49.698+05:30  INFO 26088 --- [student-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8081 (http) with context path '/'
+2026-12-25T22:10:49.704+05:30  INFO 26088 --- [student-service] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8081
+2026-12-25T22:10:49.737+05:30  INFO 26088 --- [student-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_STUDENT-SERVICE/student-service:8081 - registration status: 204
+2026-12-25T22:10:49.827+05:30  INFO 26088 --- [student-service] [           main] c.w.s.StudentServiceApplication          : Started StudentServiceApplication in 23.854 seconds (process running for 26.214)
+2026-12-25T22:11:15.870+05:30  INFO 26088 --- [student-service] [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-25T22:11:15.872+05:30  INFO 26088 --- [student-service] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-25T22:11:15.874+05:30  INFO 26088 --- [student-service] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-25T22:11:16.116+05:30  INFO 26088 --- [student-service] [nio-8081-exec-1] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] POST /students
+2026-12-25T22:11:17.217+05:30  INFO 26088 --- [student-service] [nio-8081-exec-2] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] GET /students
+2026-12-25T22:11:17.417+05:30  INFO 26088 --- [student-service] [nio-8081-exec-5] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] GET /students/21
+2026-12-25T22:11:17.588+05:30  INFO 26088 --- [student-service] [nio-8081-exec-6] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] PUT /students/21
+2026-12-25T22:11:19.524+05:30  INFO 26088 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-25T22:11:19.525+05:30  INFO 26088 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-25T22:11:19.525+05:30  INFO 26088 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-25T22:11:19.527+05:30  INFO 26088 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-25T22:11:19.527+05:30  INFO 26088 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-25T22:11:19.534+05:30  INFO 26088 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application version is -1: false
+2026-12-25T22:11:19.535+05:30  INFO 26088 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-25T22:11:19.568+05:30  INFO 26088 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-25T22:11:21.045+05:30  INFO 26088 --- [student-service] [nio-8081-exec-9] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] GET /students/21
+2026-12-25T22:11:21.856+05:30  INFO 26088 --- [student-service] [io-8081-exec-10] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] GET /students/21
+2026-12-25T22:11:22.874+05:30  INFO 26088 --- [student-service] [nio-8081-exec-4] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] GET /students/21
+2026-12-25T22:11:23.045+05:30  INFO 26088 --- [student-service] [nio-8081-exec-7] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] GET /students/21
+2026-12-25T22:11:23.172+05:30  INFO 26088 --- [student-service] [nio-8081-exec-8] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] GET /students/21
+2026-12-25T22:11:23.820+05:30  INFO 26088 --- [student-service] [nio-8081-exec-1] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] GET /students/21
+2026-12-25T22:11:24.007+05:30  INFO 26088 --- [student-service] [nio-8081-exec-2] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] GET /students/21
+2026-12-25T22:11:24.274+05:30  INFO 26088 --- [student-service] [nio-8081-exec-5] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] GET /students/21
+2026-12-25T22:11:24.565+05:30  INFO 26088 --- [student-service] [nio-8081-exec-6] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] GET /students/999999
+2026-12-25T22:11:25.370+05:30  INFO 26088 --- [student-service] [io-8081-exec-10] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] DELETE /students/21
+2026-12-25T22:12:10.405+05:30  INFO 26088 --- [student-service] [nio-8081-exec-3] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] POST /students
+2026-12-25T22:12:10.530+05:30  INFO 26088 --- [student-service] [nio-8081-exec-7] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] GET /students/22
+2026-12-25T22:12:10.752+05:30  INFO 26088 --- [student-service] [nio-8081-exec-8] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] GET /students/22
+2026-12-25T22:12:10.881+05:30  INFO 26088 --- [student-service] [nio-8081-exec-1] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] GET /students/22
+2026-12-25T22:12:11.008+05:30  INFO 26088 --- [student-service] [nio-8081-exec-2] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] GET /students/22
+2026-12-25T22:12:11.159+05:30  INFO 26088 --- [student-service] [nio-8081-exec-5] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] GET /students/22
+2026-12-25T22:12:34.616+05:30  INFO 26088 --- [student-service] [nio-8081-exec-6] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] GET /students/22
