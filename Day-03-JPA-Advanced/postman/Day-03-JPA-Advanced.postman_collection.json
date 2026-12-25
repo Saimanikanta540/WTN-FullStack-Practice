@@ -1,0 +1,1512 @@
+{
+  "info": {
+    "_postman_id": "2378c160-688a-4c18-8970-d0a0b83f4888",
+    "name": "WTN Day 03 | Advanced JPA",
+    "description": "Run once in order on localhost. Each run adds two students, two addresses, one department and two courses. Only a new temporary student is updated and deleted.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 | Dedicated sample data",
+      "item": [
+        {
+          "name": "Create department",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"run\", pm.variables.replaceIn(\"{{$guid}}\").slice(0,8));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "if (pm.response.code === 201 && Number.isSafeInteger(b.departmentId)) pm.variables.set(\"dept\", b.departmentId);",
+                  "pm.test(\"Create department\", () => pm.expect(Boolean(b.departmentId > 0)).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "2a9e0842-05ad-4579-9eeb-da9b527f2e3e",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"departmentName\": \"WTN-{{run}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/departments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "departments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create java",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "if (pm.response.code === 201 && Number.isSafeInteger(b.courseId)) pm.variables.set(\"java\", b.courseId);",
+                  "pm.test(\"Create java\", () => pm.expect(Boolean(b.courseId > 0)).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "758c0bb2-0ed2-4c6b-8c49-15fdd625e5a8",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseName\": \"java-{{run}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/courses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "courses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create sql",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "if (pm.response.code === 201 && Number.isSafeInteger(b.courseId)) pm.variables.set(\"sql\", b.courseId);",
+                  "pm.test(\"Create sql\", () => pm.expect(Boolean(b.courseId > 0)).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "b00b1c79-d931-44ee-b4ab-92a98efa2d61",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseName\": \"sql-{{run}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/courses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "courses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Anika",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "if (pm.response.code === 201 && Number.isSafeInteger(b.studentId)) pm.variables.set(\"a\", b.studentId);",
+                  "pm.test(\"Create Anika\", () => pm.expect(Boolean(b.studentId > 0 && b.address.addressId > 0 && b.department.departmentId === v(\"dept\") && b.courses[0].courseId === v(\"java\"))).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "43cc524e-89c0-44a2-a7ba-7948af9af83e",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Anika-{{run}}\",\n  \"email\": \"Anika-{{run}}@example.test\",\n  \"marks\": 92,\n  \"department\": {\n    \"departmentId\": {{dept}}\n  },\n  \"address\": {\n    \"city\": \"Pune\",\n    \"street\": \"12 Sample Lane\",\n    \"state\": \"Maharashtra\",\n    \"pincode\": \"411001\"\n  },\n  \"courses\": [\n    {\n      \"courseId\": {{java}}\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/students",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Ravi",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "if (pm.response.code === 201 && Number.isSafeInteger(b.studentId)) pm.variables.set(\"b\", b.studentId);",
+                  "pm.test(\"Create Ravi\", () => pm.expect(Boolean(b.studentId > 0 && b.address.addressId > 0 && b.department.departmentId === v(\"dept\") && b.courses[0].courseId === v(\"java\"))).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "c160d3f4-917b-4a8d-a6ce-a9bb037f171e",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Ravi-{{run}}\",\n  \"email\": \"Ravi-{{run}}@example.test\",\n  \"marks\": 80,\n  \"department\": {\n    \"departmentId\": {{dept}}\n  },\n  \"address\": {\n    \"city\": \"Kochi\",\n    \"street\": \"12 Sample Lane\",\n    \"state\": \"Kerala\",\n    \"pincode\": \"682001\"\n  },\n  \"courses\": [\n    {\n      \"courseId\": {{java}}\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/students",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "b0895bc3-ad24-494e-b2a1-433bd51e71dd"
+    },
+    {
+      "name": "02 | Relationships and lookups",
+      "item": [
+        {
+          "name": "List departments",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "pm.test(\"List departments\", () => pm.expect(Boolean(b.some(x => x.departmentId === v(\"dept\")))).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "46453e7d-6424-4234-9a93-54924e83d6a7",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/departments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "departments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Find departments",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "pm.test(\"Find departments\", () => pm.expect(Boolean(b.departmentId === v(\"dept\"))).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "5ac474b5-be26-4de6-a26e-ff9f128cee11",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/departments/{{dept}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "departments",
+                "{{dept}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List courses",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "pm.test(\"List courses\", () => pm.expect(Boolean(b.some(x => x.courseId === v(\"java\")))).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "b329b9d9-7dc9-454d-9b6b-27c04203e783",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/courses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "courses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Find courses",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "pm.test(\"Find courses\", () => pm.expect(Boolean(b.courseId === v(\"java\"))).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "3621d0fa-f867-4809-99c7-8a9885e7ed49",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/courses/{{java}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "courses",
+                "{{java}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List students",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "pm.test(\"List students\", () => pm.expect(Boolean(b.some(x => x.studentId === v(\"a\")))).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "cde7abc8-96a8-453b-ab75-5bfb1e77cbce",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Find students",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "pm.test(\"Find students\", () => pm.expect(Boolean(b.studentId === v(\"a\"))).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "32e61a10-721a-49fe-8fa9-202a9516270d",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/{{a}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{a}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "One address per student",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "pm.test(\"One address per student\", () => pm.expect(Boolean(b.city === \"Pune\" && b.addressId > 0)).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "be2d3f0f-7fb9-42cd-bcf9-5d30936fc64d",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/{{a}}/address",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{a}}",
+                "address"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Department has both students",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "pm.test(\"Department has both students\", () => pm.expect(Boolean(b.length === 2 && [\"a\",\"b\"].every(k => b.some(x => x.studentId === v(k))) && b[0].address.addressId !== b[1].address.addressId)).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "07eb9935-0e20-4796-9948-06cab41df297",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/departments/{{dept}}/students",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "departments",
+                "{{dept}}",
+                "students"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Shared course roster",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "pm.test(\"Shared course roster\", () => pm.expect(Boolean(b.length === 2 && [\"a\",\"b\"].every(k => b.some(x => x.studentId === v(k))))).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "2c68e85a-dc84-4322-862e-61f68a930078",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/courses/{{java}}/students",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "courses",
+                "{{java}}",
+                "students"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Enroll in second course",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.variables.has(\"a\") || !pm.variables.get(\"run\") || !Number.isSafeInteger(pm.variables.get(\"a\"))) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "pm.test(\"Enroll in second course\", () => pm.expect(Boolean(b.courses.length === 2)).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "d0829ce5-0fdb-460b-8df8-f7fa67a11777",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/{{a}}/courses/{{sql}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{a}}",
+                "courses",
+                "{{sql}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unenroll sample only",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.variables.has(\"a\") || !pm.variables.get(\"run\") || !Number.isSafeInteger(pm.variables.get(\"a\"))) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "pm.test(\"Unenroll sample only\", () => pm.expect(Boolean(b.courses.length === 1 && b.courses[0].courseId === v(\"java\"))).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "97691df2-7b77-4c47-a8a7-f021a078ebe1",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/{{a}}/courses/{{sql}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{a}}",
+                "courses",
+                "{{sql}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Restore enrollment",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.variables.has(\"a\") || !pm.variables.get(\"run\") || !Number.isSafeInteger(pm.variables.get(\"a\"))) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "pm.test(\"Restore enrollment\", () => pm.expect(Boolean(b.courses.length === 2)).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "354b63ec-6deb-4bd1-8a80-a99ce80f625f",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/{{a}}/courses/{{sql}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{a}}",
+                "courses",
+                "{{sql}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Both courses persisted",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "pm.test(\"Both courses persisted\", () => pm.expect(Boolean(b.length === 2 && [\"java\",\"sql\"].every(k => b.some(x => x.courseId === v(k))))).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "d2a08f8c-22b0-4d66-9ea4-e6ece7967c24",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/{{a}}/courses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{a}}",
+                "courses"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "404d8dd3-bde3-4cc3-bb82-f0507299fea0"
+    },
+    {
+      "name": "03 | Pagination, filtering and JPQL",
+      "item": [
+        {
+          "name": "Second page",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "pm.test(\"Second page\", () => pm.expect(Boolean(b.pageNumber === 1 && b.content.length === 1 && b.totalPages === b.totalElements)).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "b0ac962c-3e4d-4af4-b4b0-2be00485cd5c",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/paginated?page=1&size=1&sortBy=marks&direction=desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "paginated"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "1"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "marks"
+                },
+                {
+                  "key": "direction",
+                  "value": "desc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Name ascending",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "pm.test(\"Name ascending\", () => pm.expect(Boolean(b.length >= 2 && b.every((x,i) => !i || (b[i-1].studentName||\"\").localeCompare(x.studentName||\"\",\"en\",{sensitivity:\"base\"}) <= 0))).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "df2368a0-81b6-4cf9-a032-fa9e5bb32237",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/sorted?sortBy=studentName&direction=asc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "sorted"
+              ],
+              "query": [
+                {
+                  "key": "sortBy",
+                  "value": "studentName"
+                },
+                {
+                  "key": "direction",
+                  "value": "asc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Marks descending",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "pm.test(\"Marks descending\", () => pm.expect(Boolean(b.length >= 2 && b.every((x,i) => !i || x.marks === null || b[i-1].marks >= x.marks))).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "a4da3374-45fe-471a-b739-b4a5e9e452d9",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/sorted?sortBy=marks&direction=desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "sorted"
+              ],
+              "query": [
+                {
+                  "key": "sortBy",
+                  "value": "marks"
+                },
+                {
+                  "key": "direction",
+                  "value": "desc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Department filter",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "pm.test(\"Department filter\", () => pm.expect(Boolean(b.length === 2 && [\"a\",\"b\"].every(k => b.some(x => x.studentId === v(k))))).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "0ae87581-c32b-40a7-b87f-f7bf1ce59093",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/department/WTN-{{run}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "department",
+                "WTN-{{run}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Exact name",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "pm.test(\"Exact name\", () => pm.expect(Boolean(b.length === 1 && b[0].studentId === v(\"a\"))).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "1b124a91-8d57-495f-ac8a-7ea0e135b114",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/name/Anika-{{run}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "name",
+                "Anika-{{run}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Greater than 80",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "pm.test(\"Greater than 80\", () => pm.expect(Boolean(b.some(x => x.studentId === v(\"a\")) && b.every(x => x.marks > 80))).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "39457d87-416a-4dc9-bd5a-2359049e7a4b",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/marks/80",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "marks",
+                "80"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "JPQL inclusive marks",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "pm.test(\"JPQL inclusive marks\", () => pm.expect(Boolean(b.some(x => x.studentId === v(\"b\")) && b.every(x => x.marks >= 80))).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "65143335-9671-4c41-b2a2-5a9aefe45557",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/jpql/marks?minMarks=80",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "jpql",
+                "marks"
+              ],
+              "query": [
+                {
+                  "key": "minMarks",
+                  "value": "80"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "JPQL strict department threshold",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "pm.test(\"JPQL strict department threshold\", () => pm.expect(Boolean(b.length === 1 && b[0].studentId === v(\"a\"))).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "4ce87034-b9d0-44cd-a175-10b1c9094470",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/jpql/department?department=WTN-{{run}}&minMarks=80",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "jpql",
+                "department"
+              ],
+              "query": [
+                {
+                  "key": "department",
+                  "value": "WTN-{{run}}"
+                },
+                {
+                  "key": "minMarks",
+                  "value": "80"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "JPQL course join",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "pm.test(\"JPQL course join\", () => pm.expect(Boolean(b.length === 2 && [\"a\",\"b\"].every(k => b.some(x => x.studentId === v(k))))).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "1d835e0a-deb1-4e10-a37b-ff0ca6c66178",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/jpql/course?courseName=java-{{run}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "jpql",
+                "course"
+              ],
+              "query": [
+                {
+                  "key": "courseName",
+                  "value": "java-{{run}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "ea1152d8-8770-4d0d-9270-4b21ef159602"
+    },
+    {
+      "name": "04 | Temporary student lifecycle",
+      "item": [
+        {
+          "name": "Create temporary student",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "if (pm.response.code === 201 && Number.isSafeInteger(b.studentId)) pm.variables.set(\"tmp\", b.studentId);",
+                  "pm.test(\"Create temporary student\", () => pm.expect(Boolean(b.studentId > 0)).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "72f72333-2512-4bd1-8bbf-3cafa198884e",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Temporary-{{run}}\",\n  \"marks\": 60,\n  \"email\": \"temp-{{run}}@example.test\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/students",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update temporary student",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.variables.has(\"tmp\") || !pm.variables.get(\"run\") || !Number.isSafeInteger(pm.variables.get(\"tmp\"))) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "pm.test(\"Update temporary student\", () => pm.expect(Boolean(b.marks === 65 && b.studentId === v(\"tmp\"))).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "88a37ac4-f768-40f0-8189-62358a7c2301",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Temporary-{{run}}\",\n  \"marks\": 65,\n  \"email\": \"temp-{{run}}@example.test\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/students/{{tmp}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{tmp}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete temporary student",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.variables.has(\"tmp\") || !pm.variables.get(\"run\") || !Number.isSafeInteger(pm.variables.get(\"tmp\"))) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "id": "83b15c96-480f-4767-a5fb-16ed127edfa6",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/{{tmp}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{tmp}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "4b33a2bc-d759-4046-adb3-3fa8cb8cb2f9"
+    },
+    {
+      "name": "05 | Negative cases",
+      "item": [
+        {
+          "name": "Deleted ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "id": "ad3df75a-89d3-4a55-b01a-4c4adce20148",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/{{tmp}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{tmp}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reject page=-1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "pm.test(\"Reject page=-1\", () => pm.expect(Boolean(!!b.error)).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "e3acf2d8-bb67-48d9-a8c7-6f171523578a",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/paginated?page=-1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "paginated"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "-1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reject size=0",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "pm.test(\"Reject size=0\", () => pm.expect(Boolean(!!b.error)).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "e1e521e8-fd72-4d07-b2cb-d3bc55c2ecf5",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/paginated?size=0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "paginated"
+              ],
+              "query": [
+                {
+                  "key": "size",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reject sortBy=invalid",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "pm.test(\"Reject sortBy=invalid\", () => pm.expect(Boolean(!!b.error)).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "907de505-6019-448c-b75c-549ed958b7d4",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/paginated?sortBy=invalid",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "paginated"
+              ],
+              "query": [
+                {
+                  "key": "sortBy",
+                  "value": "invalid"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reject direction=bad",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "const b = pm.response.json(), v = k => pm.variables.get(k);",
+                  "pm.test(\"Reject direction=bad\", () => pm.expect(Boolean(!!b.error)).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "id": "e758a8cc-db03-4360-9be8-d7ed2814653b",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/paginated?direction=bad",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "paginated"
+              ],
+              "query": [
+                {
+                  "key": "direction",
+                  "value": "bad"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Duplicate department",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ],
+          "id": "e7ca2c77-b0c9-4171-9a61-f7e87d126f3a",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"departmentName\": \"WTN-{{run}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/departments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "departments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Blank course",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "id": "616f8dae-10aa-421f-b148-e8b9b12d6f49",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseName\": \" \"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/courses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "courses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Missing department",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "id": "6a30dfc7-6b61-4952-858b-7ed6b36fe9af",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/departments/-1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "departments",
+                "-1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Missing course",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "id": "2ebae556-becd-4f07-8b6b-2d972c52b5a6",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/courses/-1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "courses",
+                "-1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "c77b42db-53e4-4db3-a646-7e396bef8fbf"
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    }
+  ]
+}
