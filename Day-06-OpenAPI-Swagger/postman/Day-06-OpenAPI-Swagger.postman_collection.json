@@ -1,0 +1,457 @@
+{
+  "info": {
+    "_postman_id": "1975b2c8-4ba4-48d0-a69a-d31ff9edeb4d",
+    "name": "WTN Day 06 | API Documentation using OpenAPI",
+    "description": "Collection v2.1 verifying OpenAPI 3 documentation, Swagger UI availability, Student CRUD (GET/POST/PUT/PATCH/DELETE), Departments & Courses, and documented error responses. Run folders in order with No Environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    }
+  ],
+  "item": [
+    {
+      "id": "b465bb23-f16d-488b-97ae-08c60abf5926",
+      "name": "OpenAPI and Swagger UI",
+      "item": [
+        {
+          "id": "b9fef424-4ac8-401d-9207-5dc13eeff08d",
+          "name": "Get OpenAPI JSON spec",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v3/api-docs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v3",
+                "api-docs"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"OpenAPI metadata\", () => {",
+                  "    pm.expect(b.openapi).to.be.a(\"string\");",
+                  "    pm.expect(b.info.title).to.equal(\"Student Management REST API\");",
+                  "    pm.expect(b.paths).to.include.keys(\"/students\", \"/students/{id}\", \"/departments\", \"/courses\");",
+                  "    pm.expect(b.components.schemas).to.include.keys(\"Student\", \"StudentRequest\", \"Address\", \"Department\", \"Course\", \"ApiErrorResponse\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "4be160a4-9e26-41c4-8114-12cf8a94a48f",
+          "name": "Get Swagger UI HTML",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/swagger-ui/index.html",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "swagger-ui",
+                "index.html"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Serves Swagger UI HTML\", () => pm.expect(pm.response.text().toLowerCase()).to.include(\"swagger\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a39c7528-cbb8-4b5d-a53d-b9856bc02e84",
+      "name": "Student CRUD",
+      "item": [
+        {
+          "id": "0fffed8b-4b85-458d-a4eb-8b2a5544e735",
+          "name": "Create student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/students",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Day06 Demo\",\n  \"email\": \"day06-demo-{{run}}@example.test\",\n  \"marks\": 86\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"run\", pm.variables.replaceIn(\"{{$guid}}\"));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Created student\", () => pm.expect(b.studentId).to.be.a(\"number\").and.greaterThan(0));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"tempId\", b.studentId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "333a8859-dea1-4f62-8bcc-b4fd47a4c73b",
+          "name": "Get all students",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Returns array\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "851e57bb-b4f5-4992-9af2-5aa27ac2e359",
+          "name": "Get student by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/{{tempId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{tempId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Matches name\", () => pm.expect(pm.response.json().studentName).to.equal(\"Day06 Demo\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "f6f55873-f8aa-43ec-8349-b2e9404ce2fb",
+          "name": "Update student",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/students/{{tempId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{tempId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Day06 Updated\",\n  \"email\": \"day06-demo-{{run}}@example.test\",\n  \"marks\": 93\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Updated fields\", () => { pm.expect(b.studentName).to.equal(\"Day06 Updated\"); pm.expect(b.marks).to.equal(93); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "77895e79-aa99-48f6-a662-922cd7c82ae4",
+          "name": "Patch student marks",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/{{tempId}}/marks?marks=95",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{tempId}}",
+                "marks"
+              ],
+              "query": [
+                {
+                  "key": "marks",
+                  "value": "95"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Updated marks\", () => pm.expect(pm.response.json().marks).to.equal(95));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "5014d5b1-1737-47f9-9d5f-7b3a1d80ad54",
+          "name": "Delete temporary student",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/{{tempId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{tempId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+                  "pm.test(\"Empty body\", () => pm.expect(pm.response.text()).to.equal(\"\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "af1e42ce-257b-47e8-b580-e34c061e9f21",
+      "name": "Departments and Courses",
+      "item": [
+        {
+          "id": "2d9c6eff-f3eb-4d38-ac1f-2b8f7fe44112",
+          "name": "Get all departments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/departments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "departments"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "bd02e090-3768-4579-9590-76b276255674",
+          "name": "Get all courses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/courses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "courses"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4cd6cc93-01cb-47da-9141-48587951a367",
+      "name": "Documented Error Responses",
+      "item": [
+        {
+          "id": "1f72e9ca-c539-48e0-9d5f-d7a54c965055",
+          "name": "GET deleted student 404",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/students/{{tempId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{tempId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Error schema fields\", () => pm.expect(pm.response.json()).to.include.keys(\"timestamp\",\"status\",\"error\",\"message\",\"path\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "adb34458-4224-43d2-9db3-fea54649ee09",
+          "name": "POST invalid student 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/students",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "students"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"   \",\n  \"email\": \"invalid\",\n  \"marks\": 120\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Has fieldErrors\", () => pm.expect(pm.response.json().fieldErrors).to.include.keys(\"studentName\",\"email\",\"marks\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
