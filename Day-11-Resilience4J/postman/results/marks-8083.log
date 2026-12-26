@@ -1,0 +1,70 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-26T17:39:37.786+05:30  INFO 15612 --- [marks-service] [           main] c.w.m.MarksServiceApplication            : Starting MarksServiceApplication v0.0.1-SNAPSHOT using Java 21.0.5 with PID 15612 (D:\WTN-FullStack-Practice\Day-11-Resilience4J\marks-service\target\marks-service-0.0.1-SNAPSHOT.jar started by saipa in D:\WTN-FullStack-Practice)
+2026-12-26T17:39:37.798+05:30  INFO 15612 --- [marks-service] [           main] c.w.m.MarksServiceApplication            : No active profile set, falling back to 1 default profile: "default"
+2026-12-26T17:39:42.136+05:30  INFO 15612 --- [marks-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-26T17:39:42.659+05:30  INFO 15612 --- [marks-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 490 ms. Found 1 JPA repository interface.
+2026-12-26T17:39:44.039+05:30  INFO 15612 --- [marks-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=b1b55454-f029-3edb-a715-6e853165d2c8
+2026-12-26T17:39:47.519+05:30  INFO 15612 --- [marks-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8083 (http)
+2026-12-26T17:39:47.591+05:30  INFO 15612 --- [marks-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-26T17:39:47.593+05:30  INFO 15612 --- [marks-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2026-12-26T17:39:47.903+05:30  INFO 15612 --- [marks-service] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 9781 ms
+2026-12-26T17:39:49.655+05:30  INFO 15612 --- [marks-service] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-26T17:39:49.901+05:30  INFO 15612 --- [marks-service] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-26T17:39:52.303+05:30  INFO 15612 --- [marks-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-26T17:39:52.452+05:30  INFO 15612 --- [marks-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-26T17:39:55.900+05:30  INFO 15612 --- [marks-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3d2b13b1
+2026-12-26T17:39:55.905+05:30  INFO 15612 --- [marks-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-26T17:39:56.182+05:30  INFO 15612 --- [marks-service] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/marksdb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.40
+	Default catalog/schema: marksdb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-26T17:39:58.986+05:30  INFO 15612 --- [marks-service] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-26T17:39:59.147+05:30  INFO 15612 --- [marks-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26T17:39:59.353+05:30  INFO 15612 --- [marks-service] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-26T17:40:01.185+05:30  INFO 15612 --- [marks-service] [           main] o.s.c.openfeign.FeignClientFactoryBean   : For 'student-service' URL not provided. Will try picking an instance via load-balancing.
+2026-12-26T17:40:01.488+05:30  INFO 15612 --- [marks-service] [           main] o.s.c.openfeign.FeignClientFactoryBean   : For 'course-service' URL not provided. Will try picking an instance via load-balancing.
+2026-12-26T17:40:03.099+05:30  INFO 15612 --- [marks-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
+2026-12-26T17:40:03.178+05:30  WARN 15612 --- [marks-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-12-26T17:40:03.247+05:30  INFO 15612 --- [marks-service] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-12-26T17:40:03.316+05:30  INFO 15612 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-12-26T17:40:03.326+05:30  INFO 15612 --- [marks-service] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-12-26T17:40:03.358+05:30  INFO 15612 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-26T17:40:03.358+05:30  INFO 15612 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-26T17:40:03.359+05:30  INFO 15612 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-26T17:40:03.360+05:30  INFO 15612 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-26T17:40:03.360+05:30  INFO 15612 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-26T17:40:03.361+05:30  INFO 15612 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-12-26T17:40:03.361+05:30  INFO 15612 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-26T17:40:04.278+05:30  INFO 15612 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-26T17:40:04.282+05:30  INFO 15612 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 5
+2026-12-26T17:40:04.286+05:30  INFO 15612 --- [marks-service] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-12-26T17:40:04.289+05:30  INFO 15612 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1798287004288 with initial instances count: 1
+2026-12-26T17:40:04.295+05:30  INFO 15612 --- [marks-service] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application MARKS-SERVICE with eureka with status UP
+2026-12-26T17:40:04.296+05:30  INFO 15612 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1798287004296, current=UP, previous=STARTING]
+2026-12-26T17:40:04.299+05:30  INFO 15612 --- [marks-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_MARKS-SERVICE/marks-service:8083: registering service...
+2026-12-26T17:40:04.342+05:30  INFO 15612 --- [marks-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8083 (http) with context path '/'
+2026-12-26T17:40:04.345+05:30  INFO 15612 --- [marks-service] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8083
+2026-12-26T17:40:04.388+05:30  INFO 15612 --- [marks-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_MARKS-SERVICE/marks-service:8083 - registration status: 204
+2026-12-26T17:40:04.436+05:30  INFO 15612 --- [marks-service] [           main] c.w.m.MarksServiceApplication            : Started MarksServiceApplication in 28.582 seconds (process running for 31.427)
+2026-12-26T17:41:01.142+05:30  INFO 15612 --- [marks-service] [nio-8083-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-26T17:41:01.144+05:30  INFO 15612 --- [marks-service] [nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-26T17:41:01.148+05:30  INFO 15612 --- [marks-service] [nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms
+2026-12-26T17:41:02.605+05:30  INFO 15612 --- [marks-service] [nio-8083-exec-4] c.wtn.marksservice.service.MarksService  : [FEIGN student-service] marksId=6 served by student-service:8081
+2026-12-26T17:41:04.457+05:30  INFO 15612 --- [marks-service] [nio-8083-exec-2] c.wtn.marksservice.service.MarksService  : [FEIGN student-service] marksId=6 served by student-service:8081

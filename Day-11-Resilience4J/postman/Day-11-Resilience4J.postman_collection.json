@@ -1,0 +1,1503 @@
+{
+  "info": {
+    "_postman_id": "684ec65f-507c-43f7-a158-539976a85c41",
+    "name": "WTN Day 11 | Resilience4J Circuit Breaker",
+    "description": "Tests Eureka, Student/Course/Marks CRUD, Gateway regression, Actuator monitoring, and the complete Resilience4J courseService circuit breaker lifecycle (CLOSED -> OPEN -> HALF_OPEN -> failed/successful recovery). Run folders 1-6, 10, 11 when all services are UP. Run folders 7-9 step-by-step while stopping/restarting course-service as documented in README.md.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "gatewayBaseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "eurekaBaseUrl",
+      "value": "http://localhost:8761"
+    },
+    {
+      "key": "studentBaseUrl",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "courseBaseUrl",
+      "value": "http://localhost:8082"
+    },
+    {
+      "key": "marksBaseUrl",
+      "value": "http://localhost:8083"
+    },
+    {
+      "key": "studentId",
+      "value": ""
+    },
+    {
+      "key": "courseId",
+      "value": ""
+    },
+    {
+      "key": "marksId",
+      "value": ""
+    },
+    {
+      "key": "runTag",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "id": "53384ec9-9098-4124-974d-c5ebd455cd94",
+      "name": "Eureka Registry",
+      "item": [
+        {
+          "id": "9e4bf55a-2073-4b69-8c3c-8505e8b08d18",
+          "name": "Get Eureka registry",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{eurekaBaseUrl}}/eureka/apps",
+              "host": [
+                "{{eurekaBaseUrl}}"
+              ],
+              "path": [
+                "eureka",
+                "apps"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const apps = pm.response.json().applications.application;",
+                  "const names = (Array.isArray(apps) ? apps : [apps]).map(a => a.name);",
+                  "pm.test(\"All 4 Eureka clients registered\", () => pm.expect(names).to.include.members([\"API-GATEWAY\", \"STUDENT-SERVICE\", \"COURSE-SERVICE\", \"MARKS-SERVICE\"]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "10d59102-3d96-4ac6-a770-07d537af4bfe",
+          "name": "Verify STUDENT-SERVICE UP",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{eurekaBaseUrl}}/eureka/apps/STUDENT-SERVICE",
+              "host": [
+                "{{eurekaBaseUrl}}"
+              ],
+              "path": [
+                "eureka",
+                "apps",
+                "STUDENT-SERVICE"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const app = pm.response.json().application;",
+                  "pm.test(\"STUDENT-SERVICE UP\", () => {",
+                  "    pm.expect(app.name).to.equal(\"STUDENT-SERVICE\");",
+                  "    const list = Array.isArray(app.instance) ? app.instance : [app.instance];",
+                  "    pm.expect(list.some(i => i.status === \"UP\")).to.equal(true);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "42f48bb1-74e6-46a6-bcbc-c783919a6bcd",
+          "name": "Verify COURSE-SERVICE UP",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{eurekaBaseUrl}}/eureka/apps/COURSE-SERVICE",
+              "host": [
+                "{{eurekaBaseUrl}}"
+              ],
+              "path": [
+                "eureka",
+                "apps",
+                "COURSE-SERVICE"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const app = pm.response.json().application;",
+                  "pm.test(\"COURSE-SERVICE UP\", () => {",
+                  "    pm.expect(app.name).to.equal(\"COURSE-SERVICE\");",
+                  "    const list = Array.isArray(app.instance) ? app.instance : [app.instance];",
+                  "    pm.expect(list.some(i => i.status === \"UP\")).to.equal(true);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "98a6fdf2-ef78-4fc1-9568-1780f64b9aaa",
+          "name": "Verify MARKS-SERVICE UP",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{eurekaBaseUrl}}/eureka/apps/MARKS-SERVICE",
+              "host": [
+                "{{eurekaBaseUrl}}"
+              ],
+              "path": [
+                "eureka",
+                "apps",
+                "MARKS-SERVICE"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const app = pm.response.json().application;",
+                  "pm.test(\"MARKS-SERVICE UP\", () => {",
+                  "    pm.expect(app.name).to.equal(\"MARKS-SERVICE\");",
+                  "    const list = Array.isArray(app.instance) ? app.instance : [app.instance];",
+                  "    pm.expect(list.some(i => i.status === \"UP\")).to.equal(true);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "a70bb70b-7001-4d63-9995-0d9b4f03bf96",
+          "name": "Verify API-GATEWAY UP",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{eurekaBaseUrl}}/eureka/apps/API-GATEWAY",
+              "host": [
+                "{{eurekaBaseUrl}}"
+              ],
+              "path": [
+                "eureka",
+                "apps",
+                "API-GATEWAY"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const app = pm.response.json().application;",
+                  "pm.test(\"API-GATEWAY UP\", () => {",
+                  "    pm.expect(app.name).to.equal(\"API-GATEWAY\");",
+                  "    const list = Array.isArray(app.instance) ? app.instance : [app.instance];",
+                  "    pm.expect(list.some(i => i.status === \"UP\")).to.equal(true);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ec7e1658-6460-48fe-ab75-6536d23a39ae",
+      "name": "Student Service",
+      "item": [
+        {
+          "id": "c86bb9d6-b8b8-43bd-b1e9-7567bc4aa5bc",
+          "name": "Create student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Day11 Student\",\n  \"department\": \"CSE\",\n  \"email\": \"day11-{{runTag}}@example.test\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"runTag\", pm.variables.replaceIn(\"{{$guid}}\").slice(0, 8));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"studentId\", b.studentId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "d38cadec-0d0f-4d4f-a249-b3cca2564981",
+          "name": "Get student by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students/{{studentId}}",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{studentId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d88025c1-9376-40a3-87db-a200f7cfdf5a",
+      "name": "Course Service",
+      "item": [
+        {
+          "id": "881a127e-e36d-47a6-a6f1-71797a7467b6",
+          "name": "Create course",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{courseBaseUrl}}/courses",
+              "host": [
+                "{{courseBaseUrl}}"
+              ],
+              "path": [
+                "courses"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseName\": \"Day11 Resilience4J {{runTag}}\",\n  \"courseCode\": \"D11-{{runTag}}\",\n  \"description\": \"Circuit breaker demo\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"courseId\", b.courseId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "2adfc845-41d0-421d-822a-b6708f045c9a",
+          "name": "Get course by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{courseBaseUrl}}/courses/{{courseId}}",
+              "host": [
+                "{{courseBaseUrl}}"
+              ],
+              "path": [
+                "courses",
+                "{{courseId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1b8ebf39-f02f-4a70-b449-c553094ad923",
+      "name": "Marks Service",
+      "item": [
+        {
+          "id": "f0af9e2f-bb15-4b17-a9c1-643faaf254ba",
+          "name": "Create marks",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{marksBaseUrl}}/marks",
+              "host": [
+                "{{marksBaseUrl}}"
+              ],
+              "path": [
+                "marks"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": {{studentId}},\n  \"courseId\": {{courseId}},\n  \"marks\": 91\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"marksId\", pm.response.json().marksId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "74f53452-2bc2-48d3-97c5-b772b19e587d",
+          "name": "Get aggregated marks details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{marksBaseUrl}}/marks/{{marksId}}/details",
+              "host": [
+                "{{marksBaseUrl}}"
+              ],
+              "path": [
+                "marks",
+                "{{marksId}}",
+                "details"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3798b6a4-db27-4a31-bd56-f2134183e645",
+      "name": "Gateway Regression Tests",
+      "item": [
+        {
+          "id": "8a2e6836-6a64-4edb-9312-0f8c5cc5b779",
+          "name": "GET /api/students/{id} via Gateway",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gatewayBaseUrl}}/api/students/{{studentId}}",
+              "host": [
+                "{{gatewayBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "students",
+                "{{studentId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "bdd1d0ce-3758-485e-a036-ed12162accec",
+          "name": "GET /api/courses/{id} via Gateway",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gatewayBaseUrl}}/api/courses/{{courseId}}",
+              "host": [
+                "{{gatewayBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "{{courseId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "4c52863b-4cbb-4f71-8757-3ea407c07246",
+          "name": "GET /api/marks/{id}/details via Gateway",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gatewayBaseUrl}}/api/marks/{{marksId}}/details",
+              "host": [
+                "{{gatewayBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "marks",
+                "{{marksId}}",
+                "details"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "ca51dbc6-79fe-40fd-88a2-ece7f3359b42",
+          "name": "GET /api/students/{studentId}/course/{courseId} via Gateway",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gatewayBaseUrl}}/api/students/{{studentId}}/course/{{courseId}}",
+              "host": [
+                "{{gatewayBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "students",
+                "{{studentId}}",
+                "course",
+                "{{courseId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Normal student + course response\", () => {",
+                  "    pm.expect(b.studentId).to.equal(Number(pm.collectionVariables.get(\"studentId\")));",
+                  "    pm.expect(b.course.courseId).to.equal(Number(pm.collectionVariables.get(\"courseId\")));",
+                  "    pm.expect(b.courseServiceAvailable).to.equal(true);",
+                  "    pm.expect(b.fallback).to.equal(false);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ae68421e-0965-4137-9da0-e643a1b7d865",
+      "name": "Circuit Breaker \u2014 CLOSED",
+      "description": "Run while Course Service is UP.",
+      "item": [
+        {
+          "id": "7a405ef3-0811-4bd5-bb09-3f9b1a869091",
+          "name": "Get student and course (normal)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students/{{studentId}}/course/{{courseId}}",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{studentId}}",
+                "course",
+                "{{courseId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Normal student + course response\", () => {",
+                  "    pm.expect(b.studentId).to.equal(Number(pm.collectionVariables.get(\"studentId\")));",
+                  "    pm.expect(b.course.courseId).to.equal(Number(pm.collectionVariables.get(\"courseId\")));",
+                  "    pm.expect(b.courseServiceAvailable).to.equal(true);",
+                  "    pm.expect(b.fallback).to.equal(false);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "a55393a5-8e8e-4c44-b17c-4ef3a71af152",
+          "name": "Confirm CLOSED state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/actuator/circuitbreakers",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "actuator",
+                "circuitbreakers"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"CircuitBreaker state is CLOSED\", () => pm.expect(pm.response.json().circuitBreakers.courseService.state).to.equal(\"CLOSED\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ee5c7612-afe4-4fbc-9e70-b283064c0fa2",
+      "name": "Circuit Breaker \u2014 OPEN and Fallback",
+      "description": "CONTROLLED OUTAGE PHASE: Stop ONLY course-service (8082) before running this folder. Send calls 1-5 to open the circuit, then call 6 to verify rejection.",
+      "item": [
+        {
+          "id": "bef7d748-d13c-4d7f-a143-f2fd7dd3a88c",
+          "name": "Fallback call 1 (Course DOWN)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students/{{studentId}}/course/{{courseId}}",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{studentId}}",
+                "course",
+                "{{courseId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200 degraded partial-success\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Fallback flags and student preserved\", () => {",
+                  "    pm.expect(b.studentId).to.equal(Number(pm.collectionVariables.get(\"studentId\")));",
+                  "    pm.expect(b.course).to.equal(null);",
+                  "    pm.expect(b.courseServiceAvailable).to.equal(false);",
+                  "    pm.expect(b.fallback).to.equal(true);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "2bece5ef-d7e5-4fcb-9b48-a7af6b063f1c",
+          "name": "Fallback call 2 (Course DOWN)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students/{{studentId}}/course/{{courseId}}",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{studentId}}",
+                "course",
+                "{{courseId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200 degraded partial-success\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Fallback flags and student preserved\", () => {",
+                  "    pm.expect(b.studentId).to.equal(Number(pm.collectionVariables.get(\"studentId\")));",
+                  "    pm.expect(b.course).to.equal(null);",
+                  "    pm.expect(b.courseServiceAvailable).to.equal(false);",
+                  "    pm.expect(b.fallback).to.equal(true);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "20a364be-eaf1-49d7-83fb-740cd0a4999e",
+          "name": "Fallback call 3 (Course DOWN)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students/{{studentId}}/course/{{courseId}}",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{studentId}}",
+                "course",
+                "{{courseId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200 degraded partial-success\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Fallback flags and student preserved\", () => {",
+                  "    pm.expect(b.studentId).to.equal(Number(pm.collectionVariables.get(\"studentId\")));",
+                  "    pm.expect(b.course).to.equal(null);",
+                  "    pm.expect(b.courseServiceAvailable).to.equal(false);",
+                  "    pm.expect(b.fallback).to.equal(true);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "54c1651a-91d8-46de-b114-aefc89bc2310",
+          "name": "Fallback call 4 (Course DOWN)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students/{{studentId}}/course/{{courseId}}",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{studentId}}",
+                "course",
+                "{{courseId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200 degraded partial-success\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Fallback flags and student preserved\", () => {",
+                  "    pm.expect(b.studentId).to.equal(Number(pm.collectionVariables.get(\"studentId\")));",
+                  "    pm.expect(b.course).to.equal(null);",
+                  "    pm.expect(b.courseServiceAvailable).to.equal(false);",
+                  "    pm.expect(b.fallback).to.equal(true);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "1f8f6302-24b4-4d77-9d94-572604decfae",
+          "name": "Fallback call 5 (trips OPEN)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students/{{studentId}}/course/{{courseId}}",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{studentId}}",
+                "course",
+                "{{courseId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200 degraded partial-success\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Fallback flags and student preserved\", () => {",
+                  "    pm.expect(b.studentId).to.equal(Number(pm.collectionVariables.get(\"studentId\")));",
+                  "    pm.expect(b.course).to.equal(null);",
+                  "    pm.expect(b.courseServiceAvailable).to.equal(false);",
+                  "    pm.expect(b.fallback).to.equal(true);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "bb813b95-67c0-47ca-a8c9-bc6cd9b8a947",
+          "name": "Verify OPEN state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/actuator/circuitbreakers",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "actuator",
+                "circuitbreakers"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"CircuitBreaker state is OPEN\", () => pm.expect(pm.response.json().circuitBreakers.courseService.state).to.equal(\"OPEN\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "8070c24b-f0e1-4eaa-973b-04d2f0ee17a3",
+          "name": "Rejected call while OPEN",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students/{{studentId}}/course/{{courseId}}",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{studentId}}",
+                "course",
+                "{{courseId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200 degraded partial-success\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Fallback flags and student preserved\", () => {",
+                  "    pm.expect(b.studentId).to.equal(Number(pm.collectionVariables.get(\"studentId\")));",
+                  "    pm.expect(b.course).to.equal(null);",
+                  "    pm.expect(b.courseServiceAvailable).to.equal(false);",
+                  "    pm.expect(b.fallback).to.equal(true);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "11bce8cc-6a10-48ee-acc1-329ad3e56a54",
+      "name": "Circuit Breaker \u2014 HALF_OPEN",
+      "description": "CONTROLLED PHASE: Wait 16 seconds after entering OPEN state (waitDurationInOpenState=15s). Confirm automatic transition to HALF_OPEN.",
+      "item": [
+        {
+          "id": "6296173f-787b-414c-b193-fdefcfccacdd",
+          "name": "Confirm HALF_OPEN state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/actuator/circuitbreakers",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "actuator",
+                "circuitbreakers"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"CircuitBreaker state is HALF_OPEN\", () => pm.expect(pm.response.json().circuitBreakers.courseService.state).to.equal(\"HALF_OPEN\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "28bc0c65-4072-4b6b-9e06-67d4673a4f0b",
+          "name": "Failed trial call (optional failed recovery)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students/{{studentId}}/course/{{courseId}}",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{studentId}}",
+                "course",
+                "{{courseId}}"
+              ]
+            },
+            "description": "Run while Course Service is still stopped to demonstrate HALF_OPEN -> OPEN failed recovery."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200 degraded partial-success\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Fallback flags and student preserved\", () => {",
+                  "    pm.expect(b.studentId).to.equal(Number(pm.collectionVariables.get(\"studentId\")));",
+                  "    pm.expect(b.course).to.equal(null);",
+                  "    pm.expect(b.courseServiceAvailable).to.equal(false);",
+                  "    pm.expect(b.fallback).to.equal(true);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "df90d692-58a2-4f1f-9f3f-f1f2bf369f4b",
+      "name": "Circuit Breaker \u2014 Recovery",
+      "description": "CONTROLLED RECOVERY PHASE: Restart course-service (8082), wait until UP in Eureka, and wait until circuit enters HALF_OPEN. Send 2 successful trial calls to recover to CLOSED.",
+      "item": [
+        {
+          "id": "97881fe6-89b6-4430-9179-28a124db852a",
+          "name": "Trial call 1 (Course UP)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students/{{studentId}}/course/{{courseId}}",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{studentId}}",
+                "course",
+                "{{courseId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Normal student + course response\", () => {",
+                  "    pm.expect(b.studentId).to.equal(Number(pm.collectionVariables.get(\"studentId\")));",
+                  "    pm.expect(b.course.courseId).to.equal(Number(pm.collectionVariables.get(\"courseId\")));",
+                  "    pm.expect(b.courseServiceAvailable).to.equal(true);",
+                  "    pm.expect(b.fallback).to.equal(false);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "4328746c-7077-4b1b-a545-0d14249b60a5",
+          "name": "Trial call 2 (recovers CLOSED)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students/{{studentId}}/course/{{courseId}}",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{studentId}}",
+                "course",
+                "{{courseId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Normal student + course response\", () => {",
+                  "    pm.expect(b.studentId).to.equal(Number(pm.collectionVariables.get(\"studentId\")));",
+                  "    pm.expect(b.course.courseId).to.equal(Number(pm.collectionVariables.get(\"courseId\")));",
+                  "    pm.expect(b.courseServiceAvailable).to.equal(true);",
+                  "    pm.expect(b.fallback).to.equal(false);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "5f654aca-e2ca-4830-bd6d-725e3cfbabe1",
+          "name": "Confirm recovered CLOSED state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/actuator/circuitbreakers",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "actuator",
+                "circuitbreakers"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"CircuitBreaker state is CLOSED\", () => pm.expect(pm.response.json().circuitBreakers.courseService.state).to.equal(\"CLOSED\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "61707bf9-9625-47ad-8a73-9fb39dad7ba2",
+      "name": "Actuator Monitoring",
+      "item": [
+        {
+          "id": "5f7f8e3d-f672-4f34-87e4-c899c53f5628",
+          "name": "GET /actuator/health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/actuator/health",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "actuator",
+                "health"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Health includes circuitBreakers\", () => pm.expect(pm.response.json().components).to.have.property(\"circuitBreakers\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "4138844c-078c-4f1f-86f3-4fc7c35ea55e",
+          "name": "GET /actuator/circuitbreakers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/actuator/circuitbreakers",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "actuator",
+                "circuitbreakers"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Has courseService breaker\", () => pm.expect(pm.response.json().circuitBreakers).to.have.property(\"courseService\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "54ba17af-d5fe-4e6b-826c-6fa3f0f44a80",
+          "name": "GET /actuator/circuitbreakerevents",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/actuator/circuitbreakerevents",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "actuator",
+                "circuitbreakerevents"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Has circuitBreakerEvents array\", () => pm.expect(pm.response.json().circuitBreakerEvents).to.be.an(\"array\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "8c08065d-315c-4920-87e0-183b49284e63",
+          "name": "GET /actuator/metrics/resilience4j.circuitbreaker.state",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/actuator/metrics/resilience4j.circuitbreaker.state",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "actuator",
+                "metrics",
+                "resilience4j.circuitbreaker.state"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "57764e59-ce82-469a-91bb-30c197eca725",
+      "name": "Negative Test Cases",
+      "description": "Run while all services are UP (and includes cleanup deletes at the end).",
+      "item": [
+        {
+          "id": "1433e31b-e64a-40d8-9fb4-40977e73df0b",
+          "name": "Nonexistent student (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students/999999/course/{{courseId}}",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students",
+                "999999",
+                "course",
+                "{{courseId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "9f0deebe-b922-4140-96ab-8545473390a0",
+          "name": "Nonexistent course (404, not counted)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students/{{studentId}}/course/999999",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{studentId}}",
+                "course",
+                "999999"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Course not found message\", () => pm.expect(pm.response.json().message).to.include(\"Course not found\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "760eb93f-65a8-4fe5-8814-efd5a5a73b29",
+          "name": "Confirm circuit still CLOSED after 404s",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/actuator/circuitbreakers",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "actuator",
+                "circuitbreakers"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"CircuitBreaker state is CLOSED\", () => pm.expect(pm.response.json().circuitBreakers.courseService.state).to.equal(\"CLOSED\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "c1745400-2c22-4cc9-82e6-6d4a38e0da7b",
+          "name": "Cleanup: DELETE marks",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{marksBaseUrl}}/marks/{{marksId}}",
+              "host": [
+                "{{marksBaseUrl}}"
+              ],
+              "path": [
+                "marks",
+                "{{marksId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "12441fbd-c5ab-4dc4-b51e-567385ee39f3",
+          "name": "Cleanup: DELETE student",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students/{{studentId}}",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{studentId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "254f5961-d873-4837-8c3b-d9d0ac745090",
+          "name": "Cleanup: DELETE course",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{courseBaseUrl}}/courses/{{courseId}}",
+              "host": [
+                "{{courseBaseUrl}}"
+              ],
+              "path": [
+                "courses",
+                "{{courseId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

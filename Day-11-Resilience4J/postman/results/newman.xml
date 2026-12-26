@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="WTN Day 11 | Resilience4J Circuit Breaker" tests="27" time="9.562">
+  <testsuite name="Eureka Registry / Get Eureka registry" id="9e4bf55a-2073-4b69-8c3c-8505e8b08d18" timestamp="2026-12-26T12:10:54.724Z" tests="2" failures="0" errors="0" time="0.134">
+    <testcase name="HTTP 200" time="0.134" classname="EurekaRegistryGetEurekaRegistry"/>
+    <testcase name="All 4 Eureka clients registered" time="0.134" classname="EurekaRegistryGetEurekaRegistry"/>
+  </testsuite>
+  <testsuite name="Eureka Registry / Verify STUDENT-SERVICE UP" id="10d59102-3d96-4ac6-a770-07d537af4bfe" timestamp="2026-12-26T12:10:54.724Z" tests="2" failures="0" errors="0" time="0.017">
+    <testcase name="HTTP 200" time="0.017" classname="EurekaRegistryVerifyStudentServiceUp"/>
+    <testcase name="STUDENT-SERVICE UP" time="0.017" classname="EurekaRegistryVerifyStudentServiceUp"/>
+  </testsuite>
+  <testsuite name="Eureka Registry / Verify COURSE-SERVICE UP" id="42f48bb1-74e6-46a6-bcbc-c783919a6bcd" timestamp="2026-12-26T12:10:54.724Z" tests="2" failures="0" errors="0" time="0.012">
+    <testcase name="HTTP 200" time="0.012" classname="EurekaRegistryVerifyCourseServiceUp"/>
+    <testcase name="COURSE-SERVICE UP" time="0.012" classname="EurekaRegistryVerifyCourseServiceUp"/>
+  </testsuite>
+  <testsuite name="Eureka Registry / Verify MARKS-SERVICE UP" id="98a6fdf2-ef78-4fc1-9568-1780f64b9aaa" timestamp="2026-12-26T12:10:54.724Z" tests="2" failures="0" errors="0" time="0.009">
+    <testcase name="HTTP 200" time="0.009" classname="EurekaRegistryVerifyMarksServiceUp"/>
+    <testcase name="MARKS-SERVICE UP" time="0.009" classname="EurekaRegistryVerifyMarksServiceUp"/>
+  </testsuite>
+  <testsuite name="Eureka Registry / Verify API-GATEWAY UP" id="a70bb70b-7001-4d63-9995-0d9b4f03bf96" timestamp="2026-12-26T12:10:54.724Z" tests="2" failures="0" errors="0" time="0.008">
+    <testcase name="HTTP 200" time="0.008" classname="EurekaRegistryVerifyApiGatewayUp"/>
+    <testcase name="API-GATEWAY UP" time="0.008" classname="EurekaRegistryVerifyApiGatewayUp"/>
+  </testsuite>
+  <testsuite name="Student Service / Create student" id="c86bb9d6-b8b8-43bd-b1e9-7567bc4aa5bc" timestamp="2026-12-26T12:10:54.724Z" tests="1" failures="0" errors="0" time="2.549">
+    <testcase name="HTTP 201" time="2.549" classname="StudentServiceCreateStudent"/>
+  </testsuite>
+  <testsuite name="Student Service / Get student by ID" id="d38cadec-0d0f-4d4f-a249-b3cca2564981" timestamp="2026-12-26T12:10:54.724Z" tests="1" failures="0" errors="0" time="0.085">
+    <testcase name="HTTP 200" time="0.085" classname="StudentServiceGetStudentById"/>
+  </testsuite>
+  <testsuite name="Course Service / Create course" id="881a127e-e36d-47a6-a6f1-71797a7467b6" timestamp="2026-12-26T12:10:54.724Z" tests="1" failures="0" errors="0" time="2.167">
+    <testcase name="HTTP 201" time="2.167" classname="CourseServiceCreateCourse"/>
+  </testsuite>
+  <testsuite name="Course Service / Get course by ID" id="2adfc845-41d0-421d-822a-b6708f045c9a" timestamp="2026-12-26T12:10:54.724Z" tests="1" failures="0" errors="0" time="0.095">
+    <testcase name="HTTP 200" time="0.095" classname="CourseServiceGetCourseById"/>
+  </testsuite>
+  <testsuite name="Marks Service / Create marks" id="f0af9e2f-bb15-4b17-a9c1-643faaf254ba" timestamp="2026-12-26T12:10:54.724Z" tests="1" failures="0" errors="0" time="1.428">
+    <testcase name="HTTP 201" time="1.428" classname="MarksServiceCreateMarks"/>
+  </testsuite>
+  <testsuite name="Marks Service / Get aggregated marks details" id="74f53452-2bc2-48d3-97c5-b772b19e587d" timestamp="2026-12-26T12:10:54.724Z" tests="1" failures="0" errors="0" time="0.145">
+    <testcase name="HTTP 200" time="0.145" classname="MarksServiceGetAggregatedMarksDetails"/>
+  </testsuite>
+  <testsuite name="Gateway Regression Tests / GET /api/students/{id} via Gateway" id="8a2e6836-6a64-4edb-9312-0f8c5cc5b779" timestamp="2026-12-26T12:10:54.724Z" tests="1" failures="0" errors="0" time="1.116">
+    <testcase name="HTTP 200" time="1.116" classname="GatewayRegressionTestsGetApiStudentsIdViaGateway"/>
+  </testsuite>
+  <testsuite name="Gateway Regression Tests / GET /api/courses/{id} via Gateway" id="bdd1d0ce-3758-485e-a036-ed12162accec" timestamp="2026-12-26T12:10:54.724Z" tests="1" failures="0" errors="0" time="0.274">
+    <testcase name="HTTP 200" time="0.274" classname="GatewayRegressionTestsGetApiCoursesIdViaGateway"/>
+  </testsuite>
+  <testsuite name="Gateway Regression Tests / GET /api/marks/{id}/details via Gateway" id="4c52863b-4cbb-4f71-8757-3ea407c07246" timestamp="2026-12-26T12:10:54.724Z" tests="1" failures="0" errors="0" time="0.168">
+    <testcase name="HTTP 200" time="0.168" classname="GatewayRegressionTestsGetApiMarksIdDetailsViaGateway"/>
+  </testsuite>
+  <testsuite name="Gateway Regression Tests / GET /api/students/{studentId}/course/{courseId} via Gateway" id="ca51dbc6-79fe-40fd-88a2-ece7f3359b42" timestamp="2026-12-26T12:10:54.724Z" tests="2" failures="0" errors="0" time="0.584">
+    <testcase name="HTTP 200" time="0.584" classname="GatewayRegressionTestsGetApiStudentsStudentIdCourseCourseIdViaGateway"/>
+    <testcase name="Normal student + course response" time="0.584" classname="GatewayRegressionTestsGetApiStudentsStudentIdCourseCourseIdViaGateway"/>
+  </testsuite>
+  <testsuite name="Circuit Breaker — CLOSED / Get student and course (normal)" id="7a405ef3-0811-4bd5-bb09-3f9b1a869091" timestamp="2026-12-26T12:10:54.724Z" tests="2" failures="0" errors="0" time="0.040">
+    <testcase name="HTTP 200" time="0.040" classname="CircuitBreakerClosedGetStudentAndCourseNormal"/>
+    <testcase name="Normal student + course response" time="0.040" classname="CircuitBreakerClosedGetStudentAndCourseNormal"/>
+  </testsuite>
+  <testsuite name="Circuit Breaker — CLOSED / Confirm CLOSED state" id="a55393a5-8e8e-4c44-b17c-4ef3a71af152" timestamp="2026-12-26T12:10:54.724Z" tests="2" failures="0" errors="0" time="0.066">
+    <testcase name="HTTP 200" time="0.066" classname="CircuitBreakerClosedConfirmClosedState"/>
+    <testcase name="CircuitBreaker state is CLOSED" time="0.066" classname="CircuitBreakerClosedConfirmClosedState"/>
+  </testsuite>
+  <testsuite name="Actuator Monitoring / GET /actuator/health" id="5f7f8e3d-f672-4f34-87e4-c899c53f5628" timestamp="2026-12-26T12:10:54.724Z" tests="2" failures="0" errors="0" time="0.097">
+    <testcase name="HTTP 200" time="0.097" classname="ActuatorMonitoringGetActuatorHealth"/>
+    <testcase name="Health includes circuitBreakers" time="0.097" classname="ActuatorMonitoringGetActuatorHealth"/>
+  </testsuite>
+  <testsuite name="Actuator Monitoring / GET /actuator/circuitbreakers" id="4138844c-078c-4f1f-86f3-4fc7c35ea55e" timestamp="2026-12-26T12:10:54.724Z" tests="2" failures="0" errors="0" time="0.012">
+    <testcase name="HTTP 200" time="0.012" classname="ActuatorMonitoringGetActuatorCircuitbreakers"/>
+    <testcase name="Has courseService breaker" time="0.012" classname="ActuatorMonitoringGetActuatorCircuitbreakers"/>
+  </testsuite>
+  <testsuite name="Actuator Monitoring / GET /actuator/circuitbreakerevents" id="54ba17af-d5fe-4e6b-826c-6fa3f0f44a80" timestamp="2026-12-26T12:10:54.724Z" tests="2" failures="0" errors="0" time="0.039">
+    <testcase name="HTTP 200" time="0.039" classname="ActuatorMonitoringGetActuatorCircuitbreakerevents"/>
+    <testcase name="Has circuitBreakerEvents array" time="0.039" classname="ActuatorMonitoringGetActuatorCircuitbreakerevents"/>
+  </testsuite>
+  <testsuite name="Actuator Monitoring / GET /actuator/metrics/resilience4j.circuitbreaker.state" id="8c08065d-315c-4920-87e0-183b49284e63" timestamp="2026-12-26T12:10:54.724Z" tests="1" failures="0" errors="0" time="0.116">
+    <testcase name="HTTP 200" time="0.116" classname="ActuatorMonitoringGetActuatorMetricsResilience4JCircuitbreakerState"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / Nonexistent student (404)" id="1433e31b-e64a-40d8-9fb4-40977e73df0b" timestamp="2026-12-26T12:10:54.724Z" tests="1" failures="0" errors="0" time="0.065">
+    <testcase name="HTTP 404" time="0.065" classname="NegativeTestCasesNonexistentStudent404"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / Nonexistent course (404, not counted)" id="9f0deebe-b922-4140-96ab-8545473390a0" timestamp="2026-12-26T12:10:54.724Z" tests="2" failures="0" errors="0" time="0.113">
+    <testcase name="HTTP 404" time="0.113" classname="NegativeTestCasesNonexistentCourse404NotCounted"/>
+    <testcase name="Course not found message" time="0.113" classname="NegativeTestCasesNonexistentCourse404NotCounted"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / Confirm circuit still CLOSED after 404s" id="760eb93f-65a8-4fe5-8814-efd5a5a73b29" timestamp="2026-12-26T12:10:54.724Z" tests="2" failures="0" errors="0" time="0.012">
+    <testcase name="HTTP 200" time="0.012" classname="NegativeTestCasesConfirmCircuitStillClosedAfter404S"/>
+    <testcase name="CircuitBreaker state is CLOSED" time="0.012" classname="NegativeTestCasesConfirmCircuitStillClosedAfter404S"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / Cleanup: DELETE marks" id="c1745400-2c22-4cc9-82e6-6d4a38e0da7b" timestamp="2026-12-26T12:10:54.724Z" tests="1" failures="0" errors="0" time="0.075">
+    <testcase name="HTTP 204" time="0.075" classname="NegativeTestCasesCleanupDeleteMarks"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / Cleanup: DELETE student" id="12441fbd-c5ab-4dc4-b51e-567385ee39f3" timestamp="2026-12-26T12:10:54.724Z" tests="1" failures="0" errors="0" time="0.070">
+    <testcase name="HTTP 204" time="0.070" classname="NegativeTestCasesCleanupDeleteStudent"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / Cleanup: DELETE course" id="254f5961-d873-4837-8c3b-d9d0ac745090" timestamp="2026-12-26T12:10:54.724Z" tests="1" failures="0" errors="0" time="0.066">
+    <testcase name="HTTP 204" time="0.066" classname="NegativeTestCasesCleanupDeleteCourse"/>
+  </testsuite>
+</testsuites>
