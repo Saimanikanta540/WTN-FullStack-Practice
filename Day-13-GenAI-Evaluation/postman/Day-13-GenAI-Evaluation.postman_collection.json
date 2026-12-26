@@ -1,0 +1,475 @@
+{
+  "info": {
+    "_postman_id": "d13a9f20-6c48-4e92-b1a0-7f0c2e130013",
+    "name": "WTN Day 13 | GenAI Backend Evaluation",
+    "description": "Collection v2.1 covering AI-generated REST API tests, validation/negative/framework checks (405/415/404), Eureka registry, API Gateway, OpenFeign integration, Resilience4J monitoring, Kafka event verification, and regression checks. Run folders in order with No Environment. Override gatewayBaseUrl to http://localhost:18080 if host port 8080 is occupied. No credentials or tokens included.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "gatewayBaseUrl", "value": "http://localhost:8080" },
+    { "key": "eurekaBaseUrl", "value": "http://localhost:8761" },
+    { "key": "studentBaseUrl", "value": "http://localhost:8081" },
+    { "key": "courseBaseUrl", "value": "http://localhost:8082" },
+    { "key": "marksBaseUrl", "value": "http://localhost:8083" },
+    { "key": "studentId", "value": "" },
+    { "key": "courseId", "value": "" },
+    { "key": "marksId", "value": "" },
+    { "key": "marksZeroId", "value": "" },
+    { "key": "marksHundredId", "value": "" },
+    { "key": "eventId", "value": "" },
+    { "key": "runTag", "value": "" },
+    { "key": "pollAttempt", "value": "0" }
+  ],
+  "item": [
+    {
+      "name": "1. Student Service — AI Generated Tests",
+      "item": [
+        {
+          "name": "TC-STU-01 Create valid student",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const tag = pm.variables.replaceIn('{{$randomAlphaNumeric}}') + Date.now().toString().slice(-4);",
+                  "pm.collectionVariables.set('runTag', tag);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201 Created', () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test('Generated studentId > 0', () => pm.expect(b.studentId).to.be.a('number').and.above(0));",
+                  "pm.test('Student fields match', () => { pm.expect(b.department).to.equal('CSE'); });",
+                  "if (pm.response.code === 201) pm.collectionVariables.set('studentId', String(b.studentId));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"studentName\": \"Day13 AI Student {{runTag}}\",\n  \"department\": \"CSE\",\n  \"email\": \"day13-{{runTag}}@example.test\"\n}" },
+            "url": { "raw": "{{gatewayBaseUrl}}/api/students", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "students"] }
+          }
+        },
+        {
+          "name": "TC-STU-02 Retrieve all students",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+            "const id = Number(pm.collectionVariables.get('studentId'));",
+            "pm.test('Contains created student', () => pm.expect(pm.response.json().some(s => s.studentId === id)).to.be.true);"
+          ]}}],
+          "request": { "method": "GET", "url": { "raw": "{{gatewayBaseUrl}}/api/students", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "students"] } }
+        },
+        {
+          "name": "TC-STU-03 Retrieve student by ID",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('Has X-Service-Instance header', () => pm.expect(pm.response.headers.get('X-Service-Instance')).to.include('student-service'));",
+            "pm.test('Matches studentId', () => pm.expect(pm.response.json().studentId).to.equal(Number(pm.collectionVariables.get('studentId'))));"
+          ]}}],
+          "request": { "method": "GET", "url": { "raw": "{{gatewayBaseUrl}}/api/students/{{studentId}}", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "students", "{{studentId}}"] } }
+        },
+        {
+          "name": "TC-STU-04 Update existing student",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('Updated department is AI', () => pm.expect(pm.response.json().department).to.equal('AI'));"
+          ]}}],
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"studentName\": \"Day13 AI Student Updated\",\n  \"department\": \"AI\",\n  \"email\": \"day13-{{runTag}}@example.test\"\n}" },
+            "url": { "raw": "{{gatewayBaseUrl}}/api/students/{{studentId}}", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "students", "{{studentId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Course Service — AI Generated Tests",
+      "item": [
+        {
+          "name": "TC-CRS-01 Create valid course",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('HTTP 201 Created', () => pm.response.to.have.status(201));",
+            "const b = pm.response.json();",
+            "pm.test('Course code uppercased', () => pm.expect(b.courseCode).to.equal('D13' + pm.collectionVariables.get('runTag').toUpperCase().slice(0, 8)));",
+            "if (pm.response.code === 201) pm.collectionVariables.set('courseId', String(b.courseId));"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"courseName\": \"Day13 AI Testing {{runTag}}\",\n  \"courseCode\": \"d13{{runTag}}\",\n  \"description\": \"Temp course for Day-13\"\n}" },
+            "url": { "raw": "{{gatewayBaseUrl}}/api/courses", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "courses"] }
+          }
+        },
+        {
+          "name": "TC-CRS-02 Retrieve all courses",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('Array returned', () => pm.expect(pm.response.json()).to.be.an('array'));"
+          ]}}],
+          "request": { "method": "GET", "url": { "raw": "{{gatewayBaseUrl}}/api/courses", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "courses"] } }
+        },
+        {
+          "name": "TC-CRS-03 Retrieve course by ID",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('Matches courseId', () => pm.expect(pm.response.json().courseId).to.equal(Number(pm.collectionVariables.get('courseId'))));"
+          ]}}],
+          "request": { "method": "GET", "url": { "raw": "{{gatewayBaseUrl}}/api/courses/{{courseId}}", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "courses", "{{courseId}}"] } }
+        },
+        {
+          "name": "TC-CRS-04 Update course",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('Description updated', () => pm.expect(pm.response.json().description).to.equal('Updated Day-13 course'));"
+          ]}}],
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"courseName\": \"Day13 AI Testing {{runTag}}\",\n  \"courseCode\": \"d13{{runTag}}\",\n  \"description\": \"Updated Day-13 course\"\n}" },
+            "url": { "raw": "{{gatewayBaseUrl}}/api/courses/{{courseId}}", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "courses", "{{courseId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Marks Service — AI Generated Tests",
+      "item": [
+        {
+          "name": "TC-MRK-01 Create valid marks",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('HTTP 201 Created', () => pm.response.to.have.status(201));",
+            "const b = pm.response.json();",
+            "if (pm.response.code === 201) pm.collectionVariables.set('marksId', String(b.marksId));",
+            "pm.test('Marks saved as 85', () => pm.expect(b.marks).to.equal(85));"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"studentId\": {{studentId}},\n  \"courseId\": {{courseId}},\n  \"marks\": 85\n}" },
+            "url": { "raw": "{{gatewayBaseUrl}}/api/marks", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "marks"] }
+          }
+        },
+        {
+          "name": "TC-MRK-13 Boundary marks = 0",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('HTTP 201 Created', () => pm.response.to.have.status(201));",
+            "pm.test('Marks = 0 accepted', () => pm.expect(pm.response.json().marks).to.equal(0));",
+            "if (pm.response.code === 201) pm.collectionVariables.set('marksZeroId', String(pm.response.json().marksId));"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"studentId\": {{studentId}},\n  \"courseId\": {{courseId}},\n  \"marks\": 0\n}" },
+            "url": { "raw": "{{gatewayBaseUrl}}/api/marks", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "marks"] }
+          }
+        },
+        {
+          "name": "TC-MRK-14 Boundary marks = 100",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('HTTP 201 Created', () => pm.response.to.have.status(201));",
+            "pm.test('Marks = 100 accepted', () => pm.expect(pm.response.json().marks).to.equal(100));",
+            "if (pm.response.code === 201) pm.collectionVariables.set('marksHundredId', String(pm.response.json().marksId));"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"studentId\": {{studentId}},\n  \"courseId\": {{courseId}},\n  \"marks\": 100\n}" },
+            "url": { "raw": "{{gatewayBaseUrl}}/api/marks", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "marks"] }
+          }
+        },
+        {
+          "name": "TC-MRK-02 Retrieve all marks",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('Array returned', () => pm.expect(pm.response.json()).to.be.an('array'));"
+          ]}}],
+          "request": { "method": "GET", "url": { "raw": "{{gatewayBaseUrl}}/api/marks", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "marks"] } }
+        },
+        {
+          "name": "TC-MRK-03 Retrieve marks by ID",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('Matches marksId', () => pm.expect(pm.response.json().marksId).to.equal(Number(pm.collectionVariables.get('marksId'))));"
+          ]}}],
+          "request": { "method": "GET", "url": { "raw": "{{gatewayBaseUrl}}/api/marks/{{marksId}}", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "marks", "{{marksId}}"] } }
+        },
+        {
+          "name": "TC-MRK-04 Update marks",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('Updated marks is 92', () => pm.expect(pm.response.json().marks).to.equal(92));"
+          ]}}],
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"studentId\": {{studentId}},\n  \"courseId\": {{courseId}},\n  \"marks\": 92\n}" },
+            "url": { "raw": "{{gatewayBaseUrl}}/api/marks/{{marksId}}", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "marks", "{{marksId}}"] }
+          }
+        },
+        {
+          "name": "TC-MRK-06 Retrieve marks by student",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('Contains >= 3 records for student', () => pm.expect(pm.response.json().length).to.be.at.least(3));"
+          ]}}],
+          "request": { "method": "GET", "url": { "raw": "{{gatewayBaseUrl}}/api/marks/student/{{studentId}}", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "marks", "student", "{{studentId}}"] } }
+        },
+        {
+          "name": "TC-MRK-07 Retrieve marks by course",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('Contains >= 3 records for course', () => pm.expect(pm.response.json().length).to.be.at.least(3));"
+          ]}}],
+          "request": { "method": "GET", "url": { "raw": "{{gatewayBaseUrl}}/api/marks/course/{{courseId}}", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "marks", "course", "{{courseId}}"] } }
+        }
+      ]
+    },
+    {
+      "name": "4. Validation and Negative Tests",
+      "item": [
+        {
+          "name": "TC-STU-06 Blank student name",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('HTTP 400 Bad Request', () => pm.response.to.have.status(400));",
+            "pm.test('fieldErrors.studentName', () => pm.expect(pm.response.json().fieldErrors.studentName).to.be.a('string'));"
+          ]}}],
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"studentName\":\" \",\"department\":\"CSE\",\"email\":\"valid-d13@example.test\"}" }, "url": { "raw": "{{gatewayBaseUrl}}/api/students", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "students"] } }
+        },
+        {
+          "name": "TC-STU-07 Invalid email format",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('HTTP 400 Bad Request', () => pm.response.to.have.status(400));",
+            "pm.test('fieldErrors.email', () => pm.expect(pm.response.json().fieldErrors.email).to.be.a('string'));"
+          ]}}],
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"studentName\":\"Bad Email\",\"department\":\"CSE\",\"email\":\"not-an-email\"}" }, "url": { "raw": "{{gatewayBaseUrl}}/api/students", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "students"] } }
+        },
+        {
+          "name": "TC-STU-08 Duplicate email (case-insensitive)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('HTTP 409 Conflict', () => pm.response.to.have.status(409));"
+          ]}}],
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"studentName\":\"Dup Student\",\"department\":\"CSE\",\"email\":\"DAY13-{{runTag}}@EXAMPLE.TEST\"}" }, "url": { "raw": "{{gatewayBaseUrl}}/api/students", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "students"] } }
+        },
+        {
+          "name": "TC-STU-09 Missing required fields",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('HTTP 400 Bad Request', () => pm.response.to.have.status(400));",
+            "pm.test('All 3 fieldErrors present', () => pm.expect(pm.response.json().fieldErrors).to.include.all.keys('studentName','department','email'));"
+          ]}}],
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": { "raw": "{{gatewayBaseUrl}}/api/students", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "students"] } }
+        },
+        {
+          "name": "TC-STU-10 Nonexistent student GET",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 404 Not Found', () => pm.response.to.have.status(404));"] }}],
+          "request": { "method": "GET", "url": { "raw": "{{gatewayBaseUrl}}/api/students/999999", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "students", "999999"] } }
+        },
+        {
+          "name": "TC-CRS-06 Duplicate course code",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 409 Conflict', () => pm.response.to.have.status(409));"] }}],
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"courseName\":\"Other Course {{runTag}}\",\"courseCode\":\"d13{{runTag}}\",\"description\":\"Dup\"}" }, "url": { "raw": "{{gatewayBaseUrl}}/api/courses", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "courses"] } }
+        },
+        {
+          "name": "TC-CRS-08 Blank course fields",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 400 Bad Request', () => pm.response.to.have.status(400));"] }}],
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"courseName\":\" \",\"courseCode\":\"\"}" }, "url": { "raw": "{{gatewayBaseUrl}}/api/courses", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "courses"] } }
+        },
+        {
+          "name": "TC-CRS-09 Nonexistent course GET",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 404 Not Found', () => pm.response.to.have.status(404));"] }}],
+          "request": { "method": "GET", "url": { "raw": "{{gatewayBaseUrl}}/api/courses/999999", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "courses", "999999"] } }
+        },
+        {
+          "name": "TC-MRK-09 Nonexistent studentId in marks",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 404 Not Found', () => pm.response.to.have.status(404));"] }}],
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"studentId\":999999,\"courseId\":{{courseId}},\"marks\":80}" }, "url": { "raw": "{{gatewayBaseUrl}}/api/marks", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "marks"] } }
+        },
+        {
+          "name": "TC-MRK-10 Nonexistent courseId in marks",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 404 Not Found', () => pm.response.to.have.status(404));"] }}],
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"studentId\":{{studentId}},\"courseId\":999999,\"marks\":80}" }, "url": { "raw": "{{gatewayBaseUrl}}/api/marks", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "marks"] } }
+        },
+        {
+          "name": "TC-MRK-11 Marks below zero",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 400 Bad Request', () => pm.response.to.have.status(400));"] }}],
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"studentId\":{{studentId}},\"courseId\":{{courseId}},\"marks\":-1}" }, "url": { "raw": "{{gatewayBaseUrl}}/api/marks", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "marks"] } }
+        },
+        {
+          "name": "TC-MRK-12 Marks above 100",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 400 Bad Request', () => pm.response.to.have.status(400));"] }}],
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"studentId\":{{studentId}},\"courseId\":{{courseId}},\"marks\":100.01}" }, "url": { "raw": "{{gatewayBaseUrl}}/api/marks", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "marks"] } }
+        },
+        {
+          "name": "TC-NEG-01 Malformed JSON",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 400 Bad Request', () => pm.response.to.have.status(400));"] }}],
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"studentName\": }" }, "url": { "raw": "{{gatewayBaseUrl}}/api/students", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "students"] } }
+        },
+        {
+          "name": "TC-NEG-02 Unsupported HTTP method (Day-13 CR-01 fix)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 405 Method Not Allowed', () => pm.response.to.have.status(405));"] }}],
+          "request": { "method": "DELETE", "url": { "raw": "{{gatewayBaseUrl}}/api/students", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "students"] } }
+        },
+        {
+          "name": "TC-NEG-03 Unsupported Content-Type (Day-13 CR-01 fix)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 415 Unsupported Media Type', () => pm.response.to.have.status(415));"] }}],
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "text/plain" }], "body": { "mode": "raw", "raw": "plain text" }, "url": { "raw": "{{gatewayBaseUrl}}/api/students", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "students"] } }
+        },
+        {
+          "name": "TC-NEG-04 Unknown Gateway route",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 404 Not Found', () => pm.response.to.have.status(404));"] }}],
+          "request": { "method": "GET", "url": { "raw": "{{gatewayBaseUrl}}/api/does-not-exist", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "does-not-exist"] } }
+        }
+      ]
+    },
+    {
+      "name": "5. Eureka Registry",
+      "item": [
+        {
+          "name": "TC-INT-01 Eureka apps all UP",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+            "const body = pm.response.text();",
+            "['API-GATEWAY','STUDENT-SERVICE','COURSE-SERVICE','MARKS-SERVICE'].forEach(app => {",
+            "  pm.test(app + ' registered', () => pm.expect(body).to.include(app));",
+            "});"
+          ]}}],
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": { "raw": "{{eurekaBaseUrl}}/eureka/apps", "host": ["{{eurekaBaseUrl}}"], "path": ["eureka", "apps"] } }
+        }
+      ]
+    },
+    {
+      "name": "6. API Gateway",
+      "item": [
+        {
+          "name": "Gateway route health check (/api/students)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));"] }}],
+          "request": { "method": "GET", "url": { "raw": "{{gatewayBaseUrl}}/api/students", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "students"] } }
+        }
+      ]
+    },
+    {
+      "name": "7. OpenFeign Integration",
+      "item": [
+        {
+          "name": "TC-MRK-08 Aggregated marks details via Gateway",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+            "const b = pm.response.json();",
+            "pm.test('Aggregates student + course + marks', () => {",
+            "  pm.expect(b.student.studentId).to.equal(Number(pm.collectionVariables.get('studentId')));",
+            "  pm.expect(b.course.courseId).to.equal(Number(pm.collectionVariables.get('courseId')));",
+            "  pm.expect(b.marks).to.equal(92);",
+            "});"
+          ]}}],
+          "request": { "method": "GET", "url": { "raw": "{{gatewayBaseUrl}}/api/marks/{{marksId}}/details", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "marks", "{{marksId}}", "details"] } }
+        }
+      ]
+    },
+    {
+      "name": "8. Resilience4J",
+      "item": [
+        {
+          "name": "TC-INT-02 Student + Course OpenFeign endpoint (CLOSED)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+            "const b = pm.response.json();",
+            "pm.test('Normal response, fallback=false', () => {",
+            "  pm.expect(b.courseServiceAvailable).to.be.true;",
+            "  pm.expect(b.fallback).to.be.false;",
+            "});"
+          ]}}],
+          "request": { "method": "GET", "url": { "raw": "{{gatewayBaseUrl}}/api/students/{{studentId}}/course/{{courseId}}", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "students", "{{studentId}}", "course", "{{courseId}}"] } }
+        },
+        {
+          "name": "TC-INT-03 Actuator circuitbreakers state",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('courseService CB is CLOSED', () => pm.expect(pm.response.json().circuitBreakers.courseService.state).to.equal('CLOSED'));"
+          ]}}],
+          "request": { "method": "GET", "url": { "raw": "{{studentBaseUrl}}/actuator/circuitbreakers", "host": ["{{studentBaseUrl}}"], "path": ["actuator", "circuitbreakers"] } }
+        }
+      ]
+    },
+    {
+      "name": "9. Kafka Event Verification",
+      "item": [
+        {
+          "name": "TC-INT-05 Consumed events by studentId (bounded poll)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "const arr = pm.response.json();",
+            "const attempt = Number(pm.collectionVariables.get('pollAttempt') || '0');",
+            "if ((!Array.isArray(arr) || arr.length === 0) && attempt < 5) {",
+            "  pm.collectionVariables.set('pollAttempt', String(attempt + 1));",
+            "  setTimeout(() => {}, 500);",
+            "  postman.setNextRequest('TC-INT-05 Consumed events by studentId (bounded poll)');",
+            "} else {",
+            "  pm.collectionVariables.set('pollAttempt', '0');",
+            "  pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+            "  pm.test('STUDENT_REGISTERED consumed', () => {",
+            "    pm.expect(arr).to.be.an('array').and.not.empty;",
+            "    pm.expect(arr[0].eventType).to.equal('STUDENT_REGISTERED');",
+            "    pm.expect(arr[0].status).to.equal('PROCESSED');",
+            "    pm.collectionVariables.set('eventId', arr[0].eventId);",
+            "  });",
+            "}"
+          ]}}],
+          "request": { "method": "GET", "url": { "raw": "{{gatewayBaseUrl}}/api/marks/events/student/{{studentId}}", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "marks", "events", "student", "{{studentId}}"] } }
+        },
+        {
+          "name": "TC-INT-06 Get consumed event by eventId",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('Event ID matches', () => pm.expect(pm.response.json().eventId).to.equal(pm.collectionVariables.get('eventId')));"
+          ]}}],
+          "request": { "method": "GET", "url": { "raw": "{{gatewayBaseUrl}}/api/marks/events/{{eventId}}", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "marks", "events", "{{eventId}}"] } }
+        },
+        {
+          "name": "TC-INT-07 Unknown eventId returns uniform 404 (Day-13 CR-04 fix)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('HTTP 404 Not Found', () => pm.response.to.have.status(404));",
+            "pm.test('Uniform error body', () => pm.expect(pm.response.json()).to.include.all.keys('timestamp','status','error','message','path'));"
+          ]}}],
+          "request": { "method": "GET", "url": { "raw": "{{gatewayBaseUrl}}/api/marks/events/does-not-exist", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "marks", "events", "does-not-exist"] } }
+        }
+      ]
+    },
+    {
+      "name": "10. Regression Tests (Cleanup Temp Records)",
+      "item": [
+        {
+          "name": "TC-MRK-05 Delete temp marks (85->92)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 204 No Content', () => pm.response.to.have.status(204));"] }}],
+          "request": { "method": "DELETE", "url": { "raw": "{{gatewayBaseUrl}}/api/marks/{{marksId}}", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "marks", "{{marksId}}"] } }
+        },
+        {
+          "name": "Delete temp marks (0)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 204 No Content', () => pm.response.to.have.status(204));"] }}],
+          "request": { "method": "DELETE", "url": { "raw": "{{gatewayBaseUrl}}/api/marks/{{marksZeroId}}", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "marks", "{{marksZeroId}}"] } }
+        },
+        {
+          "name": "Delete temp marks (100)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 204 No Content', () => pm.response.to.have.status(204));"] }}],
+          "request": { "method": "DELETE", "url": { "raw": "{{gatewayBaseUrl}}/api/marks/{{marksHundredId}}", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "marks", "{{marksHundredId}}"] } }
+        },
+        {
+          "name": "TC-CRS-05 Delete temp course",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 204 No Content', () => pm.response.to.have.status(204));"] }}],
+          "request": { "method": "DELETE", "url": { "raw": "{{gatewayBaseUrl}}/api/courses/{{courseId}}", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "courses", "{{courseId}}"] } }
+        },
+        {
+          "name": "TC-STU-05 Delete temp student",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('HTTP 204 No Content', () => pm.response.to.have.status(204));"] }}],
+          "request": { "method": "DELETE", "url": { "raw": "{{gatewayBaseUrl}}/api/students/{{studentId}}", "host": ["{{gatewayBaseUrl}}"], "path": ["api", "students", "{{studentId}}"] } }
+        }
+      ]
+    }
+  ]
+}

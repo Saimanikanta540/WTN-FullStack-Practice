@@ -1,0 +1,11 @@
+# Exercise 5 — Lessons Learned: Using GenAI in Backend Engineering
+
+1. **AI accelerates analysis, never replaces verification.** Every artifact in Day-13 revealed something that only actual inspection or execution caught:
+   - **API test generation:** Inspecting `GlobalExceptionHandler` uncovered that `405`/`415`/`404` were actually returning `500` in Day-12 — a real bug hidden behind happy-path tests.
+   - **Exception debugging:** Day-10's `HTTP 500` was *not* caused by a single flaw; correlating `gateway-startup.log`, `eureka-startup.log`, and `course-restart.log` confirmed three overlapping causes (stale Eureka lease + LB cache + unready port `8082`).
+   - **SQL generation:** All 24 generated queries were syntactically valid (`100%`), yet **2 queries** (`Q02` `'CSE'` vs `'Computer Science'`, and `Q17` `LIMIT 1` tie-dropping) needed correction after running against real MySQL rows.
+   - **Code review:** Reading source files line-by-line exposed real HikariCP transaction-boundary risks (`@Transactional` wrapping OpenFeign calls) while confirming zero critical security leaks (`DB_PASSWORD` externalized, no PII in Kafka events).
+2. **Exclude non-applicable boilerplate suggestions.** AI often carries forward patterns from older project stages (e.g. `PATCH /students/{id}/marks` from Day-05/06 monoliths, or assuming `score` instead of `marks` in `marksdb.marks`). Checking the *current* codebase and schema prevents false tests and broken queries.
+3. **Prefer minimal, verified fixes over speculative rewrites.** Implementing 5 targeted low-risk fixes (`CR-01`–`CR-04`, `CR-09`) while deferring schema migrations (`CR-05`), transactional outbox (`CR-06`), DLT (`CR-07`), and Day-14 OpenAPI consolidation (`CR-08`) protects stability and respects approval boundaries.
+4. **Environment constraints matter.** Host memory limits and pre-existing port conflicts (`8080` occupied by PID `8156`) must be diagnosed safely and documented honestly — never bypassed by killing unrelated processes or fabricating outputs.
+5. **Security & privacy hygiene.** Never feed database credentials, tokens, or real student emails into external AI tools or commit them into exported Postman collections/reports.

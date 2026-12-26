@@ -1,0 +1,8 @@
+﻿api-gateway-com.wtn.apigateway.ApiGatewayApplicationTests.txt | Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.31 s -- in com.wtn.apigateway.ApiGatewayApplicationTests
+course-service-com.wtn.courseservice.CourseServiceApplicationTests.txt | Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 17.27 s -- in com.wtn.courseservice.CourseServiceApplicationTests
+discovery-server-com.wtn.discoveryserver.DiscoveryServerApplicationTests.txt | Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 17.53 s -- in com.wtn.discoveryserver.DiscoveryServerApplicationTests
+marks-service-com.wtn.marksservice.MarksServiceApplicationTests.txt | Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 26.57 s -- in com.wtn.marksservice.MarksServiceApplicationTests
+marks-service-com.wtn.marksservice.StudentEventConsumerTest.txt | Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.118 s -- in com.wtn.marksservice.StudentEventConsumerTest
+student-service-com.wtn.studentservice.CourseCircuitBreakerTest.txt | Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.038 s -- in com.wtn.studentservice.CourseCircuitBreakerTest
+student-service-com.wtn.studentservice.StudentEventProducerTest.txt | Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.495 s -- in com.wtn.studentservice.StudentEventProducerTest
+student-service-com.wtn.studentservice.StudentServiceApplicationTests.txt | Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 38.38 s -- in com.wtn.studentservice.StudentServiceApplicationTests

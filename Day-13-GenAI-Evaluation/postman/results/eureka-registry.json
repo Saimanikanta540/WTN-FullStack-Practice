@@ -1,0 +1,192 @@
+﻿{
+    "applications":  {
+                         "versions__delta":  "1",
+                         "apps__hashcode":  "UP_4_",
+                         "application":  [
+                                             {
+                                                 "name":  "API-GATEWAY",
+                                                 "instance":  [
+                                                                  {
+                                                                      "instanceId":  "api-gateway:18080",
+                                                                      "hostName":  "172.30.208.1",
+                                                                      "app":  "API-GATEWAY",
+                                                                      "ipAddr":  "172.30.208.1",
+                                                                      "status":  "UP",
+                                                                      "overriddenStatus":  "UNKNOWN",
+                                                                      "port":  {
+                                                                                   "$":  18080,
+                                                                                   "@enabled":  "true"
+                                                                               },
+                                                                      "securePort":  {
+                                                                                         "$":  443,
+                                                                                         "@enabled":  "false"
+                                                                                     },
+                                                                      "countryId":  1,
+                                                                      "dataCenterInfo":  {
+                                                                                             "@class":  "com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo",
+                                                                                             "name":  "MyOwn"
+                                                                                         },
+                                                                      "leaseInfo":  {
+                                                                                        "renewalIntervalInSecs":  5,
+                                                                                        "durationInSecs":  15,
+                                                                                        "registrationTimestamp":  1798301480139,
+                                                                                        "lastRenewalTimestamp":  1798301504977,
+                                                                                        "evictionTimestamp":  0,
+                                                                                        "serviceUpTimestamp":  1798301480140
+                                                                                    },
+                                                                      "metadata":  {
+                                                                                       "management.port":  "18080"
+                                                                                   },
+                                                                      "homePageUrl":  "http://172.30.208.1:18080/",
+                                                                      "statusPageUrl":  "http://172.30.208.1:18080/actuator/info",
+                                                                      "healthCheckUrl":  "http://172.30.208.1:18080/actuator/health",
+                                                                      "vipAddress":  "api-gateway",
+                                                                      "secureVipAddress":  "api-gateway",
+                                                                      "isCoordinatingDiscoveryServer":  "false",
+                                                                      "lastUpdatedTimestamp":  "1798301480140",
+                                                                      "lastDirtyTimestamp":  "1798301479966",
+                                                                      "actionType":  "ADDED"
+                                                                  }
+                                                              ]
+                                             },
+                                             {
+                                                 "name":  "MARKS-SERVICE",
+                                                 "instance":  [
+                                                                  {
+                                                                      "instanceId":  "marks-service:8083",
+                                                                      "hostName":  "172.30.208.1",
+                                                                      "app":  "MARKS-SERVICE",
+                                                                      "ipAddr":  "172.30.208.1",
+                                                                      "status":  "UP",
+                                                                      "overriddenStatus":  "UNKNOWN",
+                                                                      "port":  {
+                                                                                   "$":  8083,
+                                                                                   "@enabled":  "true"
+                                                                               },
+                                                                      "securePort":  {
+                                                                                         "$":  443,
+                                                                                         "@enabled":  "false"
+                                                                                     },
+                                                                      "countryId":  1,
+                                                                      "dataCenterInfo":  {
+                                                                                             "@class":  "com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo",
+                                                                                             "name":  "MyOwn"
+                                                                                         },
+                                                                      "leaseInfo":  {
+                                                                                        "renewalIntervalInSecs":  5,
+                                                                                        "durationInSecs":  15,
+                                                                                        "registrationTimestamp":  1798301456249,
+                                                                                        "lastRenewalTimestamp":  1798301500865,
+                                                                                        "evictionTimestamp":  0,
+                                                                                        "serviceUpTimestamp":  1798301456249
+                                                                                    },
+                                                                      "metadata":  {
+                                                                                       "management.port":  "8083"
+                                                                                   },
+                                                                      "homePageUrl":  "http://172.30.208.1:8083/",
+                                                                      "statusPageUrl":  "http://172.30.208.1:8083/actuator/info",
+                                                                      "healthCheckUrl":  "http://172.30.208.1:8083/actuator/health",
+                                                                      "vipAddress":  "marks-service",
+                                                                      "secureVipAddress":  "marks-service",
+                                                                      "isCoordinatingDiscoveryServer":  "false",
+                                                                      "lastUpdatedTimestamp":  "1798301456249",
+                                                                      "lastDirtyTimestamp":  "1798301455840",
+                                                                      "actionType":  "ADDED"
+                                                                  }
+                                                              ]
+                                             },
+                                             {
+                                                 "name":  "STUDENT-SERVICE",
+                                                 "instance":  [
+                                                                  {
+                                                                      "instanceId":  "student-service:8081",
+                                                                      "hostName":  "172.30.208.1",
+                                                                      "app":  "STUDENT-SERVICE",
+                                                                      "ipAddr":  "172.30.208.1",
+                                                                      "status":  "UP",
+                                                                      "overriddenStatus":  "UNKNOWN",
+                                                                      "port":  {
+                                                                                   "$":  8081,
+                                                                                   "@enabled":  "true"
+                                                                               },
+                                                                      "securePort":  {
+                                                                                         "$":  443,
+                                                                                         "@enabled":  "false"
+                                                                                     },
+                                                                      "countryId":  1,
+                                                                      "dataCenterInfo":  {
+                                                                                             "@class":  "com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo",
+                                                                                             "name":  "MyOwn"
+                                                                                         },
+                                                                      "leaseInfo":  {
+                                                                                        "renewalIntervalInSecs":  5,
+                                                                                        "durationInSecs":  15,
+                                                                                        "registrationTimestamp":  1798301283750,
+                                                                                        "lastRenewalTimestamp":  1798301504603,
+                                                                                        "evictionTimestamp":  0,
+                                                                                        "serviceUpTimestamp":  1798301283764
+                                                                                    },
+                                                                      "metadata":  {
+                                                                                       "management.port":  "8081"
+                                                                                   },
+                                                                      "homePageUrl":  "http://172.30.208.1:8081/",
+                                                                      "statusPageUrl":  "http://172.30.208.1:8081/actuator/info",
+                                                                      "healthCheckUrl":  "http://172.30.208.1:8081/actuator/health",
+                                                                      "vipAddress":  "student-service",
+                                                                      "secureVipAddress":  "student-service",
+                                                                      "isCoordinatingDiscoveryServer":  "false",
+                                                                      "lastUpdatedTimestamp":  "1798301283767",
+                                                                      "lastDirtyTimestamp":  "1798301281175",
+                                                                      "actionType":  "ADDED"
+                                                                  }
+                                                              ]
+                                             },
+                                             {
+                                                 "name":  "COURSE-SERVICE",
+                                                 "instance":  [
+                                                                  {
+                                                                      "instanceId":  "course-service:8082",
+                                                                      "hostName":  "172.30.208.1",
+                                                                      "app":  "COURSE-SERVICE",
+                                                                      "ipAddr":  "172.30.208.1",
+                                                                      "status":  "UP",
+                                                                      "overriddenStatus":  "UNKNOWN",
+                                                                      "port":  {
+                                                                                   "$":  8082,
+                                                                                   "@enabled":  "true"
+                                                                               },
+                                                                      "securePort":  {
+                                                                                         "$":  443,
+                                                                                         "@enabled":  "false"
+                                                                                     },
+                                                                      "countryId":  1,
+                                                                      "dataCenterInfo":  {
+                                                                                             "@class":  "com.netflix.appinfo.InstanceInfo$DefaultDataCenterInfo",
+                                                                                             "name":  "MyOwn"
+                                                                                         },
+                                                                      "leaseInfo":  {
+                                                                                        "renewalIntervalInSecs":  5,
+                                                                                        "durationInSecs":  15,
+                                                                                        "registrationTimestamp":  1798301365177,
+                                                                                        "lastRenewalTimestamp":  1798301502711,
+                                                                                        "evictionTimestamp":  0,
+                                                                                        "serviceUpTimestamp":  1798301365177
+                                                                                    },
+                                                                      "metadata":  {
+                                                                                       "management.port":  "8082"
+                                                                                   },
+                                                                      "homePageUrl":  "http://172.30.208.1:8082/",
+                                                                      "statusPageUrl":  "http://172.30.208.1:8082/actuator/info",
+                                                                      "healthCheckUrl":  "http://172.30.208.1:8082/actuator/health",
+                                                                      "vipAddress":  "course-service",
+                                                                      "secureVipAddress":  "course-service",
+                                                                      "isCoordinatingDiscoveryServer":  "false",
+                                                                      "lastUpdatedTimestamp":  "1798301365177",
+                                                                      "lastDirtyTimestamp":  "1798301365002",
+                                                                      "actionType":  "ADDED"
+                                                                  }
+                                                              ]
+                                             }
+                                         ]
+                     }
+}

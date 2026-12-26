@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="WTN Day 13 | GenAI Backend Evaluation" tests="45" time="16.645">
+  <testsuite name="1. Student Service — AI Generated Tests / TC-STU-01 Create valid student" id="43dcb3e4-e6b5-4aa9-8153-9cf02555251a" timestamp="2026-12-26T16:12:17.860Z" tests="3" failures="0" errors="0" time="5.722">
+    <testcase name="HTTP 201 Created" time="5.722" classname="1StudentServiceAiGeneratedTestsTcStu01CreateValidStudent"/>
+    <testcase name="Generated studentId > 0" time="5.722" classname="1StudentServiceAiGeneratedTestsTcStu01CreateValidStudent"/>
+    <testcase name="Student fields match" time="5.722" classname="1StudentServiceAiGeneratedTestsTcStu01CreateValidStudent"/>
+  </testsuite>
+  <testsuite name="1. Student Service — AI Generated Tests / TC-STU-02 Retrieve all students" id="a324b83d-e698-4cfc-aced-f8ce43345d30" timestamp="2026-12-26T16:12:17.860Z" tests="2" failures="0" errors="0" time="0.170">
+    <testcase name="HTTP 200 OK" time="0.170" classname="1StudentServiceAiGeneratedTestsTcStu02RetrieveAllStudents"/>
+    <testcase name="Contains created student" time="0.170" classname="1StudentServiceAiGeneratedTestsTcStu02RetrieveAllStudents"/>
+  </testsuite>
+  <testsuite name="1. Student Service — AI Generated Tests / TC-STU-03 Retrieve student by ID" id="63ffcfdd-0cc3-4f64-9ee2-b6b16bb07abf" timestamp="2026-12-26T16:12:17.860Z" tests="3" failures="0" errors="0" time="0.080">
+    <testcase name="HTTP 200 OK" time="0.080" classname="1StudentServiceAiGeneratedTestsTcStu03RetrieveStudentById"/>
+    <testcase name="Has X-Service-Instance header" time="0.080" classname="1StudentServiceAiGeneratedTestsTcStu03RetrieveStudentById"/>
+    <testcase name="Matches studentId" time="0.080" classname="1StudentServiceAiGeneratedTestsTcStu03RetrieveStudentById"/>
+  </testsuite>
+  <testsuite name="1. Student Service — AI Generated Tests / TC-STU-04 Update existing student" id="3d0a1a1e-2b26-419f-8673-365efa9ac44f" timestamp="2026-12-26T16:12:17.860Z" tests="2" failures="0" errors="0" time="0.191">
+    <testcase name="HTTP 200 OK" time="0.191" classname="1StudentServiceAiGeneratedTestsTcStu04UpdateExistingStudent"/>
+    <testcase name="Updated department is AI" time="0.191" classname="1StudentServiceAiGeneratedTestsTcStu04UpdateExistingStudent"/>
+  </testsuite>
+  <testsuite name="2. Course Service — AI Generated Tests / TC-CRS-01 Create valid course" id="664bce77-ca46-4ec4-a328-46952909d90b" timestamp="2026-12-26T16:12:17.860Z" tests="2" failures="0" errors="0" time="3.366">
+    <testcase name="HTTP 201 Created" time="3.366" classname="2CourseServiceAiGeneratedTestsTcCrs01CreateValidCourse"/>
+    <testcase name="Course code uppercased" time="3.366" classname="2CourseServiceAiGeneratedTestsTcCrs01CreateValidCourse"/>
+  </testsuite>
+  <testsuite name="2. Course Service — AI Generated Tests / TC-CRS-02 Retrieve all courses" id="bf1f7581-86d0-4dcf-b776-c3ab77d24fdd" timestamp="2026-12-26T16:12:17.860Z" tests="2" failures="0" errors="0" time="0.225">
+    <testcase name="HTTP 200 OK" time="0.225" classname="2CourseServiceAiGeneratedTestsTcCrs02RetrieveAllCourses"/>
+    <testcase name="Array returned" time="0.225" classname="2CourseServiceAiGeneratedTestsTcCrs02RetrieveAllCourses"/>
+  </testsuite>
+  <testsuite name="2. Course Service — AI Generated Tests / TC-CRS-03 Retrieve course by ID" id="40c430ff-cb82-4c1c-9b24-8c8d65ed4315" timestamp="2026-12-26T16:12:17.860Z" tests="2" failures="0" errors="0" time="0.076">
+    <testcase name="HTTP 200 OK" time="0.076" classname="2CourseServiceAiGeneratedTestsTcCrs03RetrieveCourseById"/>
+    <testcase name="Matches courseId" time="0.076" classname="2CourseServiceAiGeneratedTestsTcCrs03RetrieveCourseById"/>
+  </testsuite>
+  <testsuite name="2. Course Service — AI Generated Tests / TC-CRS-04 Update course" id="a67e6b0d-7bf9-471d-9fdc-7e98df8eab0d" timestamp="2026-12-26T16:12:17.860Z" tests="2" failures="0" errors="0" time="0.179">
+    <testcase name="HTTP 200 OK" time="0.179" classname="2CourseServiceAiGeneratedTestsTcCrs04UpdateCourse"/>
+    <testcase name="Description updated" time="0.179" classname="2CourseServiceAiGeneratedTestsTcCrs04UpdateCourse"/>
+  </testsuite>
+  <testsuite name="3. Marks Service — AI Generated Tests / TC-MRK-01 Create valid marks" id="363508ee-55bd-45dd-9b40-c23dec9b82f0" timestamp="2026-12-26T16:12:17.860Z" tests="2" failures="0" errors="0" time="1.750">
+    <testcase name="HTTP 201 Created" time="1.750" classname="3MarksServiceAiGeneratedTestsTcMrk01CreateValidMarks"/>
+    <testcase name="Marks saved as 85" time="1.750" classname="3MarksServiceAiGeneratedTestsTcMrk01CreateValidMarks"/>
+  </testsuite>
+  <testsuite name="3. Marks Service — AI Generated Tests / TC-MRK-13 Boundary marks = 0" id="8f118398-e854-4faf-8dd4-b98607953caf" timestamp="2026-12-26T16:12:17.860Z" tests="2" failures="0" errors="0" time="0.082">
+    <testcase name="HTTP 201 Created" time="0.082" classname="3MarksServiceAiGeneratedTestsTcMrk13BoundaryMarks0"/>
+    <testcase name="Marks = 0 accepted" time="0.082" classname="3MarksServiceAiGeneratedTestsTcMrk13BoundaryMarks0"/>
+  </testsuite>
+  <testsuite name="3. Marks Service — AI Generated Tests / TC-MRK-14 Boundary marks = 100" id="f0c75f10-da86-47b0-a40e-891290bb613c" timestamp="2026-12-26T16:12:17.860Z" tests="2" failures="0" errors="0" time="0.069">
+    <testcase name="HTTP 201 Created" time="0.069" classname="3MarksServiceAiGeneratedTestsTcMrk14BoundaryMarks100"/>
+    <testcase name="Marks = 100 accepted" time="0.069" classname="3MarksServiceAiGeneratedTestsTcMrk14BoundaryMarks100"/>
+  </testsuite>
+  <testsuite name="3. Marks Service — AI Generated Tests / TC-MRK-02 Retrieve all marks" id="e3d1a7f8-59c7-4801-b36a-d2ed4c602fdf" timestamp="2026-12-26T16:12:17.860Z" tests="2" failures="0" errors="0" time="0.509">
+    <testcase name="HTTP 200 OK" time="0.509" classname="3MarksServiceAiGeneratedTestsTcMrk02RetrieveAllMarks"/>
+    <testcase name="Array returned" time="0.509" classname="3MarksServiceAiGeneratedTestsTcMrk02RetrieveAllMarks"/>
+  </testsuite>
+  <testsuite name="3. Marks Service — AI Generated Tests / TC-MRK-03 Retrieve marks by ID" id="42a8fbb6-b4cc-4373-a033-55916c17e4ed" timestamp="2026-12-26T16:12:17.860Z" tests="2" failures="0" errors="0" time="0.069">
+    <testcase name="HTTP 200 OK" time="0.069" classname="3MarksServiceAiGeneratedTestsTcMrk03RetrieveMarksById"/>
+    <testcase name="Matches marksId" time="0.069" classname="3MarksServiceAiGeneratedTestsTcMrk03RetrieveMarksById"/>
+  </testsuite>
+  <testsuite name="3. Marks Service — AI Generated Tests / TC-MRK-04 Update marks" id="038c4d7b-43c4-4809-ac5c-e3e3c5cadcd9" timestamp="2026-12-26T16:12:17.860Z" tests="2" failures="0" errors="0" time="0.251">
+    <testcase name="HTTP 200 OK" time="0.251" classname="3MarksServiceAiGeneratedTestsTcMrk04UpdateMarks"/>
+    <testcase name="Updated marks is 92" time="0.251" classname="3MarksServiceAiGeneratedTestsTcMrk04UpdateMarks"/>
+  </testsuite>
+  <testsuite name="3. Marks Service — AI Generated Tests / TC-MRK-06 Retrieve marks by student" id="2dfe8be1-f7d8-4e7d-aa23-d9a844a1f2f0" timestamp="2026-12-26T16:12:17.860Z" tests="2" failures="0" errors="0" time="1.137">
+    <testcase name="HTTP 200 OK" time="1.137" classname="3MarksServiceAiGeneratedTestsTcMrk06RetrieveMarksByStudent"/>
+    <testcase name="Contains >= 3 records for student" time="1.137" classname="3MarksServiceAiGeneratedTestsTcMrk06RetrieveMarksByStudent"/>
+  </testsuite>
+  <testsuite name="3. Marks Service — AI Generated Tests / TC-MRK-07 Retrieve marks by course" id="06aa3f02-23b1-4eaf-b50f-5467e1760ff0" timestamp="2026-12-26T16:12:17.860Z" tests="2" failures="0" errors="0" time="0.053">
+    <testcase name="HTTP 200 OK" time="0.053" classname="3MarksServiceAiGeneratedTestsTcMrk07RetrieveMarksByCourse"/>
+    <testcase name="Contains >= 3 records for course" time="0.053" classname="3MarksServiceAiGeneratedTestsTcMrk07RetrieveMarksByCourse"/>
+  </testsuite>
+  <testsuite name="4. Validation and Negative Tests / TC-STU-06 Blank student name" id="8a434092-bfc4-448b-97a9-247489f3b33c" timestamp="2026-12-26T16:12:17.860Z" tests="2" failures="0" errors="0" time="0.102">
+    <testcase name="HTTP 400 Bad Request" time="0.102" classname="4ValidationAndNegativeTestsTcStu06BlankStudentName"/>
+    <testcase name="fieldErrors.studentName" time="0.102" classname="4ValidationAndNegativeTestsTcStu06BlankStudentName"/>
+  </testsuite>
+  <testsuite name="4. Validation and Negative Tests / TC-STU-07 Invalid email format" id="0b721858-16a3-4b85-905f-21a8fef30d55" timestamp="2026-12-26T16:12:17.860Z" tests="2" failures="0" errors="0" time="0.040">
+    <testcase name="HTTP 400 Bad Request" time="0.040" classname="4ValidationAndNegativeTestsTcStu07InvalidEmailFormat"/>
+    <testcase name="fieldErrors.email" time="0.040" classname="4ValidationAndNegativeTestsTcStu07InvalidEmailFormat"/>
+  </testsuite>
+  <testsuite name="4. Validation and Negative Tests / TC-STU-08 Duplicate email (case-insensitive)" id="fe4cff2c-f8c7-4fd3-9f60-4cac825bcbc5" timestamp="2026-12-26T16:12:17.860Z" tests="1" failures="0" errors="0" time="0.070">
+    <testcase name="HTTP 409 Conflict" time="0.070" classname="4ValidationAndNegativeTestsTcStu08DuplicateEmailCaseInsensitive"/>
+  </testsuite>
+  <testsuite name="4. Validation and Negative Tests / TC-STU-09 Missing required fields" id="691caa0d-2b14-4287-84aa-4d484a57106d" timestamp="2026-12-26T16:12:17.860Z" tests="2" failures="0" errors="0" time="0.030">
+    <testcase name="HTTP 400 Bad Request" time="0.030" classname="4ValidationAndNegativeTestsTcStu09MissingRequiredFields"/>
+    <testcase name="All 3 fieldErrors present" time="0.030" classname="4ValidationAndNegativeTestsTcStu09MissingRequiredFields"/>
+  </testsuite>
+  <testsuite name="4. Validation and Negative Tests / TC-STU-10 Nonexistent student GET" id="3f13f071-1c2d-4938-886f-8e7ce55e7e19" timestamp="2026-12-26T16:12:17.860Z" tests="1" failures="0" errors="0" time="0.064">
+    <testcase name="HTTP 404 Not Found" time="0.064" classname="4ValidationAndNegativeTestsTcStu10NonexistentStudentGet"/>
+  </testsuite>
+  <testsuite name="4. Validation and Negative Tests / TC-CRS-06 Duplicate course code" id="75fa048e-5de7-48c2-a7c3-b8f26f443dce" timestamp="2026-12-26T16:12:17.860Z" tests="1" failures="0" errors="0" time="0.100">
+    <testcase name="HTTP 409 Conflict" time="0.100" classname="4ValidationAndNegativeTestsTcCrs06DuplicateCourseCode"/>
+  </testsuite>
+  <testsuite name="4. Validation and Negative Tests / TC-CRS-08 Blank course fields" id="dfdf5a0a-78df-4b50-96c8-0a99e5105aa3" timestamp="2026-12-26T16:12:17.860Z" tests="1" failures="0" errors="0" time="0.089">
+    <testcase name="HTTP 400 Bad Request" time="0.089" classname="4ValidationAndNegativeTestsTcCrs08BlankCourseFields"/>
+  </testsuite>
+  <testsuite name="4. Validation and Negative Tests / TC-CRS-09 Nonexistent course GET" id="0a576a56-b80c-4d2f-bd79-04b9e2599eea" timestamp="2026-12-26T16:12:17.860Z" tests="1" failures="0" errors="0" time="0.045">
+    <testcase name="HTTP 404 Not Found" time="0.045" classname="4ValidationAndNegativeTestsTcCrs09NonexistentCourseGet"/>
+  </testsuite>
+  <testsuite name="4. Validation and Negative Tests / TC-MRK-09 Nonexistent studentId in marks" id="af602e7e-21d0-435e-a58b-49f4ebd6ffeb" timestamp="2026-12-26T16:12:17.860Z" tests="1" failures="0" errors="0" time="0.111">
+    <testcase name="HTTP 404 Not Found" time="0.111" classname="4ValidationAndNegativeTestsTcMrk09NonexistentStudentIdInMarks"/>
+  </testsuite>
+  <testsuite name="4. Validation and Negative Tests / TC-MRK-10 Nonexistent courseId in marks" id="3ac412e7-085b-4871-8b5f-af341c747675" timestamp="2026-12-26T16:12:17.860Z" tests="1" failures="0" errors="0" time="0.087">
+    <testcase name="HTTP 404 Not Found" time="0.087" classname="4ValidationAndNegativeTestsTcMrk10NonexistentCourseIdInMarks"/>
+  </testsuite>
+  <testsuite name="4. Validation and Negative Tests / TC-MRK-11 Marks below zero" id="9eb4bf11-49bc-4d4b-9d9c-c0d9b4155507" timestamp="2026-12-26T16:12:17.860Z" tests="1" failures="0" errors="0" time="0.063">
+    <testcase name="HTTP 400 Bad Request" time="0.063" classname="4ValidationAndNegativeTestsTcMrk11MarksBelowZero"/>
+  </testsuite>
+  <testsuite name="4. Validation and Negative Tests / TC-MRK-12 Marks above 100" id="204bdb62-f689-498a-9f32-7fc91c61abeb" timestamp="2026-12-26T16:12:17.860Z" tests="1" failures="0" errors="0" time="0.065">
+    <testcase name="HTTP 400 Bad Request" time="0.065" classname="4ValidationAndNegativeTestsTcMrk12MarksAbove100"/>
+  </testsuite>
+  <testsuite name="4. Validation and Negative Tests / TC-NEG-01 Malformed JSON" id="b5520627-33a1-4455-bb53-a0bedf9b6ba2" timestamp="2026-12-26T16:12:17.860Z" tests="1" failures="0" errors="0" time="0.032">
+    <testcase name="HTTP 400 Bad Request" time="0.032" classname="4ValidationAndNegativeTestsTcNeg01MalformedJson"/>
+  </testsuite>
+  <testsuite name="4. Validation and Negative Tests / TC-NEG-02 Unsupported HTTP method (Day-13 CR-01 fix)" id="55e249ce-1caf-42c0-afcd-6788ce01c1e4" timestamp="2026-12-26T16:12:17.860Z" tests="1" failures="0" errors="0" time="0.035">
+    <testcase name="HTTP 405 Method Not Allowed" time="0.035" classname="4ValidationAndNegativeTestsTcNeg02UnsupportedHttpMethodDay13Cr01Fix"/>
+  </testsuite>
+  <testsuite name="4. Validation and Negative Tests / TC-NEG-03 Unsupported Content-Type (Day-13 CR-01 fix)" id="91d3610f-41cc-48b7-995d-ce8f74c77948" timestamp="2026-12-26T16:12:17.860Z" tests="1" failures="0" errors="0" time="0.036">
+    <testcase name="HTTP 415 Unsupported Media Type" time="0.036" classname="4ValidationAndNegativeTestsTcNeg03UnsupportedContentTypeDay13Cr01Fix"/>
+  </testsuite>
+  <testsuite name="4. Validation and Negative Tests / TC-NEG-04 Unknown Gateway route" id="70d7fb50-5594-43e3-a4f2-30ddeab4b434" timestamp="2026-12-26T16:12:17.860Z" tests="1" failures="0" errors="0" time="0.276">
+    <testcase name="HTTP 404 Not Found" time="0.276" classname="4ValidationAndNegativeTestsTcNeg04UnknownGatewayRoute"/>
+  </testsuite>
+  <testsuite name="5. Eureka Registry / TC-INT-01 Eureka apps all UP" id="ec538058-53ab-42b6-8775-a6c0e47f2b62" timestamp="2026-12-26T16:12:17.860Z" tests="5" failures="0" errors="0" time="0.033">
+    <testcase name="HTTP 200 OK" time="0.033" classname="5EurekaRegistryTcInt01EurekaAppsAllUp"/>
+    <testcase name="API-GATEWAY registered" time="0.033" classname="5EurekaRegistryTcInt01EurekaAppsAllUp"/>
+    <testcase name="STUDENT-SERVICE registered" time="0.033" classname="5EurekaRegistryTcInt01EurekaAppsAllUp"/>
+    <testcase name="COURSE-SERVICE registered" time="0.033" classname="5EurekaRegistryTcInt01EurekaAppsAllUp"/>
+    <testcase name="MARKS-SERVICE registered" time="0.033" classname="5EurekaRegistryTcInt01EurekaAppsAllUp"/>
+  </testsuite>
+  <testsuite name="6. API Gateway / Gateway route health check (/api/students)" id="66743e1d-74b3-4202-9e9f-9756719d70b5" timestamp="2026-12-26T16:12:17.860Z" tests="1" failures="0" errors="0" time="0.056">
+    <testcase name="HTTP 200 OK" time="0.056" classname="6ApiGatewayGatewayRouteHealthCheckApiStudents"/>
+  </testsuite>
+  <testsuite name="7. OpenFeign Integration / TC-MRK-08 Aggregated marks details via Gateway" id="9d9c1a69-a471-48bb-b712-3826832255b6" timestamp="2026-12-26T16:12:17.860Z" tests="2" failures="0" errors="0" time="0.166">
+    <testcase name="HTTP 200 OK" time="0.166" classname="7OpenFeignIntegrationTcMrk08AggregatedMarksDetailsViaGateway"/>
+    <testcase name="Aggregates student + course + marks" time="0.166" classname="7OpenFeignIntegrationTcMrk08AggregatedMarksDetailsViaGateway"/>
+  </testsuite>
+  <testsuite name="8. Resilience4J / TC-INT-02 Student + Course OpenFeign endpoint (CLOSED)" id="6a0c4dfa-5c00-4dcb-9e24-7595b6b4360f" timestamp="2026-12-26T16:12:17.860Z" tests="2" failures="0" errors="0" time="0.677">
+    <testcase name="HTTP 200 OK" time="0.677" classname="8Resilience4JTcInt02StudentCourseOpenFeignEndpointClosed"/>
+    <testcase name="Normal response, fallback=false" time="0.677" classname="8Resilience4JTcInt02StudentCourseOpenFeignEndpointClosed"/>
+  </testsuite>
+  <testsuite name="8. Resilience4J / TC-INT-03 Actuator circuitbreakers state" id="d619b59d-584c-4f4b-a346-c4852d918a04" timestamp="2026-12-26T16:12:17.860Z" tests="2" failures="0" errors="0" time="0.092">
+    <testcase name="HTTP 200 OK" time="0.092" classname="8Resilience4JTcInt03ActuatorCircuitbreakersState"/>
+    <testcase name="courseService CB is CLOSED" time="0.092" classname="8Resilience4JTcInt03ActuatorCircuitbreakersState"/>
+  </testsuite>
+  <testsuite name="9. Kafka Event Verification / TC-INT-05 Consumed events by studentId (bounded poll)" id="d9611e1d-5572-4894-b20d-a8c4f8930818" timestamp="2026-12-26T16:12:17.860Z" tests="2" failures="0" errors="0" time="0.039">
+    <testcase name="HTTP 200 OK" time="0.039" classname="9KafkaEventVerificationTcInt05ConsumedEventsByStudentIdBoundedPoll"/>
+    <testcase name="STUDENT_REGISTERED consumed" time="0.039" classname="9KafkaEventVerificationTcInt05ConsumedEventsByStudentIdBoundedPoll"/>
+  </testsuite>
+  <testsuite name="9. Kafka Event Verification / TC-INT-06 Get consumed event by eventId" id="2cdb2eb7-213e-4e90-a649-d10054c9414f" timestamp="2026-12-26T16:12:17.860Z" tests="2" failures="0" errors="0" time="0.039">
+    <testcase name="HTTP 200 OK" time="0.039" classname="9KafkaEventVerificationTcInt06GetConsumedEventByEventId"/>
+    <testcase name="Event ID matches" time="0.039" classname="9KafkaEventVerificationTcInt06GetConsumedEventByEventId"/>
+  </testsuite>
+  <testsuite name="9. Kafka Event Verification / TC-INT-07 Unknown eventId returns uniform 404 (Day-13 CR-04 fix)" id="6ce36473-0b69-4db7-a4bc-f2e0e26158ac" timestamp="2026-12-26T16:12:17.860Z" tests="2" failures="0" errors="0" time="0.028">
+    <testcase name="HTTP 404 Not Found" time="0.028" classname="9KafkaEventVerificationTcInt07UnknownEventIdReturnsUniform404Day13Cr04Fix"/>
+    <testcase name="Uniform error body" time="0.028" classname="9KafkaEventVerificationTcInt07UnknownEventIdReturnsUniform404Day13Cr04Fix"/>
+  </testsuite>
+  <testsuite name="10. Regression Tests (Cleanup Temp Records) / TC-MRK-05 Delete temp marks (85->92)" id="b7bac036-1995-42b6-8924-4e377028cb66" timestamp="2026-12-26T16:12:17.860Z" tests="1" failures="0" errors="0" time="0.076">
+    <testcase name="HTTP 204 No Content" time="0.076" classname="10RegressionTestsCleanupTempRecordsTcMrk05DeleteTempMarks8592"/>
+  </testsuite>
+  <testsuite name="10. Regression Tests (Cleanup Temp Records) / Delete temp marks (0)" id="49478d1a-487f-4726-9e00-fea8dc694349" timestamp="2026-12-26T16:12:17.860Z" tests="1" failures="0" errors="0" time="0.048">
+    <testcase name="HTTP 204 No Content" time="0.048" classname="10RegressionTestsCleanupTempRecordsDeleteTempMarks0"/>
+  </testsuite>
+  <testsuite name="10. Regression Tests (Cleanup Temp Records) / Delete temp marks (100)" id="e74fef3d-7d71-40ea-8492-f6617fd3d56e" timestamp="2026-12-26T16:12:17.860Z" tests="1" failures="0" errors="0" time="0.047">
+    <testcase name="HTTP 204 No Content" time="0.047" classname="10RegressionTestsCleanupTempRecordsDeleteTempMarks100"/>
+  </testsuite>
+  <testsuite name="10. Regression Tests (Cleanup Temp Records) / TC-CRS-05 Delete temp course" id="7b04d296-cbc3-4be8-b977-4a98c28e50aa" timestamp="2026-12-26T16:12:17.860Z" tests="1" failures="0" errors="0" time="0.084">
+    <testcase name="HTTP 204 No Content" time="0.084" classname="10RegressionTestsCleanupTempRecordsTcCrs05DeleteTempCourse"/>
+  </testsuite>
+  <testsuite name="10. Regression Tests (Cleanup Temp Records) / TC-STU-05 Delete temp student" id="638ae1ca-9cac-47d8-af0d-a2ca4ee3a974" timestamp="2026-12-26T16:12:17.860Z" tests="1" failures="0" errors="0" time="0.086">
+    <testcase name="HTTP 204 No Content" time="0.086" classname="10RegressionTestsCleanupTempRecordsTcStu05DeleteTempStudent"/>
+  </testsuite>
+</testsuites>

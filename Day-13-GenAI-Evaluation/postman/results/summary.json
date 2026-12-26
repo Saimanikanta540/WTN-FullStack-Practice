@@ -1,0 +1,778 @@
+{
+  "collection": "WTN Day 13 | GenAI Backend Evaluation",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 45,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 46,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 45,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 45,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 45,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 76,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 45,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "timings": {
+    "responseAverage": 369.88888888888897,
+    "responseMin": 28,
+    "responseMax": 5722,
+    "responseSd": 982.6026714173655,
+    "dnsAverage": 0,
+    "dnsMin": 0,
+    "dnsMax": 0,
+    "dnsSd": 0,
+    "firstByteAverage": 0,
+    "firstByteMin": 0,
+    "firstByteMax": 0,
+    "firstByteSd": 0,
+    "started": 1798301537860,
+    "completed": 1798301558873
+  },
+  "failures": [],
+  "executions": [
+    {
+      "name": "TC-STU-01 Create valid student",
+      "method": "POST",
+      "code": 201,
+      "status": "Created",
+      "responseTimeMs": 5722,
+      "assertions": [
+        {
+          "assertion": "HTTP 201 Created",
+          "error": null
+        },
+        {
+          "assertion": "Generated studentId > 0",
+          "error": null
+        },
+        {
+          "assertion": "Student fields match",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-STU-02 Retrieve all students",
+      "method": "GET",
+      "code": 200,
+      "status": "OK",
+      "responseTimeMs": 170,
+      "assertions": [
+        {
+          "assertion": "HTTP 200 OK",
+          "error": null
+        },
+        {
+          "assertion": "Contains created student",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-STU-03 Retrieve student by ID",
+      "method": "GET",
+      "code": 200,
+      "status": "OK",
+      "responseTimeMs": 80,
+      "assertions": [
+        {
+          "assertion": "HTTP 200 OK",
+          "error": null
+        },
+        {
+          "assertion": "Has X-Service-Instance header",
+          "error": null
+        },
+        {
+          "assertion": "Matches studentId",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-STU-04 Update existing student",
+      "method": "PUT",
+      "code": 200,
+      "status": "OK",
+      "responseTimeMs": 191,
+      "assertions": [
+        {
+          "assertion": "HTTP 200 OK",
+          "error": null
+        },
+        {
+          "assertion": "Updated department is AI",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-CRS-01 Create valid course",
+      "method": "POST",
+      "code": 201,
+      "status": "Created",
+      "responseTimeMs": 3366,
+      "assertions": [
+        {
+          "assertion": "HTTP 201 Created",
+          "error": null
+        },
+        {
+          "assertion": "Course code uppercased",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-CRS-02 Retrieve all courses",
+      "method": "GET",
+      "code": 200,
+      "status": "OK",
+      "responseTimeMs": 225,
+      "assertions": [
+        {
+          "assertion": "HTTP 200 OK",
+          "error": null
+        },
+        {
+          "assertion": "Array returned",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-CRS-03 Retrieve course by ID",
+      "method": "GET",
+      "code": 200,
+      "status": "OK",
+      "responseTimeMs": 76,
+      "assertions": [
+        {
+          "assertion": "HTTP 200 OK",
+          "error": null
+        },
+        {
+          "assertion": "Matches courseId",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-CRS-04 Update course",
+      "method": "PUT",
+      "code": 200,
+      "status": "OK",
+      "responseTimeMs": 179,
+      "assertions": [
+        {
+          "assertion": "HTTP 200 OK",
+          "error": null
+        },
+        {
+          "assertion": "Description updated",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-MRK-01 Create valid marks",
+      "method": "POST",
+      "code": 201,
+      "status": "Created",
+      "responseTimeMs": 1750,
+      "assertions": [
+        {
+          "assertion": "HTTP 201 Created",
+          "error": null
+        },
+        {
+          "assertion": "Marks saved as 85",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-MRK-13 Boundary marks = 0",
+      "method": "POST",
+      "code": 201,
+      "status": "Created",
+      "responseTimeMs": 82,
+      "assertions": [
+        {
+          "assertion": "HTTP 201 Created",
+          "error": null
+        },
+        {
+          "assertion": "Marks = 0 accepted",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-MRK-14 Boundary marks = 100",
+      "method": "POST",
+      "code": 201,
+      "status": "Created",
+      "responseTimeMs": 69,
+      "assertions": [
+        {
+          "assertion": "HTTP 201 Created",
+          "error": null
+        },
+        {
+          "assertion": "Marks = 100 accepted",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-MRK-02 Retrieve all marks",
+      "method": "GET",
+      "code": 200,
+      "status": "OK",
+      "responseTimeMs": 509,
+      "assertions": [
+        {
+          "assertion": "HTTP 200 OK",
+          "error": null
+        },
+        {
+          "assertion": "Array returned",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-MRK-03 Retrieve marks by ID",
+      "method": "GET",
+      "code": 200,
+      "status": "OK",
+      "responseTimeMs": 69,
+      "assertions": [
+        {
+          "assertion": "HTTP 200 OK",
+          "error": null
+        },
+        {
+          "assertion": "Matches marksId",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-MRK-04 Update marks",
+      "method": "PUT",
+      "code": 200,
+      "status": "OK",
+      "responseTimeMs": 251,
+      "assertions": [
+        {
+          "assertion": "HTTP 200 OK",
+          "error": null
+        },
+        {
+          "assertion": "Updated marks is 92",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-MRK-06 Retrieve marks by student",
+      "method": "GET",
+      "code": 200,
+      "status": "OK",
+      "responseTimeMs": 1137,
+      "assertions": [
+        {
+          "assertion": "HTTP 200 OK",
+          "error": null
+        },
+        {
+          "assertion": "Contains >= 3 records for student",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-MRK-07 Retrieve marks by course",
+      "method": "GET",
+      "code": 200,
+      "status": "OK",
+      "responseTimeMs": 53,
+      "assertions": [
+        {
+          "assertion": "HTTP 200 OK",
+          "error": null
+        },
+        {
+          "assertion": "Contains >= 3 records for course",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-STU-06 Blank student name",
+      "method": "POST",
+      "code": 400,
+      "status": "Bad Request",
+      "responseTimeMs": 102,
+      "assertions": [
+        {
+          "assertion": "HTTP 400 Bad Request",
+          "error": null
+        },
+        {
+          "assertion": "fieldErrors.studentName",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-STU-07 Invalid email format",
+      "method": "POST",
+      "code": 400,
+      "status": "Bad Request",
+      "responseTimeMs": 40,
+      "assertions": [
+        {
+          "assertion": "HTTP 400 Bad Request",
+          "error": null
+        },
+        {
+          "assertion": "fieldErrors.email",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-STU-08 Duplicate email (case-insensitive)",
+      "method": "POST",
+      "code": 409,
+      "status": "Conflict",
+      "responseTimeMs": 70,
+      "assertions": [
+        {
+          "assertion": "HTTP 409 Conflict",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-STU-09 Missing required fields",
+      "method": "POST",
+      "code": 400,
+      "status": "Bad Request",
+      "responseTimeMs": 30,
+      "assertions": [
+        {
+          "assertion": "HTTP 400 Bad Request",
+          "error": null
+        },
+        {
+          "assertion": "All 3 fieldErrors present",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-STU-10 Nonexistent student GET",
+      "method": "GET",
+      "code": 404,
+      "status": "Not Found",
+      "responseTimeMs": 64,
+      "assertions": [
+        {
+          "assertion": "HTTP 404 Not Found",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-CRS-06 Duplicate course code",
+      "method": "POST",
+      "code": 409,
+      "status": "Conflict",
+      "responseTimeMs": 100,
+      "assertions": [
+        {
+          "assertion": "HTTP 409 Conflict",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-CRS-08 Blank course fields",
+      "method": "POST",
+      "code": 400,
+      "status": "Bad Request",
+      "responseTimeMs": 89,
+      "assertions": [
+        {
+          "assertion": "HTTP 400 Bad Request",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-CRS-09 Nonexistent course GET",
+      "method": "GET",
+      "code": 404,
+      "status": "Not Found",
+      "responseTimeMs": 45,
+      "assertions": [
+        {
+          "assertion": "HTTP 404 Not Found",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-MRK-09 Nonexistent studentId in marks",
+      "method": "POST",
+      "code": 404,
+      "status": "Not Found",
+      "responseTimeMs": 111,
+      "assertions": [
+        {
+          "assertion": "HTTP 404 Not Found",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-MRK-10 Nonexistent courseId in marks",
+      "method": "POST",
+      "code": 404,
+      "status": "Not Found",
+      "responseTimeMs": 87,
+      "assertions": [
+        {
+          "assertion": "HTTP 404 Not Found",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-MRK-11 Marks below zero",
+      "method": "POST",
+      "code": 400,
+      "status": "Bad Request",
+      "responseTimeMs": 63,
+      "assertions": [
+        {
+          "assertion": "HTTP 400 Bad Request",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-MRK-12 Marks above 100",
+      "method": "POST",
+      "code": 400,
+      "status": "Bad Request",
+      "responseTimeMs": 65,
+      "assertions": [
+        {
+          "assertion": "HTTP 400 Bad Request",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-NEG-01 Malformed JSON",
+      "method": "POST",
+      "code": 400,
+      "status": "Bad Request",
+      "responseTimeMs": 32,
+      "assertions": [
+        {
+          "assertion": "HTTP 400 Bad Request",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-NEG-02 Unsupported HTTP method (Day-13 CR-01 fix)",
+      "method": "DELETE",
+      "code": 405,
+      "status": "Method Not Allowed",
+      "responseTimeMs": 35,
+      "assertions": [
+        {
+          "assertion": "HTTP 405 Method Not Allowed",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-NEG-03 Unsupported Content-Type (Day-13 CR-01 fix)",
+      "method": "POST",
+      "code": 415,
+      "status": "Unsupported Media Type",
+      "responseTimeMs": 36,
+      "assertions": [
+        {
+          "assertion": "HTTP 415 Unsupported Media Type",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-NEG-04 Unknown Gateway route",
+      "method": "GET",
+      "code": 404,
+      "status": "Not Found",
+      "responseTimeMs": 276,
+      "assertions": [
+        {
+          "assertion": "HTTP 404 Not Found",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-INT-01 Eureka apps all UP",
+      "method": "GET",
+      "code": 200,
+      "status": "OK",
+      "responseTimeMs": 33,
+      "assertions": [
+        {
+          "assertion": "HTTP 200 OK",
+          "error": null
+        },
+        {
+          "assertion": "API-GATEWAY registered",
+          "error": null
+        },
+        {
+          "assertion": "STUDENT-SERVICE registered",
+          "error": null
+        },
+        {
+          "assertion": "COURSE-SERVICE registered",
+          "error": null
+        },
+        {
+          "assertion": "MARKS-SERVICE registered",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "Gateway route health check (/api/students)",
+      "method": "GET",
+      "code": 200,
+      "status": "OK",
+      "responseTimeMs": 56,
+      "assertions": [
+        {
+          "assertion": "HTTP 200 OK",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-MRK-08 Aggregated marks details via Gateway",
+      "method": "GET",
+      "code": 200,
+      "status": "OK",
+      "responseTimeMs": 166,
+      "assertions": [
+        {
+          "assertion": "HTTP 200 OK",
+          "error": null
+        },
+        {
+          "assertion": "Aggregates student + course + marks",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-INT-02 Student + Course OpenFeign endpoint (CLOSED)",
+      "method": "GET",
+      "code": 200,
+      "status": "OK",
+      "responseTimeMs": 677,
+      "assertions": [
+        {
+          "assertion": "HTTP 200 OK",
+          "error": null
+        },
+        {
+          "assertion": "Normal response, fallback=false",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-INT-03 Actuator circuitbreakers state",
+      "method": "GET",
+      "code": 200,
+      "status": "OK",
+      "responseTimeMs": 92,
+      "assertions": [
+        {
+          "assertion": "HTTP 200 OK",
+          "error": null
+        },
+        {
+          "assertion": "courseService CB is CLOSED",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-INT-05 Consumed events by studentId (bounded poll)",
+      "method": "GET",
+      "code": 200,
+      "status": "OK",
+      "responseTimeMs": 39,
+      "assertions": [
+        {
+          "assertion": "HTTP 200 OK",
+          "error": null
+        },
+        {
+          "assertion": "STUDENT_REGISTERED consumed",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-INT-06 Get consumed event by eventId",
+      "method": "GET",
+      "code": 200,
+      "status": "OK",
+      "responseTimeMs": 39,
+      "assertions": [
+        {
+          "assertion": "HTTP 200 OK",
+          "error": null
+        },
+        {
+          "assertion": "Event ID matches",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-INT-07 Unknown eventId returns uniform 404 (Day-13 CR-04 fix)",
+      "method": "GET",
+      "code": 404,
+      "status": "Not Found",
+      "responseTimeMs": 28,
+      "assertions": [
+        {
+          "assertion": "HTTP 404 Not Found",
+          "error": null
+        },
+        {
+          "assertion": "Uniform error body",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-MRK-05 Delete temp marks (85->92)",
+      "method": "DELETE",
+      "code": 204,
+      "status": "No Content",
+      "responseTimeMs": 76,
+      "assertions": [
+        {
+          "assertion": "HTTP 204 No Content",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "Delete temp marks (0)",
+      "method": "DELETE",
+      "code": 204,
+      "status": "No Content",
+      "responseTimeMs": 48,
+      "assertions": [
+        {
+          "assertion": "HTTP 204 No Content",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "Delete temp marks (100)",
+      "method": "DELETE",
+      "code": 204,
+      "status": "No Content",
+      "responseTimeMs": 47,
+      "assertions": [
+        {
+          "assertion": "HTTP 204 No Content",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-CRS-05 Delete temp course",
+      "method": "DELETE",
+      "code": 204,
+      "status": "No Content",
+      "responseTimeMs": 84,
+      "assertions": [
+        {
+          "assertion": "HTTP 204 No Content",
+          "error": null
+        }
+      ]
+    },
+    {
+      "name": "TC-STU-05 Delete temp student",
+      "method": "DELETE",
+      "code": 204,
+      "status": "No Content",
+      "responseTimeMs": 86,
+      "assertions": [
+        {
+          "assertion": "HTTP 204 No Content",
+          "error": null
+        }
+      ]
+    }
+  ]
+}

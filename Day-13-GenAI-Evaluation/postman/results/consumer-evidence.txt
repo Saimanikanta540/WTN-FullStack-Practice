@@ -1,0 +1,5 @@
+﻿2026-12-26T21:40:58.179+05:30  INFO 18724 --- [marks-service] [           main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-12-26T21:41:00.329+05:30  INFO 18724 --- [marks-service] [           main] o.a.k.c.utils.internals.AppInfoParser    : Kafka version: 4.4.0
+2026-12-26T21:41:00.330+05:30  INFO 18724 --- [marks-service] [           main] o.a.k.c.utils.internals.AppInfoParser    : Kafka commitId: 1156b2752aaa28ea
+2026-12-26T21:41:00.331+05:30  INFO 18724 --- [marks-service] [           main] o.a.k.c.utils.internals.AppInfoParser    : Kafka startTimeMs: 1798301460324
+2026-12-26T21:42:24.023+05:30  INFO 18724 --- [marks-service] [ntainer#0-0-C-1] c.w.m.event.StudentEventConsumer         : Received STUDENT_REGISTERED event: eventId=403b96dc-492e-4a1a-98dd-837df61c7b8a, studentId=30, studentName=Day13 AI Student x7913, department=CSE, topic=student-events, partition=0, offset=2, processedAt=2026-12-26T16:12:24.022924200Z

@@ -1,0 +1,298 @@
+﻿--------------
+SELECT student_id, student_name, department FROM studentdb.students ORDER BY student_id
+--------------
+
++------------+--------------------+------------------+
+| student_id | student_name       | department       |
++------------+--------------------+------------------+
+|          1 | Sai Manikanta      | Computer Science |
+|          2 | Anusha Reddy       | Electronics      |
+|          4 | Anika-81584c06     | NULL             |
+|          5 | Ravi-81584c06      | NULL             |
+|          7 | Anika-ecf29a66     | NULL             |
+|          8 | Ravi-ecf29a66      | NULL             |
+|          9 | Temporary-ecf29a66 | NULL             |
+|         11 | Day04 Zero         | NULL             |
+|         12 | Day04 Maximum      | NULL             |
+|         14 | Day04 Zero         | NULL             |
+|         15 | Day04 Maximum      | NULL             |
+|         17 | Day06 Demo         | NULL             |
++------------+--------------------+------------------+
+--------------
+SELECT student_id, student_name, department FROM studentdb.students WHERE department = 'CSE' ORDER BY student_id
+--------------
+
+--------------
+SELECT student_id, student_name, department FROM studentdb.students WHERE student_id = (SELECT MIN(student_id) FROM studentdb.students)
+--------------
+
++------------+---------------+------------------+
+| student_id | student_name  | department       |
++------------+---------------+------------------+
+|          1 | Sai Manikanta | Computer Science |
++------------+---------------+------------------+
+--------------
+SELECT student_id, student_name, department FROM studentdb.students WHERE student_name LIKE '%a%' ORDER BY student_name
+--------------
+
++------------+--------------------+------------------+
+| student_id | student_name       | department       |
++------------+--------------------+------------------+
+|          4 | Anika-81584c06     | NULL             |
+|          7 | Anika-ecf29a66     | NULL             |
+|          2 | Anusha Reddy       | Electronics      |
+|         12 | Day04 Maximum      | NULL             |
+|         15 | Day04 Maximum      | NULL             |
+|         11 | Day04 Zero         | NULL             |
+|         14 | Day04 Zero         | NULL             |
+|         17 | Day06 Demo         | NULL             |
+|          5 | Ravi-81584c06      | NULL             |
+|          8 | Ravi-ecf29a66      | NULL             |
+|          1 | Sai Manikanta      | Computer Science |
+|          9 | Temporary-ecf29a66 | NULL             |
++------------+--------------------+------------------+
+--------------
+SELECT student_id, student_name, department FROM studentdb.students ORDER BY student_name ASC, student_id ASC
+--------------
+
++------------+--------------------+------------------+
+| student_id | student_name       | department       |
++------------+--------------------+------------------+
+|          4 | Anika-81584c06     | NULL             |
+|          7 | Anika-ecf29a66     | NULL             |
+|          2 | Anusha Reddy       | Electronics      |
+|         12 | Day04 Maximum      | NULL             |
+|         15 | Day04 Maximum      | NULL             |
+|         11 | Day04 Zero         | NULL             |
+|         14 | Day04 Zero         | NULL             |
+|         17 | Day06 Demo         | NULL             |
+|          5 | Ravi-81584c06      | NULL             |
+|          8 | Ravi-ecf29a66      | NULL             |
+|          1 | Sai Manikanta      | Computer Science |
+|          9 | Temporary-ecf29a66 | NULL             |
++------------+--------------------+------------------+
+--------------
+SELECT course_id, course_name, course_code, description FROM coursedb.courses ORDER BY course_id
+--------------
+
+--------------
+SELECT marks_id, student_id, course_id, marks FROM marksdb.marks ORDER BY marks_id
+--------------
+
+--------------
+SELECT COUNT(*) AS total_students FROM studentdb.students
+--------------
+
++----------------+
+| total_students |
++----------------+
+|             12 |
++----------------+
+--------------
+SELECT COALESCE(department, 'UNASSIGNED') AS department, COUNT(*) AS student_count
+FROM studentdb.students
+GROUP BY COALESCE(department, 'UNASSIGNED')
+ORDER BY student_count DESC, department ASC
+--------------
+
++------------------+---------------+
+| department       | student_count |
++------------------+---------------+
+| UNASSIGNED       |            10 |
+| Computer Science |             1 |
+| Electronics      |             1 |
++------------------+---------------+
+--------------
+SELECT ROUND(AVG(marks), 2) AS avg_marks FROM marksdb.marks
+--------------
+
++-----------+
+| avg_marks |
++-----------+
+|      NULL |
++-----------+
+--------------
+SELECT MAX(marks) AS highest_marks FROM marksdb.marks
+--------------
+
++---------------+
+| highest_marks |
++---------------+
+|          NULL |
++---------------+
+--------------
+SELECT MIN(marks) AS lowest_marks FROM marksdb.marks
+--------------
+
++--------------+
+| lowest_marks |
++--------------+
+|         NULL |
++--------------+
+--------------
+SELECT student_id, COUNT(*) AS records_count, ROUND(SUM(marks), 2) AS total_marks
+FROM marksdb.marks
+GROUP BY student_id
+ORDER BY total_marks DESC
+--------------
+
+--------------
+SELECT COUNT(*) AS total_courses FROM coursedb.courses
+--------------
+
++---------------+
+| total_courses |
++---------------+
+|             0 |
++---------------+
+--------------
+SELECT COALESCE(department, 'UNASSIGNED') AS department, COUNT(*) AS cnt
+FROM studentdb.students
+GROUP BY COALESCE(department, 'UNASSIGNED')
+HAVING COUNT(*) > 1
+ORDER BY cnt DESC
+--------------
+
++------------+-----+
+| department | cnt |
++------------+-----+
+| UNASSIGNED |  10 |
++------------+-----+
+--------------
+SELECT student_id, student_name, department
+FROM studentdb.students
+ORDER BY student_name ASC
+LIMIT 5
+--------------
+
++------------+----------------+-------------+
+| student_id | student_name   | department  |
++------------+----------------+-------------+
+|          4 | Anika-81584c06 | NULL        |
+|          7 | Anika-ecf29a66 | NULL        |
+|          2 | Anusha Reddy   | Electronics |
+|         12 | Day04 Maximum  | NULL        |
+|         15 | Day04 Maximum  | NULL        |
++------------+----------------+-------------+
+--------------
+SELECT student_id, student_name, department
+FROM studentdb.students
+WHERE department = (
+    SELECT department
+    FROM studentdb.students
+    WHERE department IS NOT NULL
+    GROUP BY department
+    ORDER BY COUNT(*) DESC
+    LIMIT 1
+)
+--------------
+
++------------+---------------+------------------+
+| student_id | student_name  | department       |
++------------+---------------+------------------+
+|          1 | Sai Manikanta | Computer Science |
++------------+---------------+------------------+
+--------------
+SELECT marks_id, student_id, marks,
+       CASE
+           WHEN marks >= 90 THEN 'A+'
+           WHEN marks >= 75 THEN 'A'
+           WHEN marks >= 60 THEN 'B'
+           WHEN marks >= 40 THEN 'C'
+           ELSE 'F'
+       END AS grade_band
+FROM marksdb.marks
+--------------
+
+--------------
+SELECT student_id, student_name,
+       CASE WHEN department IS NULL OR TRIM(department) = '' THEN 'MISSING' ELSE 'PRESENT' END AS department_status,
+       CASE WHEN email IS NULL OR TRIM(email) = '' THEN 'MISSING' ELSE 'PRESENT' END AS email_status
+FROM studentdb.students
+ORDER BY student_id
+--------------
+
++------------+--------------------+-------------------+--------------+
+| student_id | student_name       | department_status | email_status |
++------------+--------------------+-------------------+--------------+
+|          1 | Sai Manikanta      | PRESENT           | PRESENT      |
+|          2 | Anusha Reddy       | PRESENT           | PRESENT      |
+|          4 | Anika-81584c06     | MISSING           | PRESENT      |
+|          5 | Ravi-81584c06      | MISSING           | PRESENT      |
+|          7 | Anika-ecf29a66     | MISSING           | PRESENT      |
+|          8 | Ravi-ecf29a66      | MISSING           | PRESENT      |
+|          9 | Temporary-ecf29a66 | MISSING           | PRESENT      |
+|         11 | Day04 Zero         | MISSING           | PRESENT      |
+|         12 | Day04 Maximum      | MISSING           | PRESENT      |
+|         14 | Day04 Zero         | MISSING           | PRESENT      |
+|         15 | Day04 Maximum      | MISSING           | PRESENT      |
+|         17 | Day06 Demo         | MISSING           | PRESENT      |
++------------+--------------------+-------------------+--------------+
+--------------
+SELECT marks_id, student_id, course_id, marks
+FROM marksdb.marks
+WHERE marks = 0 OR marks = 100
+--------------
+
+--------------
+SELECT COUNT(*) AS duplicate_email_groups
+FROM (
+    SELECT LOWER(TRIM(email)) AS normalized_email
+    FROM studentdb.students
+    WHERE email IS NOT NULL
+    GROUP BY LOWER(TRIM(email))
+    HAVING COUNT(*) > 1
+) d
+--------------
+
++------------------------+
+| duplicate_email_groups |
++------------------------+
+|                      0 |
++------------------------+
+--------------
+SELECT marks_id, student_id, course_id, marks
+FROM marksdb.marks
+WHERE marks < 0 OR marks > 100 OR marks IS NULL
+--------------
+
+--------------
+SELECT TABLE_SCHEMA, TABLE_NAME, CONSTRAINT_NAME, CONSTRAINT_TYPE
+FROM information_schema.TABLE_CONSTRAINTS
+WHERE TABLE_SCHEMA IN ('studentdb', 'coursedb', 'marksdb')
+ORDER BY TABLE_SCHEMA, TABLE_NAME, CONSTRAINT_NAME
+--------------
+
++--------------+-----------------+-----------------------------+-----------------+
+| TABLE_SCHEMA | TABLE_NAME      | CONSTRAINT_NAME             | CONSTRAINT_TYPE |
++--------------+-----------------+-----------------------------+-----------------+
+| coursedb     | courses         | PRIMARY                     | PRIMARY KEY     |
+| coursedb     | courses         | uk_courses_course_code      | UNIQUE          |
+| coursedb     | courses         | uk_courses_course_name      | UNIQUE          |
+| marksdb      | marks           | chk_marks_range             | CHECK           |
+| marksdb      | marks           | PRIMARY                     | PRIMARY KEY     |
+| studentdb    | addresses       | PRIMARY                     | PRIMARY KEY     |
+| studentdb    | courses         | PRIMARY                     | PRIMARY KEY     |
+| studentdb    | courses         | UKe6rl70tjjnfr7cpqd6koh0abk | UNIQUE          |
+| studentdb    | departments     | PRIMARY                     | PRIMARY KEY     |
+| studentdb    | departments     | UKqyf2ekbfpnddm6f3rkgt39i9o | UNIQUE          |
+| studentdb    | marks           | FK6o5buy4g7i65v20hjy9inwn05 | FOREIGN KEY     |
+| studentdb    | marks           | FKqmibkydr77dcr0r32lo91regw | FOREIGN KEY     |
+| studentdb    | marks           | PRIMARY                     | PRIMARY KEY     |
+| studentdb    | student_courses | FKsfpq78oyrqua1h0obpl7ulc18 | FOREIGN KEY     |
+| studentdb    | student_courses | FKwj1l0mta35u161acdl2tupoo  | FOREIGN KEY     |
+| studentdb    | student_courses | PRIMARY                     | PRIMARY KEY     |
+| studentdb    | students        | FKalgc33nsolpmegw14o3h6g6rr | FOREIGN KEY     |
+| studentdb    | students        | FKefnng0g6wqmnmuo7tt0kumd5r | FOREIGN KEY     |
+| studentdb    | students        | PRIMARY                     | PRIMARY KEY     |
+| studentdb    | students        | UKopab8dbthaah3udqf9l64u5d7 | UNIQUE          |
++--------------+-----------------+-----------------------------+-----------------+
+--------------
+EXPLAIN SELECT marks_id, student_id, course_id, marks FROM marksdb.marks WHERE student_id = 1
+--------------
+
++----+-------------+-------+------------+------+----------------------+----------------------+---------+-------+------+----------+-------+
+| id | select_type | table | partitions | type | possible_keys        | key                  | key_len | ref   | rows | filtered | Extra |
++----+-------------+-------+------------+------+----------------------+----------------------+---------+-------+------+----------+-------+
+|  1 | SIMPLE      | marks | NULL       | ref  | idx_marks_student_id | idx_marks_student_id | 8       | const |    1 |   100.00 | NULL  |
++----+-------------+-------+------------+------+----------------------+----------------------+---------+-------+------+----------+-------+

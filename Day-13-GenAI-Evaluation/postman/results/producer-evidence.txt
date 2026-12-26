@@ -1,0 +1,1 @@
+﻿2026-12-26T21:42:23.762+05:30  INFO 31160 --- [student-service] [vice-producer-1] c.w.s.event.StudentEventProducer         : [KAFKA PRODUCER ACK] eventId=403b96dc-492e-4a1a-98dd-837df61c7b8a studentId=30 topic=student-events partition=0 offset=2

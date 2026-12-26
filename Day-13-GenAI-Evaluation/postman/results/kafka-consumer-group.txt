@@ -1,0 +1,5 @@
+﻿
+GROUP               TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                                         HOST            CLIENT-ID
+marks-service-group student-events  0          3               3               0               consumer-marks-service-group-1-5726ca2e-a903-444f-b0c4-30c11f535184 /127.0.0.1      consumer-marks-service-group-1
+marks-service-group student-events  1          1               1               0               consumer-marks-service-group-1-5726ca2e-a903-444f-b0c4-30c11f535184 /127.0.0.1      consumer-marks-service-group-1
+marks-service-group student-events  2          1               1               0               consumer-marks-service-group-1-5726ca2e-a903-444f-b0c4-30c11f535184 /127.0.0.1      consumer-marks-service-group-1

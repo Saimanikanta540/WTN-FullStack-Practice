@@ -1,0 +1,11 @@
+﻿+----------------------------------+-----+
+| tbl                              | cnt |
++----------------------------------+-----+
+| studentdb.students               |  12 |
+| coursedb.courses                 |   0 |
+| marksdb.marks                    |   0 |
+| studentdb.courses_legacy         |   5 |
+| studentdb.departments_legacy     |   4 |
+| studentdb.student_courses_legacy |   6 |
+| studentdb.marks_legacy           |   0 |
++----------------------------------+-----+
