@@ -1,0 +1,57 @@
+# Local credentials, machine overrides and key material
+.env
+.env.*
+!.env.example
+*.env
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.pkcs12
+*.der
+*.jwk
+*.jwks
+application-local*.properties
+application-local*.yml
+application-local*.yaml
+*.postman_environment.json
+*.postman_globals.json
+~$*.docx
+
+# Java and Maven. Keep wrapper scripts, properties and any wrapper JAR.
+target/
+*.class
+*.jar
+!**/.mvn/wrapper/maven-wrapper.jar
+*.war
+*.hprof
+hs_err_pid*
+dependency-reduced-pom.xml
+
+# React and Vite
+node_modules/
+dist/
+.vite/
+coverage/
+
+# Runtime data only. Keep migrations, reports and screenshots.
+uploads/
+runtime/
+logs/
+*.log
+*.log.*
+kafka-data/
+
+# Local editor and OS files
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db
+Desktop.ini
