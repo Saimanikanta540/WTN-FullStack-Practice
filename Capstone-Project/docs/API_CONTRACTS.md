@@ -1,6 +1,6 @@
 # Planned REST contracts
 
-All browser routes below use `http://localhost:8540/api/v1`. They are design targets. Use JSON except for image bytes and multipart uploads. Require `Authorization: Bearer <access-token>` except on public routes. ADMIN is an explicit permission, never a substitute for listing ownership or participation.
+All browser routes below use `http://localhost:8540/api/v1`. Identity and profile routes are implemented. All other feature groups are planned. Use JSON except for image bytes and multipart uploads. Require `Authorization: Bearer <access-token>` except on public routes. ADMIN is an explicit permission, never a substitute for listing ownership or participation.
 
 ## Conventions
 
@@ -13,15 +13,20 @@ All browser routes below use `http://localhost:8540/api/v1`. They are design tar
 
 | Method and path | Access | Input | Success |
 | --- | --- | --- | --- |
-| `POST /auth/register` | Public | `{email,password,role}` | 201 Account |
+| `POST /auth/register` | Public | `{name,phone,email,password,role}` | 201 Account or 202 pending |
 | `POST /auth/login` | Public | `{email,password}` | `{accessToken,tokenType,expiresIn,account}` |
 | `GET /profiles/me` | CUSTOMER, AGENT | None | Profile |
-| `PUT /profiles/me` | CUSTOMER, AGENT | `{displayName,phone?,city?}` | 201 on first save or 200 Profile |
+| `PUT /profiles/me` | CUSTOMER, AGENT | `{displayName,phone,city?,version?}` | 200 Profile |
+| `GET /admin/profiles/{id}` | ADMIN | None | Profile |
 | `GET /admin/accounts` | ADMIN | `role?,enabled?` | `Page<Account>` |
 | `PATCH /admin/accounts/{id}` | ADMIN | `{enabled}` | Account |
 | `GET /admin/accounts/stats` | ADMIN | None | `{customers,agents,disabled}` |
 
-Account returns `{id,email,role,enabled,createdAt}`. Profile returns `{accountId,displayName,phone?,city?,updatedAt}`. Normalize and validate email, cap at 254 characters and reject duplicates. Proposed password rule is at least 12 characters and at most 72 UTF-8 bytes for BCrypt. Allow only CUSTOMER or AGENT registration. Manage only non-admin accounts through this endpoint. Return a generic 401 for incorrect credentials or disabled accounts. Never return password hashes.
+Account returns `{id,email,role,enabled,createdAt}`. Profile returns `{accountId,displayName,phone,city?,updatedAt,version}`. Normalize and validate email, cap at 254 characters and reject duplicates. Proposed password rule is at least 12 characters and at most 72 UTF-8 bytes for BCrypt. Allow only CUSTOMER or AGENT registration. Manage only non-admin accounts through this endpoint. Return a generic 401 for incorrect credentials or disabled accounts. Never return password hashes.
+
+Phase 2 adds `profileStatus` (READY, PENDING or NONE) to Account and `version` to Profile. Phone is required on both writes, with 10–15 digits and optional leading +. Supply the current version to detect stale edits. Login retries pending profiles and returns 503 until provisioning succeeds.
+
+Internal calls use `X-Estate-Service` with separate caller secrets. Auth issues idempotent `PUT /internal/v1/profiles/{id}` with displayName and phone. User calls `GET /internal/v1/accounts/{id}` for a boolean access decision on self-service operations.
 
 ## Catalog, moderation and deals
 

@@ -6,6 +6,8 @@ Each owner will apply its own versioned Flyway migrations under `src/main/resour
 
 ## Tables and constraints
 
+Phase 2 uses V1__Account.sql and V1__Profile.sql in the respective services. Auth retains nullable pending_name and pending_phone only until provisioning succeeds. Profile phone is mandatory in V1. The matching integration schemas have the suffix `_test`. Each has its own flyway_schema_history. The remaining services are planned.
+
 Unless specified, use non-null columns, a generated `id BIGINT` primary key, `BIGINT` references and UTC `created_at DATETIME(6)`. Use `updated_at DATETIME(6)` and an optimistic `version BIGINT` on mutable business rows. An asterisk marks a nullable field. Store enums as bounded strings with checks for the values in the [API contract](API_CONTRACTS.md). Use InnoDB.
 
 | Schema and owner | Table | Columns beyond defaults | Constraints and indexes |

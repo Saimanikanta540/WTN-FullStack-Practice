@@ -6,7 +6,7 @@ Wipro TalentNext Phase 2 · Individual capstone · Project 15 · Due 29 December
 
 Agents and owners will list properties for rent or sale. Customers will find approved homes, ask questions and arrange visits. Administrators will moderate listings and manage accounts. The demonstration follows a customer finding a **2BHK apartment in Vijayawada**, opening its details and scheduling a visit with the listing agent.
 
-**Phase 1 complete.** This directory contains the source documents, designs, service boundaries, [schema bootstrap](database/init.sql) and [local Kafka configuration](compose.yaml). Applications, Maven Wrapper, migrations, topics, API tests and screens are pending. No service needs to run for this phase.
+**Phase 2 implemented and verified locally.** [Build, configuration and startup](docs/PHASE_2.md) cover Eureka, Auth, User and Gateway. The remaining services, Kafka integration and UI are planned.
 
 ## Find the design
 
@@ -39,7 +39,7 @@ The React client calls only the Gateway. Seven Spring Boot services register wit
 
 ## Prerequisites and selected versions
 
-These are targets for later builds. Compatibility checks used published metadata and the tools available on 26 December 2026. No dependency installation or application build was performed.
+The Phase 2 Maven reactor compiled with the versions below. Kafka and frontend selections remain future targets.
 
 - **Java and build** — JDK 21, Maven Wrapper 3.3.4 with Maven 3.10.2. [Spring Boot 4.2](https://docs.spring.io/spring-boot/4.2/system-requirements.html) supports Java 21 and Maven 3.6.3+. On this Windows machine Java and javac are 21.0.5. Maven 3.10.2 runs from the wrapper cache. Standalone Maven 3.9.6 works by full path. Global `mvn` is absent from PATH.
 - **Services** — [Boot parent 4.2.1](https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-dependencies/4.2.1/spring-boot-dependencies-4.2.1.pom), [Cloud BOM 2026.0.0](https://github.com/spring-cloud/spring-cloud-release/wiki/Spring-Cloud-2026.0-Release-Notes) for Boot 4.2, [springdoc 3.2.1](https://springdoc.org/faq.html#_what_is_the_compatibility_matrix_of_springdoc_openapi_with_spring_boot) for MVC OpenAPI and Swagger UI. Cloud manages Eureka, Gateway, OpenFeign, LoadBalancer and CircuitBreaker 5.1.0 with Resilience4j 2.4.0.
@@ -56,8 +56,8 @@ From `Capstone-Project` in PowerShell, validate the Compose model without starti
 docker compose -f .\compose.yaml config --quiet
 ```
 
-See the [placeholder configuration](.env.example) for the proposed environment names. Supply each process only its own values in later phases. Never put secrets in the Vite client. Keep SQL execution, migrations and runtime setup for the approved implementation phases. Never use MOTOR or a lab schema for testing.
+See the [placeholder configuration](.env.example) for the proposed environment names. Supply each process only its own values in later phases. Never put secrets in the Vite client. Use only the four Phase 2 schemas in the runbook. Never use MOTOR or a lab schema for testing.
 
 ## Submission evidence
 
-[Postman handoff](postman/) will cover import and execution through `http://localhost:8540`. [Screenshot index](screenshots/) has no captures yet. Add direct links here to each actual screenshot and its execution report as tests run. No collection, screenshots, reports or demonstration results exist for Phase 1.
+Import [ESTATE - Phase 2 Authentication and Profiles](postman/Capstone-Project.postman_collection.json) in Postman. Use the [local variable and runner checklist](postman/README.md) and run all folders in order against http://localhost:8540. [Execution report](postman/phase-2-results.txt) covers 11 JUnit tests and 23 Newman assertions. [Screenshot index](screenshots/) has no captures yet.

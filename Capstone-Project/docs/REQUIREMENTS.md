@@ -11,7 +11,7 @@ The supplied repository had no `docs/` directory. These are unchanged copies of 
 
 ## Functional coverage
 
-The left column follows Project 15. The right column defines proposed, testable ESTATE acceptance criteria. All nine behaviors await implementation.
+The left column follows Project 15. The right column defines proposed, testable ESTATE acceptance criteria. Registration and profiles are implemented. The remaining eight modules are planned.
 
 | Official module | Acceptance evidence |
 | --- | --- |

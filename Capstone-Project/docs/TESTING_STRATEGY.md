@@ -1,6 +1,6 @@
 # Verification and demonstration
 
-This is a plan. Phase 1 has no runnable application. Record actual commands, environment, expected and observed outcomes, failures and evidence during implementation. Use only dedicated ESTATE test data and sanitized examples.
+See the [Phase 2 execution report](../postman/phase-2-results.txt). Other scenarios remain planned. Record actual commands, environment, expected and observed outcomes, failures and evidence during implementation. Use only dedicated ESTATE test data and sanitized examples.
 
 ## Checks by layer
 

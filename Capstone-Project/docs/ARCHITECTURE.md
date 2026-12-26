@@ -39,6 +39,8 @@ flowchart TB
         VDB[("visit")]
         NDB[("notification")]
     end
+    AUTH -->|Provision profile| USER
+    USER -->|Check account| AUTH
     AUTH --> ADB
     USER --> UDB
     PROP --> PDB
@@ -49,7 +51,7 @@ flowchart TB
 
 ## Requests and ownership
 
-1. **Identity.** AuthService registers accounts and authenticates passwords. The first profile save goes to UserService using the verified account ID. It can be retried independently of registration. The admin dashboard reads user counts from AuthService and listing counts from PropertyService through the Gateway.
+1. **Identity.** AuthService registers accounts and authenticates passwords. AuthService calls UserService via Feign to provision a profile at registration. Login retries pending provisioning. UserService checks account access through AuthService before self-service reads and writes. The admin dashboard reads user counts from AuthService and listing counts from PropertyService through the Gateway.
 2. **Listings.** PropertyService alone changes listings, files, moderation and sale or rental status. Only admin approval makes a listing AVAILABLE. Public details, images and search share this visibility rule. Any material listing or image edit requires another review.
 3. **Discovery.** Register the seven services and Gateway with Eureka. Configure explicit Gateway routes to `lb://` service IDs, matching the directory names. Use a separate WebFlux Gateway and MVC business services. Keep automatic exposure of discovered services off.
 4. **Search.** SearchService validates filters and calls PropertyService by discovery name `property-service` using [OpenFeign and Spring Cloud LoadBalancer](https://docs.spring.io/spring-cloud-openfeign/reference/spring-cloud-openfeign.html). PropertyService filters, sorts and paginates at the database. Search keeps no copy.

@@ -1,8 +1,7 @@
-# Postman handoff
+# ESTATE Phase 2 collection
 
-No ESTATE API has been implemented or tested yet. Do not create a placeholder export.
-
-1. As endpoints become available, maintain a tested workspace collection with feature folders for identity, profiles, listings, images, search, enquiries, visits, notifications and administration. Include authorization and failure checks.
-2. Use collection variable `baseUrl` with value `http://localhost:8540` and paths beginning `{{baseUrl}}/api/v1/`. Use local, unshared values for credentials and runtime tokens. Remove sensitive values from variables, headers, examples, scripts and reports.
-3. Export Collection v2.1 to `Capstone-Project.postman_collection.json` here. Compare all folders, methods, URLs, headers, bodies, variables and test scripts against the latest tested workspace copy. Validate the schema and import into a clean workspace.
-4. After import, verify `baseUrl`, supply local values and image fixtures, then use Collection Runner in dependency order. Verify the results against the original run. Record actual prerequisites, import and run instructions, reports and screenshot links in the [main README](../README.md).
+1. Follow the [startup guide](../docs/PHASE_2.md). Import [the v2.1 collection](Capstone-Project.postman_collection.json) into Postman. Confirm baseUrl is http://localhost:8540.
+2. In a private local environment set customerEmail, customerPassword, agentEmail, agentPassword, adminEmail and adminPassword. Use fresh disposable customer and agent email addresses each run and the provisioned admin credentials. Use long alphanumeric passwords to avoid JSON escaping issues. Keep all values local.
+3. Run all five folders in order. Registration captures customerId and agentId. Login captures customerToken, agentToken and adminToken. Do not sync these values. Clear them after execution.
+4. Compare with the [Newman run](phase-2-results.txt). Confirm the agent ends enabled and the security checks return the expected denials. If registration returns 202, restore the peer and log in to complete provisioning.
+5. The local collection passed schema validation and Newman. Postman Desktop import and comparison against a separately maintained workspace export remain manual. Preserve all tests, folders, headers and variables when exporting and strip credential and token values.

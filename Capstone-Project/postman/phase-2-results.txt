@@ -1,0 +1,40 @@
+ESTATE Phase 2 — 26 December 2026
+Maven Wrapper clean verify. Auth and User use MySQL test schemas with Mockito peers.
+Gateway rerun after adding signed expired JWT coverage.
+discovery-server Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.945 s -- in in.estate.ApplicationTest
+auth-service Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.36 s -- in in.estate.ApplicationTest
+user-service Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.73 s -- in in.estate.ApplicationTest
+api-gateway Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.825 s -- in in.estate.ApplicationTest
+Flyway history verified V1 success on each of the four ESTATE schemas.
+Live four-service check and Newman 6.2.3, sanitized output
+Dashboard registered all three
+8081 OpenAPI [
+  '/api/v1/auth/register',
+  '/api/v1/auth/login',
+  '/api/v1/admin/accounts/{id}',
+  '/api/v1/admin/accounts',
+  '/api/v1/admin/accounts/stats'
+] UI 200
+Direct protected 401 internal 401
+8082 OpenAPI [ '/api/v1/profiles/me', '/api/v1/admin/profiles/{id}' ] UI 200
+Direct protected 401 internal 401
+Register customer 201
+Register agent 201
+Login customer 200
+Login agent 200
+Login admin 200
+Own profile 200
+Update profile 200
+Admin profile read 200
+Filter accounts 200
+Statistics 200
+Disable agent 200
+Enable agent 200
+Duplicate registration 409
+Invalid login 401
+Missing JWT 401
+Cross-user profile 403
+Unauthorized admin 403
+Public ADMIN denied 400
+Internal blocked 403
+Assertions { total: 23, pending: 0, failed: 0 } Failures 0
