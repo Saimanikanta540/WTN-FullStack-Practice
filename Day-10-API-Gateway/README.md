@@ -189,18 +189,30 @@ Call 8 -> HTTP 200 | X-Service-Instance=student-service:8081
 Distribution: student-service:8084=4, student-service:8081=4
 ```
 
-### 4. Downstream Outage Observation
+### 4. Downstream Outage Investigation (`GET /api/courses` → HTTP 500)
 
-Saved in [`postman/results/outage-test.txt`](postman/results/outage-test.txt):
+Saved in [`postman/results/outage-test.txt`](postman/results/outage-test.txt), [`gateway-startup.log`](postman/results/gateway-startup.log), [`eureka-startup.log`](postman/results/eureka-startup.log), and [`course-restart.log`](postman/results/course-restart.log):
 
-- While `course-service` (`8082`) was stopped:
-  - `GET /api/marks/5/details` → **`HTTP 503`** (handled cleanly by `marks-service`).
-  - `GET /api/courses` → **`HTTP 500`** (Gateway hit a stale cached Eureka entry before eviction/refresh completed — without circuit breakers or fallback, which are introduced in Day 11).
-- The single temporary test course (`GLB-70A4B540`, ID `5`) created during the outage check was removed cleanly afterward; **`studentdb.students` remains at 12 rows untouched** ([`db-verification.txt`](postman/results/db-verification.txt)).
+| Timestamp | Observed Event | Log Source |
+|---|---|---|
+| `~22:12:14` | `course-service` (`8082`) force-stopped (no graceful Eureka deregister) | Outage test |
+| `22:12:34.548` | `GET /api/courses` → **`HTTP 500`** (`Connection refused: /172.30.208.1:8082`) | `gateway-startup.log` |
+| `22:12:34.x` | `GET /api/marks/5/details` → **`HTTP 503`** (mapped cleanly by `marks-service` `GlobalExceptionHandler`) | `outage-test.txt` |
+| `22:12:40.809` | `course-service` restart initiated (JVM booting) | `course-restart.log` |
+| `22:12:42.654` | Eureka evicted the expired `COURSE-SERVICE` lease *(8 s after the `22:12:34` request)* | `eureka-startup.log` |
+| `22:12:48.754` | `GET /api/courses` → **`HTTP 500`** (`Connection refused`) — `course-service` was still initializing HikariCP while Gateway held a stale cached instance | `gateway-startup.log`, `course-restart.log` |
+| `22:12:53.421` | `DELETE /api/courses/5` → **`HTTP 500`** (`Connection refused`) — `course-service` was still initializing JPA and had not opened port `8082` | `gateway-startup.log`, `course-restart.log` |
 
-## Screenshot Index
+**Root Cause:** All three factors combined — **(1) stale Eureka lease** (not evicted until `22:12:42.654`), **(2) client-side registry / LoadBalancer cache** still pointing Gateway at `172.30.208.1:8082`, and **(3) Reactor Netty `AnnotatedConnectException: Connection refused`**, which Spring Cloud Gateway's default `AbstractErrorWebExceptionHandler` surfaces as **`HTTP 500 Internal Server Error`** when no Resilience4J circuit breaker or fallback is configured (deferred to Day 11).
 
-No GUI screenshots have been captured in `screenshots/` yet because no Postman Desktop MCP plugin or GUI automation tool was connected in this session. Directories are ready under:
+**Expected behavior difference:** `marks-service` returned **`HTTP 503`** immediately because its `GlobalExceptionHandler` explicitly converts `FeignException` connection failures into `RemoteServiceUnavailableException` (`503`). After Eureka eviction + cache refresh with zero healthy instances, Gateway returns `503`.
+
+The single temporary test course (`GLB-70A4B540`, ID `5`) created during the outage check was removed cleanly afterward; **`studentdb.students` remains at 12 rows untouched**, `coursedb.courses` = `0`, `marksdb.marks` = `0` ([`db-verification.txt`](postman/results/db-verification.txt)).
+
+## Postman Workspace & Screenshot Status
+
+- **Postman workspace sync:** **Blocked** — no Postman MCP plugin is connected in this session (only `StitchMCP` is available under the local MCP configuration). Import [`postman/Day-10-API-Gateway.postman_collection.json`](postman/Day-10-API-Gateway.postman_collection.json) directly into Postman Desktop as **WTN Day 10 | API Gateway**.
+- **GUI screenshots (`0 / 39` captured):** **Blocked** — no Windows Desktop GUI automation / screenshot capture tool is available in this session (Postman Desktop is running locally as PIDs `3264`/`6980`/`6992`, and no screenshots were fabricated). Directories are ready under:
 
 - `screenshots/eureka/`
 - `screenshots/gateway/`
