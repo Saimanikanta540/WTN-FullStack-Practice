@@ -1,0 +1,104 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1;
+  padding: 32px 20px;
+}
+
+.welcome-card {
+  width: 100%;
+  max-width: 560px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: var(--shadow);
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.welcome-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  margin-bottom: 12px;
+}
+
+.welcome-header h1 {
+  font-size: 32px;
+  letter-spacing: -0.6px;
+  margin: 0 0 6px;
+}
+
+.subtitle {
+  color: var(--text);
+  font-size: 15px;
+}
+
+.student-details {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-row dt {
+  font-weight: 600;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.detail-row dd {
+  margin: 0;
+  color: var(--text-h);
+  font-size: 15px;
+  text-align: right;
+}
+
+.hint {
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--text);
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .welcome-card {
+    padding: 24px 20px;
+  }
+
+  .welcome-header h1 {
+    font-size: 26px;
+  }
+
+  .detail-row {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .detail-row dd {
+    text-align: left;
+  }
+}
