@@ -1,0 +1,507 @@
+{
+  "collection": "WTN Day 12 | Apache Kafka",
+  "note": "Executed with --env-var gatewayBaseUrl=http://localhost:18080 due to pre-existing PID 8156 on port 8080; exported collection default remains http://localhost:8080.",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 29,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 31,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 29,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 30,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 29,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 40,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 29,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 2,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "timings": {
+    "responseAverage": 125.76666666666664,
+    "responseMin": 3,
+    "responseMax": 1311,
+    "responseSd": 280.2653127940658,
+    "dnsAverage": 0,
+    "dnsMin": 0,
+    "dnsMax": 0,
+    "dnsSd": 0,
+    "firstByteAverage": 0,
+    "firstByteMin": 0,
+    "firstByteMax": 0,
+    "firstByteSd": 0,
+    "started": 1798297032725,
+    "completed": 1798297038953
+  },
+  "executions": [
+    {
+      "name": "Get Eureka registry",
+      "method": "GET",
+      "url": "http://localhost:8761/eureka/apps",
+      "status": 200,
+      "responseTimeMs": 26,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "All 4 Eureka clients registered",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Verify STUDENT-SERVICE UP",
+      "method": "GET",
+      "url": "http://localhost:8761/eureka/apps/STUDENT-SERVICE",
+      "status": 200,
+      "responseTimeMs": 8,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "STUDENT-SERVICE UP",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Verify COURSE-SERVICE UP",
+      "method": "GET",
+      "url": "http://localhost:8761/eureka/apps/COURSE-SERVICE",
+      "status": 200,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "COURSE-SERVICE UP",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Verify MARKS-SERVICE UP",
+      "method": "GET",
+      "url": "http://localhost:8761/eureka/apps/MARKS-SERVICE",
+      "status": 200,
+      "responseTimeMs": 5,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "MARKS-SERVICE UP",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Verify API-GATEWAY UP",
+      "method": "GET",
+      "url": "http://localhost:8761/eureka/apps/API-GATEWAY",
+      "status": 200,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "API-GATEWAY UP",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Register student (triggers Kafka event)",
+      "method": "POST",
+      "url": "http://localhost:8081/students",
+      "status": 201,
+      "responseTimeMs": 1311,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Generated studentId",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get student by ID",
+      "method": "GET",
+      "url": "http://localhost:8081/students/25",
+      "status": 200,
+      "responseTimeMs": 32,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Create course",
+      "method": "POST",
+      "url": "http://localhost:8082/courses",
+      "status": 201,
+      "responseTimeMs": 761,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get course by ID",
+      "method": "GET",
+      "url": "http://localhost:8082/courses/9",
+      "status": 200,
+      "responseTimeMs": 25,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Create marks record",
+      "method": "POST",
+      "url": "http://localhost:8083/marks",
+      "status": 201,
+      "responseTimeMs": 568,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get marks details (OpenFeign)",
+      "method": "GET",
+      "url": "http://localhost:8083/marks/7/details",
+      "status": 200,
+      "responseTimeMs": 79,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Register student via Gateway (triggers Kafka event)",
+      "method": "POST",
+      "url": "http://localhost:18080/api/students",
+      "status": 201,
+      "responseTimeMs": 405,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Poll events by studentId",
+      "method": "GET",
+      "url": "http://localhost:8083/marks/events/student/25",
+      "status": 200,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Event consumed with valid metadata",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Poll events by studentId",
+      "method": "GET",
+      "url": "http://localhost:8083/marks/events/student/25",
+      "status": 200,
+      "responseTimeMs": 4,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Event consumed with valid metadata",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "List all consumed events",
+      "method": "GET",
+      "url": "http://localhost:8083/marks/events",
+      "status": 200,
+      "responseTimeMs": 3,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Returns non-empty event list",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get consumed event by eventId",
+      "method": "GET",
+      "url": "http://localhost:8083/marks/events/d2cc778c-40ff-42d3-950c-4b8cce14780c",
+      "status": 200,
+      "responseTimeMs": 6,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Matches captured eventId",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Get Gateway student consumed event",
+      "method": "GET",
+      "url": "http://localhost:18080/api/marks/events/student/26",
+      "status": 200,
+      "responseTimeMs": 48,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Event matches Gateway registration",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "List all events via Gateway",
+      "method": "GET",
+      "url": "http://localhost:18080/api/marks/events",
+      "status": 200,
+      "responseTimeMs": 8,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Invalid student registration (no event)",
+      "method": "POST",
+      "url": "http://localhost:8081/students",
+      "status": 400,
+      "responseTimeMs": 41,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Duplicate student registration (no event)",
+      "method": "POST",
+      "url": "http://localhost:8081/students",
+      "status": 409,
+      "responseTimeMs": 18,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Nonexistent eventId (404)",
+      "method": "GET",
+      "url": "http://localhost:8083/marks/events/nonexistent-event-id",
+      "status": 404,
+      "responseTimeMs": 8,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Cleanup: DELETE marks",
+      "method": "DELETE",
+      "url": "http://localhost:8083/marks/7",
+      "status": 204,
+      "responseTimeMs": 20,
+      "assertions": [
+        {
+          "name": "HTTP 204",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Cleanup: DELETE student",
+      "method": "DELETE",
+      "url": "http://localhost:8081/students/25",
+      "status": 204,
+      "responseTimeMs": 19,
+      "assertions": [
+        {
+          "name": "HTTP 204",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Cleanup: DELETE gwStudent",
+      "method": "DELETE",
+      "url": "http://localhost:8081/students/26",
+      "status": 204,
+      "responseTimeMs": 12,
+      "assertions": [
+        {
+          "name": "HTTP 204",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Cleanup: DELETE course",
+      "method": "DELETE",
+      "url": "http://localhost:8082/courses/9",
+      "status": 204,
+      "responseTimeMs": 21,
+      "assertions": [
+        {
+          "name": "HTTP 204",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Confirm courseService circuit CLOSED",
+      "method": "GET",
+      "url": "http://localhost:8081/actuator/circuitbreakers",
+      "status": 200,
+      "responseTimeMs": 17,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "CLOSED",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "GET /actuator/health",
+      "method": "GET",
+      "url": "http://localhost:8081/actuator/health",
+      "status": 200,
+      "responseTimeMs": 34,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "GET /api/students via Gateway",
+      "method": "GET",
+      "url": "http://localhost:18080/api/students",
+      "status": 200,
+      "responseTimeMs": 31,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "GET /api/courses via Gateway",
+      "method": "GET",
+      "url": "http://localhost:18080/api/courses",
+      "status": 200,
+      "responseTimeMs": 114,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "GET /api/marks via Gateway",
+      "method": "GET",
+      "url": "http://localhost:18080/api/marks",
+      "status": 200,
+      "responseTimeMs": 128,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

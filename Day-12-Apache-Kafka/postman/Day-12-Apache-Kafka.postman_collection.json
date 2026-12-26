@@ -1,0 +1,1165 @@
+{
+  "info": {
+    "_postman_id": "a2625e0a-c309-41ed-9dce-5cf7992d2bf3",
+    "name": "WTN Day 12 | Apache Kafka",
+    "description": "End-to-end Day 12 event-driven microservices collection. Start Kafka (9092), discovery-server (8761), student-service (8081), course-service (8082), marks-service (8083), and api-gateway (8080) before running. Outage/recovery scenarios (consumer stopped, broker stopped) are documented separately in README.md.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "gatewayBaseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "eurekaBaseUrl",
+      "value": "http://localhost:8761"
+    },
+    {
+      "key": "studentBaseUrl",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "courseBaseUrl",
+      "value": "http://localhost:8082"
+    },
+    {
+      "key": "marksBaseUrl",
+      "value": "http://localhost:8083"
+    },
+    {
+      "key": "studentId",
+      "value": ""
+    },
+    {
+      "key": "courseId",
+      "value": ""
+    },
+    {
+      "key": "marksId",
+      "value": ""
+    },
+    {
+      "key": "eventId",
+      "value": ""
+    },
+    {
+      "key": "runTag",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "id": "b94a8f6b-1cac-4b14-b0b4-422eba67da76",
+      "name": "Eureka Registry",
+      "item": [
+        {
+          "id": "9b90554d-88a5-45c9-b97f-d4a8ca3a510d",
+          "name": "Get Eureka registry",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{eurekaBaseUrl}}/eureka/apps",
+              "host": [
+                "{{eurekaBaseUrl}}"
+              ],
+              "path": [
+                "eureka",
+                "apps"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const apps = pm.response.json().applications.application;",
+                  "const names = (Array.isArray(apps) ? apps : [apps]).map(a => a.name);",
+                  "pm.test(\"All 4 Eureka clients registered\", () => pm.expect(names).to.include.members([\"API-GATEWAY\", \"STUDENT-SERVICE\", \"COURSE-SERVICE\", \"MARKS-SERVICE\"]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "152b6413-7444-42f2-8fc9-1426b90de090",
+          "name": "Verify STUDENT-SERVICE UP",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{eurekaBaseUrl}}/eureka/apps/STUDENT-SERVICE",
+              "host": [
+                "{{eurekaBaseUrl}}"
+              ],
+              "path": [
+                "eureka",
+                "apps",
+                "STUDENT-SERVICE"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const app = pm.response.json().application;",
+                  "pm.test(\"STUDENT-SERVICE UP\", () => {",
+                  "    pm.expect(app.name).to.equal(\"STUDENT-SERVICE\");",
+                  "    const list = Array.isArray(app.instance) ? app.instance : [app.instance];",
+                  "    pm.expect(list.some(i => i.status === \"UP\")).to.equal(true);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "0c4aa2d2-b725-459c-b3ee-b53187f16470",
+          "name": "Verify COURSE-SERVICE UP",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{eurekaBaseUrl}}/eureka/apps/COURSE-SERVICE",
+              "host": [
+                "{{eurekaBaseUrl}}"
+              ],
+              "path": [
+                "eureka",
+                "apps",
+                "COURSE-SERVICE"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const app = pm.response.json().application;",
+                  "pm.test(\"COURSE-SERVICE UP\", () => {",
+                  "    pm.expect(app.name).to.equal(\"COURSE-SERVICE\");",
+                  "    const list = Array.isArray(app.instance) ? app.instance : [app.instance];",
+                  "    pm.expect(list.some(i => i.status === \"UP\")).to.equal(true);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "8217d460-753e-4958-a9b7-d4f0b61f9ffd",
+          "name": "Verify MARKS-SERVICE UP",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{eurekaBaseUrl}}/eureka/apps/MARKS-SERVICE",
+              "host": [
+                "{{eurekaBaseUrl}}"
+              ],
+              "path": [
+                "eureka",
+                "apps",
+                "MARKS-SERVICE"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const app = pm.response.json().application;",
+                  "pm.test(\"MARKS-SERVICE UP\", () => {",
+                  "    pm.expect(app.name).to.equal(\"MARKS-SERVICE\");",
+                  "    const list = Array.isArray(app.instance) ? app.instance : [app.instance];",
+                  "    pm.expect(list.some(i => i.status === \"UP\")).to.equal(true);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "238fd809-c71b-40f8-be2a-1bd2fb5bb9c5",
+          "name": "Verify API-GATEWAY UP",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{eurekaBaseUrl}}/eureka/apps/API-GATEWAY",
+              "host": [
+                "{{eurekaBaseUrl}}"
+              ],
+              "path": [
+                "eureka",
+                "apps",
+                "API-GATEWAY"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const app = pm.response.json().application;",
+                  "pm.test(\"API-GATEWAY UP\", () => {",
+                  "    pm.expect(app.name).to.equal(\"API-GATEWAY\");",
+                  "    const list = Array.isArray(app.instance) ? app.instance : [app.instance];",
+                  "    pm.expect(list.some(i => i.status === \"UP\")).to.equal(true);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1c3b25fc-9336-4f16-94e6-ffab73fa9451",
+      "name": "Student Service",
+      "item": [
+        {
+          "id": "14f1de57-e00e-420c-9f9a-af9f0956c4eb",
+          "name": "Register student (triggers Kafka event)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Day12 Kafka Student\",\n  \"department\": \"CSE\",\n  \"email\": \"day12-{{runTag}}@example.test\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"runTag\", pm.variables.replaceIn(\"{{$guid}}\").slice(0, 8));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"Generated studentId\", () => pm.expect(b.studentId).to.be.a(\"number\").and.greaterThan(0));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"studentId\", b.studentId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "b4b9b0c9-f5b3-40a2-ad67-076e7345e929",
+          "name": "Get student by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students/{{studentId}}",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{studentId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "99a6640b-1927-4ef0-a362-f3a750c4ccf8",
+      "name": "Course Service",
+      "item": [
+        {
+          "id": "4914b5a4-4a88-4127-b61d-6ef49864714c",
+          "name": "Create course",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{courseBaseUrl}}/courses",
+              "host": [
+                "{{courseBaseUrl}}"
+              ],
+              "path": [
+                "courses"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseName\": \"Day12 Kafka {{runTag}}\",\n  \"courseCode\": \"D12-{{runTag}}\",\n  \"description\": \"Event-driven microservices\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"courseId\", pm.response.json().courseId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "764c28d2-75cc-4eba-999e-deb9508ebd95",
+          "name": "Get course by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{courseBaseUrl}}/courses/{{courseId}}",
+              "host": [
+                "{{courseBaseUrl}}"
+              ],
+              "path": [
+                "courses",
+                "{{courseId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a50c9f9b-e904-46a9-b9e8-b48e9ab28d59",
+      "name": "Marks Service",
+      "item": [
+        {
+          "id": "c4ca480b-0ee6-4b65-882e-a997be3f4da8",
+          "name": "Create marks record",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{marksBaseUrl}}/marks",
+              "host": [
+                "{{marksBaseUrl}}"
+              ],
+              "path": [
+                "marks"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": {{studentId}},\n  \"courseId\": {{courseId}},\n  \"marks\": 90\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"marksId\", pm.response.json().marksId);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "03a29045-951c-4f5d-9f28-9be1df01029f",
+          "name": "Get marks details (OpenFeign)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{marksBaseUrl}}/marks/{{marksId}}/details",
+              "host": [
+                "{{marksBaseUrl}}"
+              ],
+              "path": [
+                "marks",
+                "{{marksId}}",
+                "details"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4c880b62-e6ea-4f2b-85f0-cbfb71a5afef",
+      "name": "Kafka Producer Verification",
+      "description": "Wait briefly for async broker ACK & consumption (use Kafka CLI for direct broker-level verification).",
+      "item": [
+        {
+          "id": "464488da-c52c-4bed-b728-4051cd3a9465",
+          "name": "Register student via Gateway (triggers Kafka event)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayBaseUrl}}/api/students",
+              "host": [
+                "{{gatewayBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "students"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Day12 Gateway Student\",\n  \"department\": \"AI\",\n  \"email\": \"day12-gw-{{runTag}}@example.test\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"gwStudentId\", b.studentId);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de0e9457-461d-4363-8f63-0be6d5508055",
+      "name": "Kafka Consumer Verification",
+      "item": [
+        {
+          "id": "9f0f9ba7-12aa-4397-b88d-0d9b63a8d26c",
+          "name": "Poll events by studentId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{marksBaseUrl}}/marks/events/student/{{studentId}}",
+              "host": [
+                "{{marksBaseUrl}}"
+              ],
+              "path": [
+                "marks",
+                "events",
+                "student",
+                "{{studentId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const targetStudentId = Number(pm.collectionVariables.get(\"studentId\"));",
+                  "const base = pm.collectionVariables.get(\"marksBaseUrl\");",
+                  "const check = (attemptsLeft) => {",
+                  "    pm.sendRequest(base + \"/marks/events/student/\" + targetStudentId, (err, res) => {",
+                  "        if (!err && res.code === 200) {",
+                  "            const list = res.json();",
+                  "            if (Array.isArray(list) && list.length > 0) {",
+                  "                pm.collectionVariables.set(\"eventId\", list[0].eventId);",
+                  "                return;",
+                  "            }",
+                  "        }",
+                  "        if (attemptsLeft > 0) setTimeout(() => check(attemptsLeft - 1), 1000);",
+                  "    });",
+                  "};",
+                  "check(6);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const list = pm.response.json();",
+                  "pm.test(\"Event consumed with valid metadata\", () => {",
+                  "    pm.expect(list.length).to.be.greaterThan(0);",
+                  "    const e = list[0];",
+                  "    pm.expect(e.eventId).to.be.a(\"string\").and.not.empty;",
+                  "    pm.expect(e.eventType).to.equal(\"STUDENT_REGISTERED\");",
+                  "    pm.expect(e.eventVersion).to.equal(1);",
+                  "    pm.expect(e.studentId).to.equal(Number(pm.collectionVariables.get(\"studentId\")));",
+                  "    pm.expect(e.topic).to.equal(\"student-events\");",
+                  "    pm.expect(e.partition).to.be.at.least(0);",
+                  "    pm.expect(e.offset).to.be.at.least(0);",
+                  "    pm.expect(e.status).to.equal(\"PROCESSED\");",
+                  "    pm.collectionVariables.set(\"eventId\", e.eventId);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cb12a420-32bb-46a6-a072-386127d7b3b0",
+      "name": "Event History",
+      "item": [
+        {
+          "id": "ef266a5d-a275-49e4-b2a4-419aa218670c",
+          "name": "List all consumed events",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{marksBaseUrl}}/marks/events",
+              "host": [
+                "{{marksBaseUrl}}"
+              ],
+              "path": [
+                "marks",
+                "events"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Returns non-empty event list\", () => pm.expect(pm.response.json().length).to.be.greaterThan(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "79eda205-492d-4638-802c-261d39087b4e",
+          "name": "Get consumed event by eventId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{marksBaseUrl}}/marks/events/{{eventId}}",
+              "host": [
+                "{{marksBaseUrl}}"
+              ],
+              "path": [
+                "marks",
+                "events",
+                "{{eventId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Matches captured eventId\", () => pm.expect(pm.response.json().eventId).to.equal(pm.collectionVariables.get(\"eventId\")));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "768be5f4-cd0e-4be3-ba28-4ce3541c062f",
+      "name": "Asynchronous Communication",
+      "item": [
+        {
+          "id": "82816711-54c9-4956-a984-a8b7173c2331",
+          "name": "Get Gateway student consumed event",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gatewayBaseUrl}}/api/marks/events/student/{{gwStudentId}}",
+              "host": [
+                "{{gatewayBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "marks",
+                "events",
+                "student",
+                "{{gwStudentId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const list = pm.response.json();",
+                  "pm.test(\"Event matches Gateway registration\", () => {",
+                  "    pm.expect(list.length).to.be.greaterThan(0);",
+                  "    pm.expect(list[0].eventType).to.equal(\"STUDENT_REGISTERED\");",
+                  "    pm.expect(list[0].department).to.equal(\"AI\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "e9ddb0e4-9424-4748-9a13-5495608f4f24",
+          "name": "List all events via Gateway",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gatewayBaseUrl}}/api/marks/events",
+              "host": [
+                "{{gatewayBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "marks",
+                "events"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ea5a839b-e4a5-4521-a90c-6b6e1f0649fc",
+      "name": "Negative Test Cases",
+      "item": [
+        {
+          "id": "f1b6eb55-e5e0-45a9-a4f8-e2f02a778ae9",
+          "name": "Invalid student registration (no event)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \" \",\n  \"department\": \"\",\n  \"email\": \"bad\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "43158325-4340-45a1-bc42-15ee244238cd",
+          "name": "Duplicate student registration (no event)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentName\": \"Duplicate\",\n  \"department\": \"CSE\",\n  \"email\": \"day12-{{runTag}}@example.test\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "177183e6-d298-4d97-8cf3-02552b8f3035",
+          "name": "Nonexistent eventId (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{marksBaseUrl}}/marks/events/nonexistent-event-id",
+              "host": [
+                "{{marksBaseUrl}}"
+              ],
+              "path": [
+                "marks",
+                "events",
+                "nonexistent-event-id"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "5fe0a343-2100-4c2e-963a-1276612912c9",
+          "name": "Cleanup: DELETE marks",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{marksBaseUrl}}/marks/{{marksId}}",
+              "host": [
+                "{{marksBaseUrl}}"
+              ],
+              "path": [
+                "marks",
+                "{{marksId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "8919fe45-7c3c-44de-9881-8ca149b5ad54",
+          "name": "Cleanup: DELETE student",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students/{{studentId}}",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{studentId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "68952023-7afb-4e19-9eb6-a94d59197ab7",
+          "name": "Cleanup: DELETE gwStudent",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/students/{{gwStudentId}}",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "students",
+                "{{gwStudentId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "fc6d8948-5bd1-4d99-89fe-b1d34cef3cdd",
+          "name": "Cleanup: DELETE course",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{courseBaseUrl}}/courses/{{courseId}}",
+              "host": [
+                "{{courseBaseUrl}}"
+              ],
+              "path": [
+                "courses",
+                "{{courseId}}"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "291d4848-0000-49c7-ab42-e57bdc386940",
+      "name": "Resilience4J Regression Tests",
+      "item": [
+        {
+          "id": "1ec7b970-e8ea-4774-9c46-d0fe564fb56c",
+          "name": "Confirm courseService circuit CLOSED",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/actuator/circuitbreakers",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "actuator",
+                "circuitbreakers"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"CLOSED\", () => pm.expect(pm.response.json().circuitBreakers.courseService.state).to.equal(\"CLOSED\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "32c14162-1801-44f2-a6e8-a3cbb2a0ec5d",
+          "name": "GET /actuator/health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{studentBaseUrl}}/actuator/health",
+              "host": [
+                "{{studentBaseUrl}}"
+              ],
+              "path": [
+                "actuator",
+                "health"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4ece99ab-ce1b-4ea4-90cd-cb47959c69e0",
+      "name": "Gateway Regression Tests",
+      "item": [
+        {
+          "id": "006d1da8-578b-4231-8533-96dc17741418",
+          "name": "GET /api/students via Gateway",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gatewayBaseUrl}}/api/students",
+              "host": [
+                "{{gatewayBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "students"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "c2f030c9-3ead-4e27-a114-91bfd6b8e233",
+          "name": "GET /api/courses via Gateway",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gatewayBaseUrl}}/api/courses",
+              "host": [
+                "{{gatewayBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "courses"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "2670ff07-a08e-4d6e-882e-be44ba7d1543",
+          "name": "GET /api/marks via Gateway",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gatewayBaseUrl}}/api/marks",
+              "host": [
+                "{{gatewayBaseUrl}}"
+              ],
+              "path": [
+                "api",
+                "marks"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

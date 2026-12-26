@@ -1,0 +1,8 @@
+﻿Option --property is deprecated and will be removed in a future version. Use --formatter-property instead.
+Partition:2	Offset:0	29	{"eventId":"f6c96be4-51d5-4b3f-9252-410d509da091","eventType":"STUDENT_REGISTERED","eventVersion":1,"studentId":29,"studentName":"Broker Recovered Student","department":"CSE","occurredAt":"2026-12-26T14:58:43.696469600Z"}
+Partition:1	Offset:0	26	{"eventId":"09cdf788-3122-48a0-bec6-cfadf9d5b79d","eventType":"STUDENT_REGISTERED","eventVersion":1,"studentId":26,"studentName":"Day12 Gateway Student","department":"AI","occurredAt":"2026-12-26T14:57:16.928063900Z"}
+Partition:0	Offset:0	25	{"eventId":"d2cc778c-40ff-42d3-950c-4b8cce14780c","eventType":"STUDENT_REGISTERED","eventVersion":1,"studentId":25,"studentName":"Day12 Kafka Student","department":"CSE","occurredAt":"2026-12-26T14:57:14.046061500Z"}
+Partition:0	Offset:1	27	{"eventId":"ce18d3f6-a017-4553-8013-681e9bf555bd","eventType":"STUDENT_REGISTERED","eventVersion":1,"studentId":27,"studentName":"Delayed Consumer Student","department":"ECE","occurredAt":"2026-12-26T14:57:26.937816600Z"}
+2026-12-26T14:58:50.502150700Z main ERROR Error processing message, terminating consumer process: 
+org.apache.kafka.common.errors.TimeoutException
+

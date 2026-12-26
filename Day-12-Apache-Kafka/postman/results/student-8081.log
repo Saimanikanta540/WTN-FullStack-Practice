@@ -1,0 +1,334 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-26T20:26:10.436+05:30  INFO 26720 --- [student-service] [           main] c.w.s.StudentServiceApplication          : Starting StudentServiceApplication v0.0.1-SNAPSHOT using Java 21.0.5 with PID 26720 (D:\WTN-FullStack-Practice\Day-12-Apache-Kafka\student-service\target\student-service-0.0.1-SNAPSHOT.jar started by saipa in D:\WTN-FullStack-Practice)
+2026-12-26T20:26:10.457+05:30  INFO 26720 --- [student-service] [           main] c.w.s.StudentServiceApplication          : No active profile set, falling back to 1 default profile: "default"
+2026-12-26T20:26:15.984+05:30  INFO 26720 --- [student-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-26T20:26:16.549+05:30  INFO 26720 --- [student-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 521 ms. Found 1 JPA repository interface.
+2026-12-26T20:26:18.266+05:30  INFO 26720 --- [student-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=80f30c46-a3f6-382e-940f-730fc3844745
+2026-12-26T20:26:21.668+05:30  INFO 26720 --- [student-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8081 (http)
+2026-12-26T20:26:21.734+05:30  INFO 26720 --- [student-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-26T20:26:21.749+05:30  INFO 26720 --- [student-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2026-12-26T20:26:22.147+05:30  INFO 26720 --- [student-service] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 11381 ms
+2026-12-26T20:26:24.134+05:30  INFO 26720 --- [student-service] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-26T20:26:24.424+05:30  INFO 26720 --- [student-service] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-26T20:26:26.080+05:30  INFO 26720 --- [student-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-26T20:26:26.198+05:30  INFO 26720 --- [student-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-26T20:26:27.800+05:30  INFO 26720 --- [student-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@40f15786
+2026-12-26T20:26:27.814+05:30  INFO 26720 --- [student-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-26T20:26:28.133+05:30  INFO 26720 --- [student-service] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/studentdb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.40
+	Default catalog/schema: studentdb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-26T20:26:32.039+05:30  INFO 26720 --- [student-service] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-26T20:26:32.227+05:30  INFO 26720 --- [student-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26T20:26:33.275+05:30  INFO 26720 --- [student-service] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-26T20:26:34.815+05:30  INFO 26720 --- [student-service] [           main] o.s.c.openfeign.FeignClientFactoryBean   : For 'course-service' URL not provided. Will try picking an instance via load-balancing.
+2026-12-26T20:26:38.571+05:30  INFO 26720 --- [student-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
+2026-12-26T20:26:38.713+05:30  WARN 26720 --- [student-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-12-26T20:26:38.783+05:30  INFO 26720 --- [student-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 4 endpoints beneath base path '/actuator'
+2026-12-26T20:26:39.023+05:30  INFO 26720 --- [student-service] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-12-26T20:26:39.113+05:30  INFO 26720 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-12-26T20:26:39.123+05:30  INFO 26720 --- [student-service] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-12-26T20:26:39.143+05:30  INFO 26720 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-26T20:26:39.144+05:30  INFO 26720 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-26T20:26:39.145+05:30  INFO 26720 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-26T20:26:39.145+05:30  INFO 26720 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-26T20:26:39.146+05:30  INFO 26720 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-26T20:26:39.146+05:30  INFO 26720 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-12-26T20:26:39.147+05:30  INFO 26720 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-26T20:26:39.963+05:30  INFO 26720 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-26T20:26:39.966+05:30  INFO 26720 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 5
+2026-12-26T20:26:39.970+05:30  INFO 26720 --- [student-service] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-12-26T20:26:39.974+05:30  INFO 26720 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1798296999972 with initial instances count: 0
+2026-12-26T20:26:39.990+05:30  INFO 26720 --- [student-service] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application STUDENT-SERVICE with eureka with status UP
+2026-12-26T20:26:39.992+05:30  INFO 26720 --- [student-service] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1798296999992, current=UP, previous=STARTING]
+2026-12-26T20:26:39.995+05:30  INFO 26720 --- [student-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_STUDENT-SERVICE/student-service:8081: registering service...
+2026-12-26T20:26:40.038+05:30  INFO 26720 --- [student-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8081 (http) with context path '/'
+2026-12-26T20:26:40.040+05:30  INFO 26720 --- [student-service] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8081
+2026-12-26T20:26:40.084+05:30  INFO 26720 --- [student-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_STUDENT-SERVICE/student-service:8081 - registration status: 204
+2026-12-26T20:26:40.342+05:30  INFO 26720 --- [student-service] [           main] c.w.s.StudentServiceApplication          : Started StudentServiceApplication in 31.816 seconds (process running for 34.184)
+2026-12-26T20:26:44.972+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-26T20:26:44.972+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-26T20:26:44.973+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-26T20:26:44.973+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-26T20:26:44.973+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-26T20:26:44.973+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application version is -1: false
+2026-12-26T20:26:44.973+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-26T20:26:44.990+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-26T20:26:49.994+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-26T20:26:49.995+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-26T20:26:49.996+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-26T20:26:49.996+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-26T20:26:49.996+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-26T20:26:49.997+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application version is -1: false
+2026-12-26T20:26:49.997+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-26T20:26:50.003+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-26T20:26:55.016+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-26T20:26:55.017+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-26T20:26:55.018+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-26T20:26:55.018+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-26T20:26:55.019+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-26T20:26:55.019+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application version is -1: false
+2026-12-26T20:26:55.019+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-26T20:26:55.035+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-26T20:27:00.038+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-26T20:27:00.039+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-26T20:27:00.039+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-26T20:27:00.039+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-26T20:27:00.040+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-26T20:27:00.040+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application version is -1: false
+2026-12-26T20:27:00.040+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-26T20:27:00.069+05:30  INFO 26720 --- [student-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-26T20:27:13.311+05:30  INFO 26720 --- [student-service] [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-26T20:27:13.312+05:30  INFO 26720 --- [student-service] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-26T20:27:13.315+05:30  INFO 26720 --- [student-service] [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-12-26T20:27:13.450+05:30  INFO 26720 --- [student-service] [nio-8081-exec-1] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] POST /students
+2026-12-26T20:27:14.089+05:30  INFO 26720 --- [student-service] [nio-8081-exec-1] o.a.kafka.common.config.AbstractConfig   : ProducerConfig values: 
+	acks = -1
+	batch.size = 16384
+	bootstrap.resolve.timeout.ms = 0
+	bootstrap.servers = [localhost:9092]
+	buffer.memory = 33554432
+	buffer.memory.allocation.strategy = full
+	client.dns.lookup = use_all_dns_ips
+	client.id = student-service-producer-1
+	client.rack = 
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	config.providers = []
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 5000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 5
+	max.block.ms = 3000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.cluster.check.enable = true
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	partitioner.rack.aware = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 3000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.allow.unverified.audience = false
+	sasl.oauthbearer.allow.unverified.issuer = false
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transaction.two.phase.commit.enable = false
+	transactional.id = null
+	value.serializer = class org.apache.kafka.common.serialization.StringSerializer
+
+2026-12-26T20:27:14.126+05:30  INFO 26720 --- [student-service] [nio-8081-exec-1] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-12-26T20:27:14.159+05:30  INFO 26720 --- [student-service] [nio-8081-exec-1] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=student-service-producer-1] Instantiated an idempotent producer.
+2026-12-26T20:27:14.214+05:30  INFO 26720 --- [student-service] [nio-8081-exec-1] o.a.k.c.utils.internals.AppInfoParser    : Kafka version: 4.4.0
+2026-12-26T20:27:14.215+05:30  INFO 26720 --- [student-service] [nio-8081-exec-1] o.a.k.c.utils.internals.AppInfoParser    : Kafka commitId: 1156b2752aaa28ea
+2026-12-26T20:27:14.215+05:30  INFO 26720 --- [student-service] [nio-8081-exec-1] o.a.k.c.utils.internals.AppInfoParser    : Kafka startTimeMs: 1798297034212
+2026-12-26T20:27:14.540+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=student-service-producer-1] Cluster ID: rrDsLI8gRRa2uaEHzv1d-Q
+2026-12-26T20:27:14.634+05:30  INFO 26720 --- [student-service] [nio-8081-exec-4] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] GET /students/25
+2026-12-26T20:27:14.648+05:30  INFO 26720 --- [student-service] [vice-producer-1] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=student-service-producer-1] ProducerId set to 0 with epoch 0
+2026-12-26T20:27:14.683+05:30  INFO 26720 --- [student-service] [vice-producer-1] c.w.s.event.StudentEventProducer         : [KAFKA PRODUCER ACK] eventId=d2cc778c-40ff-42d3-950c-4b8cce14780c studentId=25 topic=student-events partition=0 offset=0
+2026-12-26T20:27:16.021+05:30  INFO 26720 --- [student-service] [nio-8081-exec-2] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] GET /students/25
+2026-12-26T20:27:16.419+05:30  INFO 26720 --- [student-service] [nio-8081-exec-7] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] GET /students/25
+2026-12-26T20:27:16.920+05:30  INFO 26720 --- [student-service] [nio-8081-exec-5] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] POST /students
+2026-12-26T20:27:16.937+05:30  INFO 26720 --- [student-service] [vice-producer-1] c.w.s.event.StudentEventProducer         : [KAFKA PRODUCER ACK] eventId=09cdf788-3122-48a0-bec6-cfadf9d5b79d studentId=26 topic=student-events partition=1 offset=0
+2026-12-26T20:27:17.662+05:30  INFO 26720 --- [student-service] [nio-8081-exec-8] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] POST /students
+2026-12-26T20:27:17.953+05:30  INFO 26720 --- [student-service] [io-8081-exec-10] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] DELETE /students/25
+2026-12-26T20:27:18.063+05:30  INFO 26720 --- [student-service] [nio-8081-exec-3] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] DELETE /students/26
+2026-12-26T20:27:18.471+05:30  INFO 26720 --- [student-service] [nio-8081-exec-2] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] GET /students
+2026-12-26T20:27:26.926+05:30  INFO 26720 --- [student-service] [nio-8081-exec-6] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] POST /students
+2026-12-26T20:27:26.953+05:30  INFO 26720 --- [student-service] [vice-producer-1] c.w.s.event.StudentEventProducer         : [KAFKA PRODUCER ACK] eventId=ce18d3f6-a017-4553-8013-681e9bf555bd studentId=27 topic=student-events partition=0 offset=1
+2026-12-26T20:28:08.287+05:30  INFO 26720 --- [student-service] [nio-8081-exec-9] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] DELETE /students/27
+2026-12-26T20:28:08.625+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Node -1 disconnected.
+2026-12-26T20:28:08.627+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Node 1 disconnected.
+2026-12-26T20:28:08.628+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Cancelled in-flight METADATA request with correlation id 11 due to node 1 being disconnected (elapsed time since creation: 0ms, elapsed time since send: 0ms, throttle time: 0ms, request timeout: 3000ms)
+2026-12-26T20:28:08.761+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Node 1 disconnected.
+2026-12-26T20:28:08.761+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Connection to node 1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:09.014+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Node 1 disconnected.
+2026-12-26T20:28:09.014+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Connection to node 1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:09.500+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Node 1 disconnected.
+2026-12-26T20:28:09.500+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Connection to node 1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:10.430+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Node 1 disconnected.
+2026-12-26T20:28:10.431+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Connection to node 1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:11.441+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Node 1 disconnected.
+2026-12-26T20:28:11.443+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Connection to node 1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:11.947+05:30  INFO 26720 --- [student-service] [nio-8081-exec-8] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] POST /students
+2026-12-26T20:28:12.335+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Node 1 disconnected.
+2026-12-26T20:28:12.335+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Connection to node 1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:12.445+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=student-service-producer-1] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-26T20:28:12.448+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Node -1 disconnected.
+2026-12-26T20:28:12.449+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:12.451+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:13.456+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Node -1 disconnected.
+2026-12-26T20:28:13.459+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:13.459+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:14.463+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Node -1 disconnected.
+2026-12-26T20:28:14.464+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:14.464+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:15.468+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Node -1 disconnected.
+2026-12-26T20:28:15.469+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:15.470+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:16.474+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Node -1 disconnected.
+2026-12-26T20:28:16.474+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:16.475+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:16.965+05:30 ERROR 26720 --- [student-service] [vice-producer-1] c.w.s.event.StudentEventProducer         : [KAFKA PRODUCER FAILED] eventId=0bf2bb86-a7df-4b79-a127-05b88da3acfd studentId=28 topic=student-events reason=Failed to send
+2026-12-26T20:28:16.967+05:30 ERROR 26720 --- [student-service] [vice-producer-1] o.s.k.support.LoggingProducerListener    : Exception thrown when sending a message with key='28' and payload='{"eventId":"0bf2bb86-a7df-4b79-a127-05b88da3acfd","eventType":"STUDENT_REGISTERED","eventVersion":1,...' to topic student-events:
+
+org.apache.kafka.common.errors.TimeoutException: Expiring 1 record(s) for student-events-0:5002 ms has passed since batch creation. The request has not been sent, or no server response has been received yet.
+
+2026-12-26T20:28:17.482+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Node -1 disconnected.
+2026-12-26T20:28:17.484+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:17.484+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:18.486+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Node -1 disconnected.
+2026-12-26T20:28:18.488+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:18.488+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:19.502+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Node -1 disconnected.
+2026-12-26T20:28:19.503+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:19.503+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:20.506+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Node -1 disconnected.
+2026-12-26T20:28:20.507+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:20.507+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:21.515+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Node -1 disconnected.
+2026-12-26T20:28:21.516+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:21.516+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:22.520+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Node -1 disconnected.
+2026-12-26T20:28:22.520+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:22.521+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:23.524+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Node -1 disconnected.
+2026-12-26T20:28:23.525+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:23.525+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:24.538+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Node -1 disconnected.
+2026-12-26T20:28:24.539+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:24.540+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:25.542+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Node -1 disconnected.
+2026-12-26T20:28:25.587+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:25.625+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:26.548+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Node -1 disconnected.
+2026-12-26T20:28:26.549+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:26.549+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:27.500+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=student-service-producer-1] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-26T20:28:27.564+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Node -1 disconnected.
+2026-12-26T20:28:27.565+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:27.565+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:28.571+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Node -1 disconnected.
+2026-12-26T20:28:28.572+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:28.572+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:29.586+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Node -1 disconnected.
+2026-12-26T20:28:29.587+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:29.588+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:30.483+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Node -1 disconnected.
+2026-12-26T20:28:30.484+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:30.485+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:31.489+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Node -1 disconnected.
+2026-12-26T20:28:31.492+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:31.492+05:30  WARN 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=student-service-producer-1] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:32.529+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=student-service-producer-1] Resetting the last seen epoch of partition student-events-2 to 6 since the associated topicId changed from null to YX5irO-JRk27X0SNjtj_Rw
+2026-12-26T20:28:32.531+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=student-service-producer-1] Resetting the last seen epoch of partition student-events-0 to 6 since the associated topicId changed from null to YX5irO-JRk27X0SNjtj_Rw
+2026-12-26T20:28:32.532+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=student-service-producer-1] Resetting the last seen epoch of partition student-events-1 to 6 since the associated topicId changed from null to YX5irO-JRk27X0SNjtj_Rw
+2026-12-26T20:28:32.532+05:30  INFO 26720 --- [student-service] [vice-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=student-service-producer-1] Cluster ID: rrDsLI8gRRa2uaEHzv1d-Q
+2026-12-26T20:28:43.684+05:30  INFO 26720 --- [student-service] [nio-8081-exec-3] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] POST /students
+2026-12-26T20:28:43.727+05:30  INFO 26720 --- [student-service] [vice-producer-1] c.w.s.event.StudentEventProducer         : [KAFKA PRODUCER ACK] eventId=f6c96be4-51d5-4b3f-9252-410d509da091 studentId=29 topic=student-events partition=2 offset=0
+2026-12-26T20:28:44.713+05:30  INFO 26720 --- [student-service] [nio-8081-exec-1] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] DELETE /students/28
+2026-12-26T20:28:44.725+05:30  INFO 26720 --- [student-service] [nio-8081-exec-4] c.w.s.controller.StudentController       : [INSTANCE student-service:8081] DELETE /students/29

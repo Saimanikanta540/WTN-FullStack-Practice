@@ -1,0 +1,354 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-26T20:27:32.091+05:30  INFO 152 --- [marks-service] [           main] c.w.m.MarksServiceApplication            : Starting MarksServiceApplication v0.0.1-SNAPSHOT using Java 21.0.5 with PID 152 (D:\WTN-FullStack-Practice\Day-12-Apache-Kafka\marks-service\target\marks-service-0.0.1-SNAPSHOT.jar started by saipa in D:\WTN-FullStack-Practice)
+2026-12-26T20:27:32.095+05:30  INFO 152 --- [marks-service] [           main] c.w.m.MarksServiceApplication            : No active profile set, falling back to 1 default profile: "default"
+2026-12-26T20:27:33.431+05:30  INFO 152 --- [marks-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-26T20:27:33.663+05:30  INFO 152 --- [marks-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 204 ms. Found 1 JPA repository interface.
+2026-12-26T20:27:34.092+05:30  INFO 152 --- [marks-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=b2488d64-4870-39d0-a8f1-384317375575
+2026-12-26T20:27:35.164+05:30  INFO 152 --- [marks-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8083 (http)
+2026-12-26T20:27:35.194+05:30  INFO 152 --- [marks-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-26T20:27:35.194+05:30  INFO 152 --- [marks-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2026-12-26T20:27:35.270+05:30  INFO 152 --- [marks-service] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 3096 ms
+2026-12-26T20:27:35.622+05:30  INFO 152 --- [marks-service] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-26T20:27:35.725+05:30  INFO 152 --- [marks-service] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-26T20:27:36.576+05:30  INFO 152 --- [marks-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-26T20:27:36.628+05:30  INFO 152 --- [marks-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-26T20:27:37.196+05:30  INFO 152 --- [marks-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@7de2bdc7
+2026-12-26T20:27:37.202+05:30  INFO 152 --- [marks-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-26T20:27:37.336+05:30  INFO 152 --- [marks-service] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/marksdb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.40
+	Default catalog/schema: marksdb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-26T20:27:38.398+05:30  INFO 152 --- [marks-service] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-26T20:27:38.461+05:30  INFO 152 --- [marks-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26T20:27:38.601+05:30  INFO 152 --- [marks-service] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-26T20:27:39.314+05:30  INFO 152 --- [marks-service] [           main] o.s.c.openfeign.FeignClientFactoryBean   : For 'student-service' URL not provided. Will try picking an instance via load-balancing.
+2026-12-26T20:27:39.469+05:30  INFO 152 --- [marks-service] [           main] o.s.c.openfeign.FeignClientFactoryBean   : For 'course-service' URL not provided. Will try picking an instance via load-balancing.
+2026-12-26T20:27:40.654+05:30  INFO 152 --- [marks-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
+2026-12-26T20:27:40.722+05:30  WARN 152 --- [marks-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-12-26T20:27:40.861+05:30  INFO 152 --- [marks-service] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-12-26T20:27:40.913+05:30  INFO 152 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-12-26T20:27:40.928+05:30  INFO 152 --- [marks-service] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-12-26T20:27:40.944+05:30  INFO 152 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-26T20:27:40.945+05:30  INFO 152 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-26T20:27:40.946+05:30  INFO 152 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-26T20:27:40.946+05:30  INFO 152 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-26T20:27:40.946+05:30  INFO 152 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-26T20:27:40.947+05:30  INFO 152 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-12-26T20:27:40.947+05:30  INFO 152 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-26T20:27:41.492+05:30  INFO 152 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-26T20:27:41.495+05:30  INFO 152 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 5
+2026-12-26T20:27:41.498+05:30  INFO 152 --- [marks-service] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-12-26T20:27:41.500+05:30  INFO 152 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1798297061499 with initial instances count: 4
+2026-12-26T20:27:41.508+05:30  INFO 152 --- [marks-service] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application MARKS-SERVICE with eureka with status UP
+2026-12-26T20:27:41.508+05:30  INFO 152 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1798297061508, current=UP, previous=STARTING]
+2026-12-26T20:27:41.511+05:30  INFO 152 --- [marks-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_MARKS-SERVICE/marks-service:8083: registering service...
+2026-12-26T20:27:41.549+05:30  INFO 152 --- [marks-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8083 (http) with context path '/'
+2026-12-26T20:27:41.550+05:30  INFO 152 --- [marks-service] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8083
+2026-12-26T20:27:41.570+05:30  INFO 152 --- [marks-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_MARKS-SERVICE/marks-service:8083 - registration status: 204
+2026-12-26T20:27:41.648+05:30  INFO 152 --- [marks-service] [           main] o.a.kafka.common.config.AbstractConfig   : ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.offset.reset = earliest
+	bootstrap.resolve.timeout.ms = 0
+	bootstrap.servers = [localhost:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-marks-service-group-1
+	client.rack = 
+	config.providers = []
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = true
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = marks-service-group
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.cluster.check.enable = true
+	metadata.max.age.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.allow.unverified.audience = false
+	sasl.oauthbearer.allow.unverified.issuer = false
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	share.acknowledgement.mode = implicit
+	share.acquire.mode = BATCH_OPTIMIZED
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+
+2026-12-26T20:27:41.718+05:30  INFO 152 --- [marks-service] [nio-8083-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-26T20:27:41.719+05:30  INFO 152 --- [marks-service] [nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-26T20:27:41.722+05:30  INFO 152 --- [marks-service] [nio-8083-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-12-26T20:27:41.783+05:30  INFO 152 --- [marks-service] [           main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-12-26T20:27:42.066+05:30  INFO 152 --- [marks-service] [           main] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] 
+****************************************************************
+* The consumer rebalance protocol (KIP-848) is production-ready!
+* Set the consumer configuration group.protocol=consumer to try it out.
+* See https://kafka.apache.org/documentation/#consumer_rebalance_protocol
+****************************************************************
+2026-12-26T20:27:42.125+05:30  INFO 152 --- [marks-service] [           main] o.a.k.c.utils.internals.AppInfoParser    : Kafka version: 4.4.0
+2026-12-26T20:27:42.125+05:30  INFO 152 --- [marks-service] [           main] o.a.k.c.utils.internals.AppInfoParser    : Kafka commitId: 1156b2752aaa28ea
+2026-12-26T20:27:42.126+05:30  INFO 152 --- [marks-service] [           main] o.a.k.c.utils.internals.AppInfoParser    : Kafka startTimeMs: 1798297062123
+2026-12-26T20:27:42.134+05:30  INFO 152 --- [marks-service] [           main] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Subscribed to topic(s): student-events
+2026-12-26T20:27:42.177+05:30  INFO 152 --- [marks-service] [           main] c.w.m.MarksServiceApplication            : Started MarksServiceApplication in 10.567 seconds (process running for 11.136)
+2026-12-26T20:27:42.889+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Cluster ID: rrDsLI8gRRa2uaEHzv1d-Q
+2026-12-26T20:27:42.895+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Discovered group coordinator localhost:9092 (id: +1 rack: null isFenced: false)
+2026-12-26T20:27:42.904+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] (Re-)joining group
+2026-12-26T20:27:42.921+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Request joining group due to: need to re-join with the given member-id: consumer-marks-service-group-1-981f9c78-62f4-48ea-8fe7-f9df8ad0dba0
+2026-12-26T20:27:42.922+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] (Re-)joining group
+2026-12-26T20:28:07.840+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Successfully joined group with generation Generation{generationId=2, memberId='consumer-marks-service-group-1-981f9c78-62f4-48ea-8fe7-f9df8ad0dba0', protocol='range'}
+2026-12-26T20:28:07.848+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Finished assignment for group at generation 2: {consumer-marks-service-group-1-981f9c78-62f4-48ea-8fe7-f9df8ad0dba0=Assignment(partitions=[student-events-0, student-events-1, student-events-2])}
+2026-12-26T20:28:07.854+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Successfully synced group in generation Generation{generationId=2, memberId='consumer-marks-service-group-1-981f9c78-62f4-48ea-8fe7-f9df8ad0dba0', protocol='range'}
+2026-12-26T20:28:07.854+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Notifying assignor about the new Assignment(partitions=[student-events-0, student-events-1, student-events-2])
+2026-12-26T20:28:07.857+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Adding newly assigned partitions: [student-events-0, student-events-1, student-events-2]
+2026-12-26T20:28:07.864+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition student-events-2 to the committed offset FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null isFenced: false)], epoch=4}}
+2026-12-26T20:28:07.868+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition student-events-1 to the committed offset FetchPosition{offset=1, offsetEpoch=Optional[4], currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null isFenced: false)], epoch=4}}
+2026-12-26T20:28:07.868+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition student-events-0 to the committed offset FetchPosition{offset=1, offsetEpoch=Optional[4], currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null isFenced: false)], epoch=4}}
+2026-12-26T20:28:07.881+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : marks-service-group: partitions assigned: [student-events-0, student-events-1, student-events-2]
+2026-12-26T20:28:07.945+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] c.w.m.event.StudentEventConsumer         : Received STUDENT_REGISTERED event: eventId=ce18d3f6-a017-4553-8013-681e9bf555bd, studentId=27, studentName=Delayed Consumer Student, department=ECE, topic=student-events, partition=0, offset=1, processedAt=2026-12-26T14:58:07.945786700Z
+2026-12-26T20:28:08.626+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node +1 disconnected.
+2026-12-26T20:28:08.630+05:30  INFO 152 --- [marks-service] [s-service-group] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node 1 disconnected.
+2026-12-26T20:28:08.630+05:30  INFO 152 --- [marks-service] [s-service-group] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Cancelled in-flight FETCH request with correlation id 16 due to node 1 being disconnected (elapsed time since creation: 218ms, elapsed time since send: 218ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-26T20:28:08.631+05:30  INFO 152 --- [marks-service] [s-service-group] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Cancelled in-flight METADATA request with correlation id 17 due to node 1 being disconnected (elapsed time since creation: 107ms, elapsed time since send: 107ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-26T20:28:08.631+05:30  INFO 152 --- [marks-service] [s-service-group] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node -1 disconnected.
+2026-12-26T20:28:08.632+05:30  INFO 152 --- [marks-service] [s-service-group] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Error sending fetch request (sessionId=452829371, epoch=2) to node 1:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-12-26T20:28:08.636+05:30  INFO 152 --- [marks-service] [s-service-group] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Group coordinator localhost:9092 (id: +1 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: true. Rediscovery will be attempted.
+2026-12-26T20:28:08.760+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node 1 disconnected.
+2026-12-26T20:28:08.761+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node 1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:08.983+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node 1 disconnected.
+2026-12-26T20:28:08.986+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node 1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:09.452+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node 1 disconnected.
+2026-12-26T20:28:09.452+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node 1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:10.228+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node 1 disconnected.
+2026-12-26T20:28:10.229+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node 1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:10.335+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-26T20:28:10.336+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node -1 disconnected.
+2026-12-26T20:28:10.336+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:10.337+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:10.338+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-26T20:28:10.571+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node -1 disconnected.
+2026-12-26T20:28:10.572+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:10.572+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:11.581+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node -1 disconnected.
+2026-12-26T20:28:11.582+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:11.583+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:12.460+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node -1 disconnected.
+2026-12-26T20:28:12.460+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:12.460+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:12.586+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-26T20:28:12.650+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-26T20:28:12.963+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-26T20:28:12.965+05:30  INFO 152 --- [marks-service] [s-service-group] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-26T20:28:12.967+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-26T20:28:12.968+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node 1 disconnected.
+2026-12-26T20:28:12.969+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node 1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:12.970+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Error sending fetch request (sessionId=452829371, epoch=INITIAL) to node 1:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-12-26T20:28:13.973+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node -1 disconnected.
+2026-12-26T20:28:13.976+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:13.976+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:14.981+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node -1 disconnected.
+2026-12-26T20:28:14.984+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:14.985+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:15.988+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node -1 disconnected.
+2026-12-26T20:28:15.991+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:15.992+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:16.995+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node -1 disconnected.
+2026-12-26T20:28:16.995+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:16.995+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:17.984+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node 1 disconnected.
+2026-12-26T20:28:17.986+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node 1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:17.986+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Error sending fetch request (sessionId=452829371, epoch=INITIAL) to node 1:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-12-26T20:28:18.987+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node -1 disconnected.
+2026-12-26T20:28:18.987+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:18.988+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:19.971+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-26T20:28:20.035+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node -1 disconnected.
+2026-12-26T20:28:20.036+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:20.036+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:20.898+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-26T20:28:21.294+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node -1 disconnected.
+2026-12-26T20:28:21.294+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:21.295+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:22.301+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node -1 disconnected.
+2026-12-26T20:28:22.303+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:22.304+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:22.994+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node 1 disconnected.
+2026-12-26T20:28:22.994+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node 1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:22.995+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Error sending fetch request (sessionId=452829371, epoch=INITIAL) to node 1:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-12-26T20:28:23.307+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node -1 disconnected.
+2026-12-26T20:28:23.308+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:23.309+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:24.289+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node -1 disconnected.
+2026-12-26T20:28:24.290+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:24.290+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:25.260+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node -1 disconnected.
+2026-12-26T20:28:25.314+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:25.353+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:26.155+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-26T20:28:26.264+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node -1 disconnected.
+2026-12-26T20:28:26.323+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:26.398+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:27.268+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node -1 disconnected.
+2026-12-26T20:28:27.269+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:27.269+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:28.004+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node 1 disconnected.
+2026-12-26T20:28:28.005+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node 1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:28.005+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Error sending fetch request (sessionId=452829371, epoch=INITIAL) to node 1:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-12-26T20:28:28.271+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node -1 disconnected.
+2026-12-26T20:28:28.271+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:28.271+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:29.276+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node -1 disconnected.
+2026-12-26T20:28:29.277+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:29.277+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:30.278+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node -1 disconnected.
+2026-12-26T20:28:30.321+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:30.321+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:31.286+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node -1 disconnected.
+2026-12-26T20:28:31.287+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:31.287+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:32.301+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Node -1 disconnected.
+2026-12-26T20:28:32.302+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-26T20:28:32.303+05:30  WARN 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-26T20:28:33.134+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-26T20:28:33.331+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Resetting the last seen epoch of partition student-events-2 to 6 since the associated topicId changed from null to YX5irO-JRk27X0SNjtj_Rw
+2026-12-26T20:28:33.332+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Resetting the last seen epoch of partition student-events-0 to 6 since the associated topicId changed from null to YX5irO-JRk27X0SNjtj_Rw
+2026-12-26T20:28:33.332+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Resetting the last seen epoch of partition student-events-1 to 6 since the associated topicId changed from null to YX5irO-JRk27X0SNjtj_Rw
+2026-12-26T20:28:33.332+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Cluster ID: rrDsLI8gRRa2uaEHzv1d-Q
+2026-12-26T20:28:33.359+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Discovered group coordinator localhost:9092 (id: +1 rack: null isFenced: false)
+2026-12-26T20:28:33.361+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Request joining group due to: cached metadata has changed from (version2: {student-events=[NO_RACKS, NO_RACKS, NO_RACKS]}) at the beginning of the rebalance to (version12: {student-events=[]})
+2026-12-26T20:28:33.387+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Revoke previously assigned partitions [student-events-0, student-events-1, student-events-2]
+2026-12-26T20:28:33.389+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : marks-service-group: partitions revoked: [student-events-0, student-events-1, student-events-2]
+2026-12-26T20:28:33.391+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] (Re-)joining group
+2026-12-26T20:28:33.400+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Successfully joined group with generation Generation{generationId=3, memberId='consumer-marks-service-group-1-981f9c78-62f4-48ea-8fe7-f9df8ad0dba0', protocol='range'}
+2026-12-26T20:28:33.451+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Finished assignment for group at generation 3: {consumer-marks-service-group-1-981f9c78-62f4-48ea-8fe7-f9df8ad0dba0=Assignment(partitions=[student-events-0, student-events-1, student-events-2])}
+2026-12-26T20:28:33.457+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Successfully synced group in generation Generation{generationId=3, memberId='consumer-marks-service-group-1-981f9c78-62f4-48ea-8fe7-f9df8ad0dba0', protocol='range'}
+2026-12-26T20:28:33.457+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Notifying assignor about the new Assignment(partitions=[student-events-0, student-events-1, student-events-2])
+2026-12-26T20:28:33.458+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Adding newly assigned partitions: [student-events-0, student-events-1, student-events-2]
+2026-12-26T20:28:33.465+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition student-events-2 to the committed offset FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null isFenced: false)], epoch=6}}
+2026-12-26T20:28:33.466+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition student-events-1 to the committed offset FetchPosition{offset=1, offsetEpoch=Optional[4], currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null isFenced: false)], epoch=6}}
+2026-12-26T20:28:33.466+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerUtils        : Setting offset for partition student-events-0 to the committed offset FetchPosition{offset=2, offsetEpoch=Optional[4], currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null isFenced: false)], epoch=6}}
+2026-12-26T20:28:33.471+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : marks-service-group: partitions assigned: [student-events-0, student-events-1, student-events-2]
+2026-12-26T20:28:43.731+05:30  INFO 152 --- [marks-service] [ntainer#0-0-C-1] c.w.m.event.StudentEventConsumer         : Received STUDENT_REGISTERED event: eventId=f6c96be4-51d5-4b3f-9252-410d509da091, studentId=29, studentName=Broker Recovered Student, department=CSE, topic=student-events, partition=2, offset=0, processedAt=2026-12-26T14:58:43.731986300Z

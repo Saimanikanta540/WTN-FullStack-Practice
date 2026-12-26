@@ -1,0 +1,261 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-26T20:26:10.178+05:30  INFO 21380 --- [marks-service] [           main] c.w.m.MarksServiceApplication            : Starting MarksServiceApplication v0.0.1-SNAPSHOT using Java 21.0.5 with PID 21380 (D:\WTN-FullStack-Practice\Day-12-Apache-Kafka\marks-service\target\marks-service-0.0.1-SNAPSHOT.jar started by saipa in D:\WTN-FullStack-Practice)
+2026-12-26T20:26:10.189+05:30  INFO 21380 --- [marks-service] [           main] c.w.m.MarksServiceApplication            : No active profile set, falling back to 1 default profile: "default"
+2026-12-26T20:26:14.616+05:30  INFO 21380 --- [marks-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-26T20:26:15.214+05:30  INFO 21380 --- [marks-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 529 ms. Found 1 JPA repository interface.
+2026-12-26T20:26:16.412+05:30  INFO 21380 --- [marks-service] [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=b2488d64-4870-39d0-a8f1-384317375575
+2026-12-26T20:26:19.053+05:30  INFO 21380 --- [marks-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8083 (http)
+2026-12-26T20:26:19.139+05:30  INFO 21380 --- [marks-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-26T20:26:19.148+05:30  INFO 21380 --- [marks-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2026-12-26T20:26:19.336+05:30  INFO 21380 --- [marks-service] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 8805 ms
+2026-12-26T20:26:20.213+05:30  INFO 21380 --- [marks-service] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-26T20:26:20.492+05:30  INFO 21380 --- [marks-service] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-26T20:26:22.316+05:30  INFO 21380 --- [marks-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-26T20:26:22.478+05:30  INFO 21380 --- [marks-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-26T20:26:23.950+05:30  INFO 21380 --- [marks-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@7db06c50
+2026-12-26T20:26:23.955+05:30  INFO 21380 --- [marks-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-26T20:26:24.312+05:30  INFO 21380 --- [marks-service] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/marksdb]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.40
+	Default catalog/schema: marksdb/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-26T20:26:27.674+05:30  INFO 21380 --- [marks-service] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-26T20:26:27.932+05:30  INFO 21380 --- [marks-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-26T20:26:28.371+05:30  INFO 21380 --- [marks-service] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-26T20:26:30.472+05:30  INFO 21380 --- [marks-service] [           main] o.s.c.openfeign.FeignClientFactoryBean   : For 'student-service' URL not provided. Will try picking an instance via load-balancing.
+2026-12-26T20:26:30.681+05:30  INFO 21380 --- [marks-service] [           main] o.s.c.openfeign.FeignClientFactoryBean   : For 'course-service' URL not provided. Will try picking an instance via load-balancing.
+2026-12-26T20:26:33.446+05:30  INFO 21380 --- [marks-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
+2026-12-26T20:26:33.548+05:30  WARN 21380 --- [marks-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-12-26T20:26:33.810+05:30  INFO 21380 --- [marks-service] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2026-12-26T20:26:33.924+05:30  INFO 21380 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2026-12-26T20:26:33.935+05:30  INFO 21380 --- [marks-service] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2026-12-26T20:26:33.965+05:30  INFO 21380 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-26T20:26:33.970+05:30  INFO 21380 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-26T20:26:33.972+05:30  INFO 21380 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-26T20:26:33.973+05:30  INFO 21380 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-26T20:26:33.975+05:30  INFO 21380 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-26T20:26:33.983+05:30  INFO 21380 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2026-12-26T20:26:33.990+05:30  INFO 21380 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-26T20:26:35.111+05:30  INFO 21380 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-26T20:26:35.116+05:30  INFO 21380 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 5
+2026-12-26T20:26:35.120+05:30  INFO 21380 --- [marks-service] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-12-26T20:26:35.124+05:30  INFO 21380 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1798296995123 with initial instances count: 0
+2026-12-26T20:26:35.135+05:30  INFO 21380 --- [marks-service] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application MARKS-SERVICE with eureka with status UP
+2026-12-26T20:26:35.137+05:30  INFO 21380 --- [marks-service] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1798296995137, current=UP, previous=STARTING]
+2026-12-26T20:26:35.139+05:30  INFO 21380 --- [marks-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_MARKS-SERVICE/marks-service:8083: registering service...
+2026-12-26T20:26:35.193+05:30  INFO 21380 --- [marks-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8083 (http) with context path '/'
+2026-12-26T20:26:35.205+05:30  INFO 21380 --- [marks-service] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8083
+2026-12-26T20:26:35.249+05:30  INFO 21380 --- [marks-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_MARKS-SERVICE/marks-service:8083 - registration status: 204
+2026-12-26T20:26:35.359+05:30  INFO 21380 --- [marks-service] [           main] o.a.kafka.common.config.AbstractConfig   : ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.offset.reset = earliest
+	bootstrap.resolve.timeout.ms = 0
+	bootstrap.servers = [localhost:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-marks-service-group-1
+	client.rack = 
+	config.providers = []
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = true
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = marks-service-group
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.cluster.check.enable = true
+	metadata.max.age.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.allow.unverified.audience = false
+	sasl.oauthbearer.allow.unverified.issuer = false
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	share.acknowledgement.mode = implicit
+	share.acquire.mode = BATCH_OPTIMIZED
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+
+2026-12-26T20:26:35.475+05:30  INFO 21380 --- [marks-service] [           main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-12-26T20:26:35.872+05:30  INFO 21380 --- [marks-service] [           main] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] 
+****************************************************************
+* The consumer rebalance protocol (KIP-848) is production-ready!
+* Set the consumer configuration group.protocol=consumer to try it out.
+* See https://kafka.apache.org/documentation/#consumer_rebalance_protocol
+****************************************************************
+2026-12-26T20:26:35.965+05:30  INFO 21380 --- [marks-service] [           main] o.a.k.c.utils.internals.AppInfoParser    : Kafka version: 4.4.0
+2026-12-26T20:26:35.969+05:30  INFO 21380 --- [marks-service] [           main] o.a.k.c.utils.internals.AppInfoParser    : Kafka commitId: 1156b2752aaa28ea
+2026-12-26T20:26:35.970+05:30  INFO 21380 --- [marks-service] [           main] o.a.k.c.utils.internals.AppInfoParser    : Kafka startTimeMs: 1798296995961
+2026-12-26T20:26:35.987+05:30  INFO 21380 --- [marks-service] [           main] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Subscribed to topic(s): student-events
+2026-12-26T20:26:36.055+05:30  INFO 21380 --- [marks-service] [           main] c.w.m.MarksServiceApplication            : Started MarksServiceApplication in 27.524 seconds (process running for 29.845)
+2026-12-26T20:26:37.541+05:30  INFO 21380 --- [marks-service] [ntainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Cluster ID: rrDsLI8gRRa2uaEHzv1d-Q
+2026-12-26T20:26:37.559+05:30  INFO 21380 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Discovered group coordinator localhost:9092 (id: +1 rack: null isFenced: false)
+2026-12-26T20:26:37.585+05:30  INFO 21380 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] (Re-)joining group
+2026-12-26T20:26:37.633+05:30  INFO 21380 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Request joining group due to: need to re-join with the given member-id: consumer-marks-service-group-1-783fd573-d601-4b6a-a307-4bb325e29c8a
+2026-12-26T20:26:37.635+05:30  INFO 21380 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] (Re-)joining group
+2026-12-26T20:26:37.673+05:30  INFO 21380 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Successfully joined group with generation Generation{generationId=1, memberId='consumer-marks-service-group-1-783fd573-d601-4b6a-a307-4bb325e29c8a', protocol='range'}
+2026-12-26T20:26:37.689+05:30  INFO 21380 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Finished assignment for group at generation 1: {consumer-marks-service-group-1-783fd573-d601-4b6a-a307-4bb325e29c8a=Assignment(partitions=[student-events-0, student-events-1, student-events-2])}
+2026-12-26T20:26:37.705+05:30  INFO 21380 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Successfully synced group in generation Generation{generationId=1, memberId='consumer-marks-service-group-1-783fd573-d601-4b6a-a307-4bb325e29c8a', protocol='range'}
+2026-12-26T20:26:37.707+05:30  INFO 21380 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Notifying assignor about the new Assignment(partitions=[student-events-0, student-events-1, student-events-2])
+2026-12-26T20:26:37.713+05:30  INFO 21380 --- [marks-service] [ntainer#0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Adding newly assigned partitions: [student-events-0, student-events-1, student-events-2]
+2026-12-26T20:26:37.741+05:30  INFO 21380 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Found no committed offset for partition student-events-2
+2026-12-26T20:26:37.741+05:30  INFO 21380 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Found no committed offset for partition student-events-1
+2026-12-26T20:26:37.742+05:30  INFO 21380 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Found no committed offset for partition student-events-0
+2026-12-26T20:26:37.798+05:30  INFO 21380 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Resetting offset for partition student-events-2 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null isFenced: false)], epoch=4}}.
+2026-12-26T20:26:37.800+05:30  INFO 21380 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Resetting offset for partition student-events-1 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null isFenced: false)], epoch=4}}.
+2026-12-26T20:26:37.801+05:30  INFO 21380 --- [marks-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-marks-service-group-1, groupId=marks-service-group] Resetting offset for partition student-events-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null isFenced: false)], epoch=4}}.
+2026-12-26T20:26:37.803+05:30  INFO 21380 --- [marks-service] [ntainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : marks-service-group: partitions assigned: [student-events-0, student-events-1, student-events-2]
+2026-12-26T20:26:40.127+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-26T20:26:40.128+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-26T20:26:40.129+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-26T20:26:40.130+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-26T20:26:40.131+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-26T20:26:40.131+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application version is -1: false
+2026-12-26T20:26:40.133+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-26T20:26:40.164+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-26T20:26:45.177+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-26T20:26:45.178+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-26T20:26:45.179+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-26T20:26:45.179+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-26T20:26:45.179+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-26T20:26:45.180+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application version is -1: false
+2026-12-26T20:26:45.180+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-26T20:26:45.197+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-26T20:26:50.212+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-26T20:26:50.213+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-26T20:26:50.214+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-26T20:26:50.214+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-26T20:26:50.214+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-26T20:26:50.214+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application version is -1: false
+2026-12-26T20:26:50.214+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-26T20:26:50.230+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-26T20:26:55.234+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-26T20:26:55.234+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-26T20:26:55.235+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-26T20:26:55.235+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-26T20:26:55.236+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-26T20:26:55.236+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application version is -1: false
+2026-12-26T20:26:55.236+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-26T20:26:55.252+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-26T20:27:00.257+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2026-12-26T20:27:00.258+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2026-12-26T20:27:00.258+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2026-12-26T20:27:00.258+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2026-12-26T20:27:00.259+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2026-12-26T20:27:00.260+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Application version is -1: false
+2026-12-26T20:27:00.260+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2026-12-26T20:27:00.291+05:30  INFO 21380 --- [marks-service] [reshExecutor-%d] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2026-12-26T20:27:14.771+05:30  INFO 21380 --- [marks-service] [ntainer#0-0-C-1] c.w.m.event.StudentEventConsumer         : Received STUDENT_REGISTERED event: eventId=d2cc778c-40ff-42d3-950c-4b8cce14780c, studentId=25, studentName=Day12 Kafka Student, department=CSE, topic=student-events, partition=0, offset=0, processedAt=2026-12-26T14:57:14.770889400Z
+2026-12-26T20:27:15.763+05:30  INFO 21380 --- [marks-service] [nio-8083-exec-4] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-26T20:27:15.764+05:30  INFO 21380 --- [marks-service] [nio-8083-exec-4] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-26T20:27:15.766+05:30  INFO 21380 --- [marks-service] [nio-8083-exec-4] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-12-26T20:27:16.433+05:30  INFO 21380 --- [marks-service] [nio-8083-exec-7] c.wtn.marksservice.service.MarksService  : [FEIGN student-service] marksId=7 served by student-service:8081
+2026-12-26T20:27:16.939+05:30  INFO 21380 --- [marks-service] [ntainer#0-0-C-1] c.w.m.event.StudentEventConsumer         : Received STUDENT_REGISTERED event: eventId=09cdf788-3122-48a0-bec6-cfadf9d5b79d, studentId=26, studentName=Day12 Gateway Student, department=AI, topic=student-events, partition=1, offset=0, processedAt=2026-12-26T14:57:16.939071600Z

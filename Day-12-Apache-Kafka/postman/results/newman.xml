@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="WTN Day 12 | Apache Kafka" tests="29" time="3.764">
+  <testsuite name="Eureka Registry / Get Eureka registry" id="9b90554d-88a5-45c9-b97f-d4a8ca3a510d" timestamp="2026-12-26T14:57:12.725Z" tests="2" failures="0" errors="0" time="0.026">
+    <testcase name="HTTP 200" time="0.026" classname="EurekaRegistryGetEurekaRegistry"/>
+    <testcase name="All 4 Eureka clients registered" time="0.026" classname="EurekaRegistryGetEurekaRegistry"/>
+  </testsuite>
+  <testsuite name="Eureka Registry / Verify STUDENT-SERVICE UP" id="152b6413-7444-42f2-8fc9-1426b90de090" timestamp="2026-12-26T14:57:12.725Z" tests="2" failures="0" errors="0" time="0.008">
+    <testcase name="HTTP 200" time="0.008" classname="EurekaRegistryVerifyStudentServiceUp"/>
+    <testcase name="STUDENT-SERVICE UP" time="0.008" classname="EurekaRegistryVerifyStudentServiceUp"/>
+  </testsuite>
+  <testsuite name="Eureka Registry / Verify COURSE-SERVICE UP" id="0c4aa2d2-b725-459c-b3ee-b53187f16470" timestamp="2026-12-26T14:57:12.725Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="HTTP 200" time="0.004" classname="EurekaRegistryVerifyCourseServiceUp"/>
+    <testcase name="COURSE-SERVICE UP" time="0.004" classname="EurekaRegistryVerifyCourseServiceUp"/>
+  </testsuite>
+  <testsuite name="Eureka Registry / Verify MARKS-SERVICE UP" id="8217d460-753e-4958-a9b7-d4f0b61f9ffd" timestamp="2026-12-26T14:57:12.725Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="HTTP 200" time="0.005" classname="EurekaRegistryVerifyMarksServiceUp"/>
+    <testcase name="MARKS-SERVICE UP" time="0.005" classname="EurekaRegistryVerifyMarksServiceUp"/>
+  </testsuite>
+  <testsuite name="Eureka Registry / Verify API-GATEWAY UP" id="238fd809-c71b-40f8-be2a-1bd2fb5bb9c5" timestamp="2026-12-26T14:57:12.725Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="HTTP 200" time="0.004" classname="EurekaRegistryVerifyApiGatewayUp"/>
+    <testcase name="API-GATEWAY UP" time="0.004" classname="EurekaRegistryVerifyApiGatewayUp"/>
+  </testsuite>
+  <testsuite name="Student Service / Register student (triggers Kafka event)" id="14f1de57-e00e-420c-9f9a-af9f0956c4eb" timestamp="2026-12-26T14:57:12.725Z" tests="2" failures="0" errors="0" time="1.311">
+    <testcase name="HTTP 201" time="1.311" classname="StudentServiceRegisterStudentTriggersKafkaEvent"/>
+    <testcase name="Generated studentId" time="1.311" classname="StudentServiceRegisterStudentTriggersKafkaEvent"/>
+  </testsuite>
+  <testsuite name="Student Service / Get student by ID" id="b4b9b0c9-f5b3-40a2-ad67-076e7345e929" timestamp="2026-12-26T14:57:12.725Z" tests="1" failures="0" errors="0" time="0.032">
+    <testcase name="HTTP 200" time="0.032" classname="StudentServiceGetStudentById"/>
+  </testsuite>
+  <testsuite name="Course Service / Create course" id="4914b5a4-4a88-4127-b61d-6ef49864714c" timestamp="2026-12-26T14:57:12.725Z" tests="1" failures="0" errors="0" time="0.761">
+    <testcase name="HTTP 201" time="0.761" classname="CourseServiceCreateCourse"/>
+  </testsuite>
+  <testsuite name="Course Service / Get course by ID" id="764c28d2-75cc-4eba-999e-deb9508ebd95" timestamp="2026-12-26T14:57:12.725Z" tests="1" failures="0" errors="0" time="0.025">
+    <testcase name="HTTP 200" time="0.025" classname="CourseServiceGetCourseById"/>
+  </testsuite>
+  <testsuite name="Marks Service / Create marks record" id="c4ca480b-0ee6-4b65-882e-a997be3f4da8" timestamp="2026-12-26T14:57:12.725Z" tests="1" failures="0" errors="0" time="0.568">
+    <testcase name="HTTP 201" time="0.568" classname="MarksServiceCreateMarksRecord"/>
+  </testsuite>
+  <testsuite name="Marks Service / Get marks details (OpenFeign)" id="03a29045-951c-4f5d-9f28-9be1df01029f" timestamp="2026-12-26T14:57:12.725Z" tests="1" failures="0" errors="0" time="0.079">
+    <testcase name="HTTP 200" time="0.079" classname="MarksServiceGetMarksDetailsOpenFeign"/>
+  </testsuite>
+  <testsuite name="Kafka Producer Verification / Register student via Gateway (triggers Kafka event)" id="464488da-c52c-4bed-b728-4051cd3a9465" timestamp="2026-12-26T14:57:12.725Z" tests="1" failures="0" errors="0" time="0.405">
+    <testcase name="HTTP 201" time="0.405" classname="KafkaProducerVerificationRegisterStudentViaGatewayTriggersKafkaEvent"/>
+  </testsuite>
+  <testsuite name="Kafka Consumer Verification / Poll events by studentId" id="9f0f9ba7-12aa-4397-b88d-0d9b63a8d26c" timestamp="2026-12-26T14:57:12.725Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="HTTP 200" time="0.004" classname="KafkaConsumerVerificationPollEventsByStudentId"/>
+    <testcase name="Event consumed with valid metadata" time="0.004" classname="KafkaConsumerVerificationPollEventsByStudentId"/>
+  </testsuite>
+  <testsuite name="Event History / List all consumed events" id="ef266a5d-a275-49e4-b2a4-419aa218670c" timestamp="2026-12-26T14:57:12.725Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="HTTP 200" time="0.003" classname="EventHistoryListAllConsumedEvents"/>
+    <testcase name="Returns non-empty event list" time="0.003" classname="EventHistoryListAllConsumedEvents"/>
+  </testsuite>
+  <testsuite name="Event History / Get consumed event by eventId" id="79eda205-492d-4638-802c-261d39087b4e" timestamp="2026-12-26T14:57:12.725Z" tests="2" failures="0" errors="0" time="0.006">
+    <testcase name="HTTP 200" time="0.006" classname="EventHistoryGetConsumedEventByEventId"/>
+    <testcase name="Matches captured eventId" time="0.006" classname="EventHistoryGetConsumedEventByEventId"/>
+  </testsuite>
+  <testsuite name="Asynchronous Communication / Get Gateway student consumed event" id="82816711-54c9-4956-a984-a8b7173c2331" timestamp="2026-12-26T14:57:12.725Z" tests="2" failures="0" errors="0" time="0.048">
+    <testcase name="HTTP 200" time="0.048" classname="AsynchronousCommunicationGetGatewayStudentConsumedEvent"/>
+    <testcase name="Event matches Gateway registration" time="0.048" classname="AsynchronousCommunicationGetGatewayStudentConsumedEvent"/>
+  </testsuite>
+  <testsuite name="Asynchronous Communication / List all events via Gateway" id="e9ddb0e4-9424-4748-9a13-5495608f4f24" timestamp="2026-12-26T14:57:12.725Z" tests="1" failures="0" errors="0" time="0.008">
+    <testcase name="HTTP 200" time="0.008" classname="AsynchronousCommunicationListAllEventsViaGateway"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / Invalid student registration (no event)" id="f1b6eb55-e5e0-45a9-a4f8-e2f02a778ae9" timestamp="2026-12-26T14:57:12.725Z" tests="1" failures="0" errors="0" time="0.041">
+    <testcase name="HTTP 400" time="0.041" classname="NegativeTestCasesInvalidStudentRegistrationNoEvent"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / Duplicate student registration (no event)" id="43158325-4340-45a1-bc42-15ee244238cd" timestamp="2026-12-26T14:57:12.725Z" tests="1" failures="0" errors="0" time="0.018">
+    <testcase name="HTTP 409" time="0.018" classname="NegativeTestCasesDuplicateStudentRegistrationNoEvent"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / Nonexistent eventId (404)" id="177183e6-d298-4d97-8cf3-02552b8f3035" timestamp="2026-12-26T14:57:12.725Z" tests="1" failures="0" errors="0" time="0.008">
+    <testcase name="HTTP 404" time="0.008" classname="NegativeTestCasesNonexistentEventId404"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / Cleanup: DELETE marks" id="5fe0a343-2100-4c2e-963a-1276612912c9" timestamp="2026-12-26T14:57:12.725Z" tests="1" failures="0" errors="0" time="0.020">
+    <testcase name="HTTP 204" time="0.020" classname="NegativeTestCasesCleanupDeleteMarks"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / Cleanup: DELETE student" id="8919fe45-7c3c-44de-9881-8ca149b5ad54" timestamp="2026-12-26T14:57:12.725Z" tests="1" failures="0" errors="0" time="0.019">
+    <testcase name="HTTP 204" time="0.019" classname="NegativeTestCasesCleanupDeleteStudent"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / Cleanup: DELETE gwStudent" id="68952023-7afb-4e19-9eb6-a94d59197ab7" timestamp="2026-12-26T14:57:12.725Z" tests="1" failures="0" errors="0" time="0.012">
+    <testcase name="HTTP 204" time="0.012" classname="NegativeTestCasesCleanupDeleteGwStudent"/>
+  </testsuite>
+  <testsuite name="Negative Test Cases / Cleanup: DELETE course" id="fc6d8948-5bd1-4d99-89fe-b1d34cef3cdd" timestamp="2026-12-26T14:57:12.725Z" tests="1" failures="0" errors="0" time="0.021">
+    <testcase name="HTTP 204" time="0.021" classname="NegativeTestCasesCleanupDeleteCourse"/>
+  </testsuite>
+  <testsuite name="Resilience4J Regression Tests / Confirm courseService circuit CLOSED" id="1ec7b970-e8ea-4774-9c46-d0fe564fb56c" timestamp="2026-12-26T14:57:12.725Z" tests="2" failures="0" errors="0" time="0.017">
+    <testcase name="HTTP 200" time="0.017" classname="Resilience4JRegressionTestsConfirmCourseServiceCircuitClosed"/>
+    <testcase name="CLOSED" time="0.017" classname="Resilience4JRegressionTestsConfirmCourseServiceCircuitClosed"/>
+  </testsuite>
+  <testsuite name="Resilience4J Regression Tests / GET /actuator/health" id="32c14162-1801-44f2-a6e8-a3cbb2a0ec5d" timestamp="2026-12-26T14:57:12.725Z" tests="1" failures="0" errors="0" time="0.034">
+    <testcase name="HTTP 200" time="0.034" classname="Resilience4JRegressionTestsGetActuatorHealth"/>
+  </testsuite>
+  <testsuite name="Gateway Regression Tests / GET /api/students via Gateway" id="006d1da8-578b-4231-8533-96dc17741418" timestamp="2026-12-26T14:57:12.725Z" tests="1" failures="0" errors="0" time="0.031">
+    <testcase name="HTTP 200" time="0.031" classname="GatewayRegressionTestsGetApiStudentsViaGateway"/>
+  </testsuite>
+  <testsuite name="Gateway Regression Tests / GET /api/courses via Gateway" id="c2f030c9-3ead-4e27-a114-91bfd6b8e233" timestamp="2026-12-26T14:57:12.725Z" tests="1" failures="0" errors="0" time="0.114">
+    <testcase name="HTTP 200" time="0.114" classname="GatewayRegressionTestsGetApiCoursesViaGateway"/>
+  </testsuite>
+  <testsuite name="Gateway Regression Tests / GET /api/marks via Gateway" id="2670ff07-a08e-4d6e-882e-be44ba7d1543" timestamp="2026-12-26T14:57:12.725Z" tests="1" failures="0" errors="0" time="0.128">
+    <testcase name="HTTP 200" time="0.128" classname="GatewayRegressionTestsGetApiMarksViaGateway"/>
+  </testsuite>
+</testsuites>
