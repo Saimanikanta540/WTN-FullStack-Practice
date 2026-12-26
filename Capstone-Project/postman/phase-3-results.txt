@@ -1,0 +1,155 @@
+ESTATE Phase 3 | 26 December 2026 | local MySQL 8.0.40
+Initial full run surfaced a 500 on GET /api/v1/admin/properties/stats. Moved the query behind the service proxy and added a regression test.
+Final six-module Maven Wrapper clean verify (offline dependency cache, no test filters)
+api-gateway in.estate.ApplicationTest Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.793 s -- in in.estate.ApplicationTest
+auth-service in.estate.ApplicationTest Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.59 s -- in in.estate.ApplicationTest
+discovery-server in.estate.ApplicationTest Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.471 s -- in in.estate.ApplicationTest
+property-service in.estate.CatalogIntegrationTest Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.42 s -- in in.estate.CatalogIntegrationTest
+property-service in.estate.ImageStoreTest Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in in.estate.ImageStoreTest
+search-service in.estate.SearchTest Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.379 s -- in in.estate.SearchTest
+user-service in.estate.ApplicationTest Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.895 s -- in in.estate.ApplicationTest
+Persistence tests use isolated MySQL schemas with mocked remote calls. Live run below used six running applications.
+Newman 6.2.3, 44 requests. Additional probes include file comparisons, contention and controlled stop/restart. Probe timestamps in UTC.
+Dashboard registered all five
+8081 OpenAPI [
+  '/api/v1/auth/register',
+  '/api/v1/auth/login',
+  '/api/v1/admin/accounts/{id}',
+  '/api/v1/admin/accounts',
+  '/api/v1/admin/accounts/stats'
+] UI 200
+Direct protected 401 internal 401
+8082 OpenAPI [ '/api/v1/profiles/me', '/api/v1/admin/profiles/{id}' ] UI 200
+Direct protected 401 internal 401
+8083 OpenAPI [
+  '/api/v1/properties/{id}',
+  '/api/v1/properties',
+  '/api/v1/properties/{id}/images',
+  '/api/v1/properties/{id}/deal',
+  '/api/v1/admin/properties/{id}/moderation',
+  '/api/v1/properties/{id}/images/{imageId}',
+  '/api/v1/properties/mine',
+  '/api/v1/admin/properties',
+  '/api/v1/admin/properties/stats'
+] UI 200
+8084 OpenAPI [ '/api/v1/search/properties' ] UI 200
+Register customer 201
+Register agent 201
+Login customer 200
+Login agent 200
+Login admin 200
+Own profile 200
+Update profile 200
+Admin profile read 200
+Filter accounts 200
+Statistics 200
+Disable agent 200
+Enable agent 200
+Duplicate registration 409
+Invalid login 401
+Missing JWT 401
+Cross-user profile 403
+Unauthorized admin 403
+Public ADMIN denied 400
+Internal blocked 403
+Create Vijayawada sale 201
+Create rental 201
+My listings 200
+Private pending listing 404
+Upload PNG 201
+Hidden image 404
+Owner photo 200
+Hidden before approval 200
+Approve propertyId 200
+Approve secondPropertyId 200
+Stats 200
+Combined Vijayawada filters 200
+Public listing 200
+Public image 200
+Customer cannot edit 403
+Customer cannot list 403
+Missing fields 400
+Invalid range 400
+Internal search denied 403
+Stale edit 412
+Reject sale as rent 409
+Complete sale 200
+Complete rent 200
+No completed deals 200
+Catalog availability 200
+Assertions { total: 57, pending: 0, failed: 0 } Failures 0
+Listing 4
+Listing 5
+PNG fixture matches true
+Direct private property write 401 internal search 401
+Additional moderation 6 200 REJECTED 200 PENDING_APPROVAL 200 AVAILABLE
+Stats sum agrees 200 true
+Filtered search &locality=Central&purpose=RENT&minArea=899&maxArea=901&minPrice=14999&maxPrice=15001&size=1&page=0&sort=price,desc 200 items 1 total 1
+Filtered search &maxArea=899 200 items 0 total 0
+Filtered search &page=1&size=1 200 items 0 total 1
+WebP batch 201
+WebP exact 200 image/webp true
+Concurrent JPEG final slot [ 201, 412 ] count 5
+Photo removal and subsequent GET 204 404
+Before outage
+2026-12-26T13:16:33.939Z 200 matches 1
+Property stopped
+2026-12-26T13:16:34.008Z 503 PROPERTY_SERVICE_UNAVAILABLE
+2026-12-26T13:16:34.155Z 503 PROPERTY_SERVICE_UNAVAILABLE
+2026-12-26T13:16:34.295Z 503 PROPERTY_SERVICE_UNAVAILABLE
+2026-12-26T13:16:34.436Z 503 PROPERTY_SERVICE_UNAVAILABLE
+2026-12-26T13:16:34.561Z 503 PROPERTY_SERVICE_UNAVAILABLE
+2026-12-26T13:16:34.683Z 503 PROPERTY_SERVICE_UNAVAILABLE
+2026-12-26T13:16:34.809Z 503 PROPERTY_SERVICE_UNAVAILABLE
+2026-12-26T13:16:34.944Z 503 PROPERTY_SERVICE_UNAVAILABLE
+2026-12-26T13:16:35.061Z 503 PROPERTY_SERVICE_UNAVAILABLE
+2026-12-26T13:16:35.194Z 503 PROPERTY_SERVICE_UNAVAILABLE
+2026-12-26T13:16:35.320Z 503 PROPERTY_SERVICE_UNAVAILABLE
+Restarting property
+2026-12-26T13:17:05.407Z 200 matches 1
+2026-12-26T13:17:05.433Z 200 matches 1
+2026-12-26T13:17:05.457Z 200 matches 1
+After recovery agent login and profile 200 200
+SearchService breaker log (IST)
+2026-12-26T18:46:34.559+05:30 Catalog State transition from CLOSED to OPEN
+2026-12-26T18:47:04.919+05:30 Catalog State transition from OPEN to HALF_OPEN
+2026-12-26T18:47:05.431+05:30 Catalog State transition from HALF_OPEN to CLOSED
+MySQL verification (V1 history, tables, constraints, property states and pending-event counts)
+Event columns: type, state, rows, unsent, matching envelope and topic
+estate_property_db	1	V1__catalog.sql	1
+event_outbox
+flyway_schema_history
+properties
+property_images
+event_outbox	PRIMARY KEY	1
+flyway_schema_history	PRIMARY KEY	1
+properties	PRIMARY KEY	1
+properties	CHECK	6
+property_images	PRIMARY KEY	1
+property_images	UNIQUE	2
+property_images	FOREIGN KEY	1
+property_images	CHECK	2
+AVAILABLE	2
+PENDING_APPROVAL	1
+RENTED	2
+SOLD	2
+PropertyApproved	PENDING	6	6	6
+PropertyRejected	PENDING	2	2	2
+estate_property_db_test	1	V1__catalog.sql	1
+event_outbox
+flyway_schema_history
+properties
+property_images
+event_outbox	PRIMARY KEY	1
+flyway_schema_history	PRIMARY KEY	1
+properties	PRIMARY KEY	1
+properties	CHECK	6
+property_images	PRIMARY KEY	1
+property_images	UNIQUE	2
+property_images	FOREIGN KEY	1
+property_images	CHECK	2
+PENDING_APPROVAL	6
+RENTED	2
+SOLD	2
+PropertyApproved	PENDING	6	6	6
+PropertyRejected	PENDING	2	2	2

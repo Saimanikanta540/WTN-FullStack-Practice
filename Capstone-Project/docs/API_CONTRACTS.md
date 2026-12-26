@@ -1,6 +1,6 @@
 # Planned REST contracts
 
-All browser routes below use `http://localhost:8540/api/v1`. Identity and profile routes are implemented. All other feature groups are planned. Use JSON except for image bytes and multipart uploads. Require `Authorization: Bearer <access-token>` except on public routes. ADMIN is an explicit permission, never a substitute for listing ownership or participation.
+All browser routes below use `http://localhost:8540/api/v1`. Identity, profile, listing, search and image routes are implemented. Enquiries, visits and inbox remain planned. Use JSON except for image bytes and multipart uploads. Require `Authorization: Bearer <access-token>` except on public routes. ADMIN is an explicit permission, never a substitute for listing ownership or participation.
 
 ## Conventions
 
@@ -47,7 +47,7 @@ Internal calls use `X-Estate-Service` with separate caller secrets. Auth issues 
 
 **Listing** extends the input with `id, agentId, images[], status, createdAt, updatedAt, version, dealCompletedAt?`. Return `moderationReason` only to owner or ADMIN. **ListingSummary** returns `id, title, propertyType, purpose, price, bhk?, areaSqFt, city, locality, coverImageUrl?`.
 
-**Search** accepts optional `city, locality, propertyType, purpose, bhk, minPrice, maxPrice` and paging. Compare trimmed city and locality case-insensitively. Require nonnegative bounds and `minPrice <= maxPrice`. Allow `sort=price,asc`, `price,desc` or `createdAt,desc` with ID tie-break. Never let a client override the AVAILABLE filter.
+**Search** accepts optional `keyword, city, locality, propertyType, purpose, bhk, minPrice, maxPrice, minArea, maxArea` and paging. Keyword matches title or description. Area bounds are inclusive, nonnegative square feet with minArea no greater than maxArea. Compare trimmed city and locality case-insensitively. Require nonnegative bounds and `minPrice <= maxPrice`. Allow `sort=price,asc`, `price,desc` or `createdAt,desc` with ID tie-break. Never let a client override the AVAILABLE filter.
 
 ```http
 GET /api/v1/search/properties?city=Vijayawada&propertyType=APARTMENT&bhk=2 HTTP/1.1
@@ -96,7 +96,7 @@ A participant is the requesting customer or listing agent. Filter lists by the v
 
 ## Internal contracts and errors
 
-PropertyService exposes `GET /internal/v1/properties/search` to SearchService with the same filters and page shape, and `GET /internal/v1/properties/{id}/availability` to EnquiryService and VisitService returning `{id,agentId,status}`. Authenticate the calling service. Do not expose either path through the Gateway.
+PropertyService exposes `GET /internal/v1/properties/search` to SearchService with the same filters and page shape, and plans Phase 4 support for `GET /internal/v1/properties/{id}/availability` to EnquiryService and VisitService returning `{id,agentId,status}`. Authenticate the calling service. Do not expose either path through the Gateway.
 
 Use central exception handlers and the same safe JSON format for Gateway and security failures. Example response to an agent slot conflict follows.
 

@@ -26,6 +26,14 @@ class ApplicationTest {
             HttpResponse.BodyHandlers.ofString());
     }
 
+    @Test void catalogRoutes() throws Exception {
+        for(String path:List.of("/api/v1/search/properties","/api/v1/properties/1","/api/v1/properties/1/images/2"))
+            assertEquals(503,call("GET",path,null).statusCode());
+        assertEquals(401,call("POST","/api/v1/properties",Map.of()).statusCode());
+        assertEquals(401,call("GET","/api/v1/properties/mine",null).statusCode());
+        assertEquals(401,call("GET","/api/v1/admin/properties",null).statusCode());
+        assertEquals(401,call("GET","/internal/v1/properties/search",null).statusCode());
+    }
     @Test void guards() throws Exception {
         assertEquals(401,call("GET",Gateway.ME,null).statusCode());
         assertEquals(401,call("GET",Gateway.ME,null,"Authorization","Bearer invalid").statusCode());

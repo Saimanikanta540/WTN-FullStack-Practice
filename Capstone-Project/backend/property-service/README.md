@@ -1,6 +1,6 @@
 # PropertyService
 
-Planned for Phase 3. Own `estate_property_db` and the private image directory. Handle listings, moderation, deal state, approved searches and authoritative availability. Add moderation events in Phase 4.
+[Phase 3 implementation](../../docs/PHASE_3.md). Own `estate_property_db` and the private image directory. Handle listings, moderation, deal state, approved searches and authoritative availability. Queue moderation events for Phase 4 delivery.
 
 **First verification** — Check removal from public results on edit, unauthorized mutation, image limits and RENT versus SALE completion.
 

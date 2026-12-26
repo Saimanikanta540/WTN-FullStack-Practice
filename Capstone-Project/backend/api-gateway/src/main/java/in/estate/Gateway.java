@@ -23,6 +23,8 @@ class Gateway {
     @Bean
     RouteLocator routes(RouteLocatorBuilder builder) {
         return builder.routes()
+            .route("property",r->r.path("/api/v1/properties","/api/v1/properties/**","/api/v1/admin/properties","/api/v1/admin/properties/**").uri("lb://property-service"))
+            .route("search",r->r.path("/api/v1/search/properties").uri("lb://search-service"))
             .route("auth",r->r.path(REGISTER,LOGIN,ACCOUNTS,ACCOUNTS+"/{id}").uri("lb://auth-service"))
             .route("profiles",r->r.path(ME,ADMIN).uri("lb://user-service")).build();
     }
@@ -39,12 +41,16 @@ class Gateway {
             @Value("${ESTATE_ALLOWED_ORIGINS:http://localhost:5173}") String origins) {
         var cors=new CorsConfiguration();
         cors.setAllowedOrigins(List.of(origins.split(",")));
-        cors.setAllowedHeaders(List.of("Authorization","Content-Type"));
-        cors.setAllowedMethods(List.of("POST","GET","PATCH","PUT","OPTIONS"));
+        cors.setAllowedHeaders(List.of("Authorization","Content-Type","If-Match"));
+        cors.setAllowedMethods(List.of("POST","GET","PATCH","PUT","OPTIONS","DELETE"));
         var converter=new JwtAuthenticationConverter();
         converter.setJwtGrantedAuthoritiesConverter(jwt->List.of(new SimpleGrantedAuthority("ROLE_"+jwt.getClaimAsString("role"))));
         return http.csrf(c->c.disable()).cors(c->c.configurationSource(e->cors))
             .authorizeExchange(a->a.pathMatchers(HttpMethod.POST,REGISTER,LOGIN).permitAll()
+                .pathMatchers("/api/v1/properties/mine").hasRole("AGENT")
+                .pathMatchers(HttpMethod.GET,"/api/v1/search/properties","/api/v1/properties/*","/api/v1/properties/*/images/*").permitAll()
+                .pathMatchers("/api/v1/properties","/api/v1/properties/**").hasRole("AGENT")
+                .pathMatchers("/api/v1/admin/properties","/api/v1/admin/properties/**").hasRole("ADMIN")
                 .pathMatchers(ME).hasAnyRole("CUSTOMER","AGENT")
                 .pathMatchers(ACCOUNTS,ACCOUNTS+"/{id}",ADMIN).hasRole("ADMIN").anyExchange().denyAll())
             .exceptionHandling(e->e.authenticationEntryPoint((x,t)->error(x,401)).accessDeniedHandler((x,t)->error(x,403)))

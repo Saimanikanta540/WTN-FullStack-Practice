@@ -1,6 +1,6 @@
 # Kafka notification contract
 
-Proposed for Phase 4. [Compose](../compose.yaml) defines one local Apache Kafka 4.4.0 KRaft broker and controller, project `estate`, with its own volume. Only `127.0.0.1:9092` is published. Keep the cluster ID stable across restarts. Plaintext and replication factor one are for isolated local development. No broker, volume or topic was created during Phase 1.
+Phase 3 implements transactional insertion of the two property events. Publishing and consumption remain planned for Phase 4. [Compose](../compose.yaml) defines one local Apache Kafka 4.4.0 KRaft broker and controller, project `estate`, with its own volume. Only `127.0.0.1:9092` is published. Keep the cluster ID stable across restarts. Plaintext and replication factor one are for isolated local development. No broker, volume or topic was created during Phase 1.
 
 ## Routing
 

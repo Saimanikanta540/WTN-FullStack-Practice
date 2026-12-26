@@ -6,7 +6,7 @@ Wipro TalentNext Phase 2 · Individual capstone · Project 15 · Due 29 December
 
 Agents and owners will list properties for rent or sale. Customers will find approved homes, ask questions and arrange visits. Administrators will moderate listings and manage accounts. The demonstration follows a customer finding a **2BHK apartment in Vijayawada**, opening its details and scheduling a visit with the listing agent.
 
-**Phase 2 implemented and verified locally.** [Build, configuration and startup](docs/PHASE_2.md) cover Eureka, Auth, User and Gateway. The remaining services, Kafka integration and UI are planned.
+**Phases 1–3 verified locally.** [Build, configuration and startup](docs/PHASE_2.md) cover Eureka, Auth, User and Gateway. [Phase 3](docs/PHASE_3.md) adds Property and Search. The [Phase 3 report](postman/phase-3-results.txt) records 23 passing JUnit tests, 44 live requests, 57 passing Newman assertions and a successful PropertyService restart. Enquiries, visits, notifications, Kafka delivery and UI remain planned.
 
 ## Find the design
 
@@ -56,8 +56,8 @@ From `Capstone-Project` in PowerShell, validate the Compose model without starti
 docker compose -f .\compose.yaml config --quiet
 ```
 
-See the [placeholder configuration](.env.example) for the proposed environment names. Supply each process only its own values in later phases. Never put secrets in the Vite client. Use only the four Phase 2 schemas in the runbook. Never use MOTOR or a lab schema for testing.
+See the [placeholder configuration](.env.example) for the proposed environment names. Supply each process only its own values in later phases. Never put secrets in the Vite client. Follow the phase-specific database instructions. Never use MOTOR or a lab schema for testing.
 
 ## Submission evidence
 
-Import [ESTATE - Phase 2 Authentication and Profiles](postman/Capstone-Project.postman_collection.json) in Postman. Use the [local variable and runner checklist](postman/README.md) and run all folders in order against http://localhost:8540. [Execution report](postman/phase-2-results.txt) covers 11 JUnit tests and 23 Newman assertions. [Screenshot index](screenshots/) has no captures yet.
+Import [ESTATE - Phase 3 Properties, Authentication and Profiles](postman/Capstone-Project.postman_collection.json) in Postman. Use the [local variable and runner checklist](postman/README.md) and run all folders in order against http://localhost:8540. [Earlier Phase 2 report](postman/phase-2-results.txt) covers 11 JUnit tests and 23 Newman assertions. [Screenshot index](screenshots/) has no captures yet.

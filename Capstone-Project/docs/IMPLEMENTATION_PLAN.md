@@ -1,6 +1,6 @@
 # Accelerated implementation plan
 
-Target submission is **29 December 2026**. These dates are proposed milestones in IST. Phases 1 and 2 are complete locally. Wait for approval before Phase 3.
+Target submission is **29 December 2026**. These dates are proposed milestones in IST. Phases 1–3 are complete locally. Await approval before starting Phase 4.
 
 | Phase | Target | Deliverable and exit check |
 | --- | --- | --- |
