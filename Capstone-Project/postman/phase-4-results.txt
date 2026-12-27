@@ -1,0 +1,269 @@
+ESTATE Phase 4 | Local verification | 27 December 2026
+Java 21, MySQL 8, Apache Kafka 4.4.0, Newman 6.2.3
+From backend: .\mvnw.cmd -B -ntp -fae -T 2 clean verify
+All nine modules packaged. Surefire 45 passed, zero skipped, errors or failures.
+No separate Failsafe reports. MySQL integration tests run in Surefire.
+Discovery 1 | Gateway 7 | Auth 3 | User 2 | Property 10 | Search 3 | Enquiry 7 | Visit 8 | Notification 4
+Enquiry and visit rollback, stale enquiry write, concurrent slot confirmation and release,
+elapsed visit completion fixture and concurrent inbox replay passed against isolated schemas.
+No change to the system clock. VisitCompleted tested in MySQL workflow and envelope tests only.
+
+Kafka and initial run
+Six explicit topics on estate-kafka-1 with one partition and one replica each, group estate.notification.inbox.v1.
+First eight rows in the audit were PENDING with zero attempts before starting any producer.
+Six approvals and two rejections arrived at their intended recipients.
+Replayed 649b197f-edec-4b9d-a44d-a280bd06deeb on estate.property.v1. One inbox row after replay.
+Read estate.property.v1.dlt from Kafka: source estate.property.v1 partition 0 offset 9, reason "invalid event".
+Property consumer offset and end offset both 10 immediately after replay and malformed input.
+Initial collection run: 88 executions including polls, 123 assertions, one failure.
+First customer registration returned 202 (profile pending) instead of 201. Login recovered.
+Initial Docker control invocation failed before stopping Kafka. Corrected the local runner environment.
+Rerun used a provisioning check before executing the unchanged 83-request collection.
+
+Final live run (only request names, status codes and sanitized checks)
+Registry [
+  'SEARCH-SERVICE UP',
+  'API-GATEWAY UP',
+  'AUTH-SERVICE UP',
+  'PROPERTY-SERVICE UP',
+  'NOTIFICATION-SERVICE UP',
+  'USER-SERVICE UP',
+  'VISIT-SERVICE UP',
+  'ENQUIRY-SERVICE UP'
+]
+8081 OpenAPI [
+  '/api/v1/auth/register',
+  '/api/v1/auth/login',
+  '/api/v1/admin/accounts/{id}',
+  '/api/v1/admin/accounts',
+  '/api/v1/admin/accounts/stats'
+] UI 200
+Direct protected 401 internal 401
+8082 OpenAPI [ '/api/v1/profiles/me', '/api/v1/admin/profiles/{id}' ] UI 200
+Direct protected 401 internal 401
+8083 OpenAPI [
+  '/api/v1/properties/{id}',
+  '/api/v1/properties',
+  '/api/v1/properties/{id}/images',
+  '/api/v1/properties/{id}/deal',
+  '/api/v1/admin/properties/{id}/moderation',
+  '/api/v1/properties/{id}/images/{imageId}',
+  '/api/v1/properties/mine',
+  '/api/v1/admin/properties',
+  '/api/v1/admin/properties/stats'
+] UI 200
+8084 OpenAPI [ '/api/v1/search/properties' ] UI 200
+8085 OpenAPI [
+  '/api/v1/enquiries',
+  '/api/v1/enquiries/{id}/response',
+  '/api/v1/enquiries/{id}/close',
+  '/api/v1/enquiries/{id}'
+] UI 200
+8086 OpenAPI [
+  '/api/v1/visits',
+  '/api/v1/visits/{id}/status',
+  '/api/v1/visits/{id}'
+] UI 200
+8087 OpenAPI [
+  '/api/v1/notifications/{id}/read',
+  '/api/v1/notifications',
+  '/api/v1/notifications/unread-count'
+] UI 200
+Provisioning check 201 200
+Newman { total: 89, pending: 0, failed: 0 }
+Register customer 201
+Register agent 201
+Login customer 200
+Login agent 200
+Login admin 200
+Own profile 200
+Update profile 200
+Admin profile read 200
+Filter accounts 200
+Statistics 200
+Disable agent 200
+Enable agent 200
+Duplicate registration 409
+Invalid login 401
+Missing JWT 401
+Cross-user profile 403
+Unauthorized admin 403
+Public ADMIN denied 400
+Internal blocked 403
+Create Vijayawada sale 201
+Create rental 201
+My listings 200
+Private pending listing 404
+Upload PNG 201
+Hidden image 404
+Owner photo 200
+Hidden before approval 200
+Approve propertyId 200
+Approve secondPropertyId 200
+Stats 200
+Await PropertyApproved 200
+Await PropertyApproved 200
+Combined Vijayawada filters 200
+Public listing 200
+Public image 200
+Ask about apartment 201
+Own open enquiries 200
+Await EnquiryCreated 200
+Await EnquiryCreated 200
+Assigned enquiries 200
+Read enquiry 200
+Reply once 200
+Await EnquiryResponded 200
+Await EnquiryResponded 200
+Customer reads reply 200
+Close question 200
+Request visitId 201
+Request conflictVisitId 201
+Request rejectedVisitId 201
+Request cancelVisitId 201
+Own requests 200
+Cancel request 200
+Await VisitRequested 200
+Await VisitRequested 200
+Await VisitCancelled 200
+Await VisitCancelled 200
+Assigned visits 200
+Confirm visit 200
+Slot taken 409
+Reject another request 200
+Await VisitRejected 200
+Await VisitRejected 200
+Await VisitConfirmed 200
+Retrieve confirmed visit 200
+Inbox page 200
+Count before read 200
+Mark confirmation read 200
+Read again 200
+Count after read 200
+Private notification 404
+No admin inbox 403
+Cannot complete early 409
+Cannot confirm as customer 403
+Closed enquiry 409
+Agent cannot enquire 403
+No ownership injection 400
+Reject past visit 400
+Internal lookup denied 403
+Customer cannot edit 403
+Customer cannot list 403
+Missing fields 400
+Invalid range 400
+Internal search denied 403
+Stale edit 412
+Reject sale as rent 409
+Complete sale 200
+Complete rent 200
+No completed deals 200
+Catalog availability 200
+Assertions { total: 124, pending: 0, failed: 0 } Failures 0
+Listing 11
+Listing 12
+PNG fixture matches true
+Direct private property write 401 internal search 401
+Additional moderation 13 200 REJECTED 200 PENDING_APPROVAL 200 AVAILABLE
+Stats sum agrees 200 true
+Filtered search &locality=Central&purpose=RENT&minArea=899&maxArea=901&minPrice=14999&maxPrice=15001&size=1&page=0&sort=price,desc 200 items 1 total 1
+Filtered search &maxArea=899 200 items 0 total 0
+Filtered search &page=1&size=1 200 items 0 total 1
+Disable test customer 200
+Disabled enquiry 403
+Restore test customer 200
+Visit race [ 11, 12 ] [ 200, 409 ]
+Release 11 200
+Release 12 200
+Broker stopped, create 201 3
+During outage 4be36787-4fca-4833-8b67-29bb29855165	PENDING	2
+After restart SENT	3	2026-12-27 14:32:35.964867 inbox 1
+Before outage
+2026-12-27T14:32:36.206Z 200 matches 1
+Property stopped
+2026-12-27T14:32:36.282Z 503 PROPERTY_SERVICE_UNAVAILABLE
+2026-12-27T14:32:36.419Z 503 PROPERTY_SERVICE_UNAVAILABLE
+2026-12-27T14:32:36.532Z 503 PROPERTY_SERVICE_UNAVAILABLE
+2026-12-27T14:32:36.657Z 503 PROPERTY_SERVICE_UNAVAILABLE
+2026-12-27T14:32:36.805Z 503 PROPERTY_SERVICE_UNAVAILABLE
+2026-12-27T14:32:36.924Z 503 PROPERTY_SERVICE_UNAVAILABLE
+2026-12-27T14:32:37.045Z 503 PROPERTY_SERVICE_UNAVAILABLE
+2026-12-27T14:32:37.175Z 503 PROPERTY_SERVICE_UNAVAILABLE
+2026-12-27T14:32:37.294Z 503 PROPERTY_SERVICE_UNAVAILABLE
+2026-12-27T14:32:37.419Z 503 PROPERTY_SERVICE_UNAVAILABLE
+2026-12-27T14:32:37.542Z 503 PROPERTY_SERVICE_UNAVAILABLE
+Restarting property
+2026-12-27T14:33:12.958Z 200 matches 1
+2026-12-27T14:33:12.987Z 200 matches 1
+2026-12-27T14:33:13.018Z 200 matches 1
+After recovery agent login and profile 200 200
+
+SearchService logs
+2026-12-27T20:02:36.802+05:30 Catalog State transition from CLOSED to OPEN
+2026-12-27T20:03:12.391+05:30 Catalog State transition from OPEN to HALF_OPEN
+2026-12-27T20:03:12.976+05:30 Catalog State transition from HALF_OPEN to CLOSED
+
+Flyway schemas | version | success | tables
+estate_auth_db	1	1	accounts,flyway_schema_history
+estate_auth_db_test	1	1	accounts,flyway_schema_history
+estate_user_db	1	1	flyway_schema_history,user_profiles
+estate_user_db_test	1	1	flyway_schema_history,user_profiles
+estate_property_db	1	1	event_outbox,flyway_schema_history,properties,property_images
+estate_property_db_test	1	1	event_outbox,flyway_schema_history,properties,property_images
+estate_enquiry_db	1	1	enquiries,event_outbox,flyway_schema_history
+estate_enquiry_db_test	1	1	enquiries,event_outbox,flyway_schema_history
+estate_visit_db	1	1	event_outbox,flyway_schema_history,site_visits
+estate_visit_db_test	1	1	event_outbox,flyway_schema_history,site_visits
+estate_notification_db	1	1	flyway_schema_history,notifications
+estate_notification_db_test	1	1	flyway_schema_history,notifications
+
+Kafka group after restart, committed offset/end offset: enquiry 5/5, property 18/18, visit 24/24. Lag zero.
+Property 16 SENT, enquiry 5 SENT, visit 24 SENT. Totals include both runs and historical rows.
+Unique outbox IDs 45, inbox rows 45, matching SENT event ID, entity, recipient and event type 45
+Event ID | Type | State | Failed attempts | Acknowledged UTC
+6bdbf7e9-1495-4557-96ec-eba60789e23a | PropertyApproved | SENT | 0 | 2026-12-27 14:28:59.638646
+236a571d-a9b2-4584-95aa-269ecfa2679d | PropertyApproved | SENT | 0 | 2026-12-27 14:28:59.660004
+eb6ae441-9fcc-4f5b-bdfe-913d5b3c8d91 | PropertyRejected | SENT | 0 | 2026-12-27 14:28:59.689354
+36283c68-7559-472d-b85a-0e47894af385 | PropertyApproved | SENT | 0 | 2026-12-27 14:28:59.718656
+89b6d6da-51c6-4b74-8514-5a5289a7e5cb | PropertyApproved | SENT | 0 | 2026-12-27 14:28:59.749532
+bc781c9a-5a29-49fb-a869-0443a7c790c6 | PropertyApproved | SENT | 0 | 2026-12-27 14:28:59.777985
+5a6572eb-78f7-4464-a4c8-72d6933fb02d | PropertyRejected | SENT | 0 | 2026-12-27 14:28:59.794613
+649b197f-edec-4b9d-a44d-a280bd06deeb | PropertyApproved | SENT | 0 | 2026-12-27 14:28:59.808703
+796b0dce-323c-4fd9-a283-e0eb7fce4030 | PropertyApproved | SENT | 0 | 2026-12-27 14:29:24.134552
+2d369dd0-f219-486c-972c-28d27f52d96f | PropertyApproved | SENT | 0 | 2026-12-27 14:29:24.168456
+292baee4-d2b1-4eda-bc16-728221e6b2f9 | EnquiryCreated | SENT | 0 | 2026-12-27 14:29:27.170111
+19fee3fc-8ac5-47a3-a53b-943da06f302c | EnquiryResponded | SENT | 0 | 2026-12-27 14:29:29.221731
+d774b986-52d7-4dbf-9d97-22c93a3dd7ed | VisitRequested | SENT | 0 | 2026-12-27 14:29:32.755311
+91d87408-cbbd-416b-ac04-0a5ea9e93cd0 | VisitRequested | SENT | 0 | 2026-12-27 14:29:32.785527
+40d2a892-56d4-4bc6-a46f-53099d499ee4 | VisitRequested | SENT | 0 | 2026-12-27 14:29:32.801787
+caa71d14-e8ef-475a-a547-9d7cb16720de | VisitRequested | SENT | 0 | 2026-12-27 14:29:32.834245
+be646fd2-1ee5-4423-b289-bc54da768aa4 | VisitCancelled | SENT | 0 | 2026-12-27 14:29:33.875714
+1c775a24-031b-49ef-9738-45836172c02e | VisitConfirmed | SENT | 0 | 2026-12-27 14:29:34.975864
+fe0963bb-6274-48a4-80a3-1a12171beadd | VisitRejected | SENT | 0 | 2026-12-27 14:29:36.005311
+8ae5386c-a4f1-4f95-8604-0993c74f03d1 | PropertyRejected | SENT | 0 | 2026-12-27 14:29:40.368132
+1e495e64-44af-43b2-a304-681b809ebc55 | PropertyApproved | SENT | 0 | 2026-12-27 14:29:40.397242
+459f8b57-f6f2-403a-b0e9-6051d53d1a1a | VisitRequested | SENT | 0 | 2026-12-27 14:29:41.086255
+fe085dcc-54b2-4cc1-94ee-4d8509cae019 | VisitRequested | SENT | 0 | 2026-12-27 14:29:41.112751
+f8d98e6b-d290-403b-9c92-968080e761bf | VisitConfirmed | SENT | 0 | 2026-12-27 14:29:41.141130
+2276583f-7e9d-43be-af61-7dc274f8734a | VisitCancelled | SENT | 0 | 2026-12-27 14:29:41.158973
+0c79df11-353b-45aa-aaa6-c48704a699a2 | VisitCancelled | SENT | 0 | 2026-12-27 14:29:41.188968
+7a1d5947-beca-437f-84d5-c45d65c12647 | PropertyApproved | SENT | 0 | 2026-12-27 14:31:30.750673
+21bd67fa-f7f7-4798-9a4f-c9a78cada99e | PropertyApproved | SENT | 0 | 2026-12-27 14:31:30.771560
+44d9a234-4730-45c8-ada8-70effe2f1a58 | EnquiryCreated | SENT | 0 | 2026-12-27 14:31:34.751340
+d7ce97c0-1744-4756-992c-f95f76126eca | EnquiryResponded | SENT | 0 | 2026-12-27 14:31:35.777308
+c4d4b303-06d6-4d2a-850a-5a195e9eea1a | VisitRequested | SENT | 0 | 2026-12-27 14:31:38.667369
+ec6a418e-8c8b-4e4a-ae34-76922f3147c2 | VisitRequested | SENT | 0 | 2026-12-27 14:31:38.700984
+c7c7850c-917a-4f24-baf3-c61978850606 | VisitRequested | SENT | 0 | 2026-12-27 14:31:38.728279
+b1a91dae-9afd-41fa-8af8-2e0fb50af234 | VisitRequested | SENT | 0 | 2026-12-27 14:31:38.742806
+7be26a20-fed1-4e20-8b4f-ccd5307804d5 | VisitCancelled | SENT | 0 | 2026-12-27 14:31:39.773151
+375e5ea7-a33e-489b-938a-09e0643eea8e | VisitConfirmed | SENT | 0 | 2026-12-27 14:31:41.805317
+83f96051-7ca0-4ff9-9678-7d478f6e80ae | VisitRejected | SENT | 0 | 2026-12-27 14:31:41.820817
+798f77a8-5519-4ca4-9c58-c5d0779b15bf | PropertyRejected | SENT | 0 | 2026-12-27 14:31:45.963722
+498503b1-1ff2-4dcf-881b-2eb0a22cb303 | PropertyApproved | SENT | 0 | 2026-12-27 14:31:45.993577
+805e8964-4a4d-4c4a-9c69-26780e9ebfbf | VisitRequested | SENT | 0 | 2026-12-27 14:31:46.896969
+171f4eab-abbd-4edc-990f-ded7034276cb | VisitRequested | SENT | 0 | 2026-12-27 14:31:46.927030
+1323997b-70b7-4131-b388-4c640f8ddb29 | VisitConfirmed | SENT | 0 | 2026-12-27 14:31:46.941664
+26b14efd-9431-4501-a196-8de47bb4375d | VisitCancelled | SENT | 0 | 2026-12-27 14:31:46.957229
+7c1dd051-16ff-4ddd-aeae-bf093c9bab60 | VisitCancelled | SENT | 0 | 2026-12-27 14:31:46.974381
+4be36787-4fca-4833-8b67-29bb29855165 | EnquiryCreated | SENT | 3 | 2026-12-27 14:32:35.964867

@@ -6,6 +6,7 @@ services:
     ports:
       - "127.0.0.1:9092:9092"
     environment:
+      KAFKA_HEAP_OPTS: "-Xms128m -Xmx320m"
       # Stable KRaft metadata identifier for this volume. It is public, like the node ID.
       CLUSTER_ID: "cPruGJ76mESHBRaFZUPmtw"
       KAFKA_NODE_ID: "1"

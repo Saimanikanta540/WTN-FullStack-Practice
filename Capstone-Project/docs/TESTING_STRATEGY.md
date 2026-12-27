@@ -1,6 +1,8 @@
 # Verification and demonstration
 
-See the [Phase 2 execution report](../postman/phase-2-results.txt). The [Phase 3 execution report](../postman/phase-3-results.txt) includes the property workflow and live circuit breaker transitions. Later phases remain planned. Record actual commands, environment, expected and observed outcomes, failures and evidence during implementation. Use only dedicated ESTATE test data and sanitized examples.
+See [Phase 4](PHASE_4.md) for current backend configuration, implementation and outstanding live checks.
+
+See the [Phase 2 execution report](../postman/phase-2-results.txt). The [Phase 3 execution report](../postman/phase-3-results.txt) includes the property workflow and live circuit breaker transitions. [Phase 4 results](../postman/phase-4-results.txt) cover the full reactor, live collection, event replay, broker outage and database reconciliation. Record actual commands, environment, expected and observed outcomes, failures and evidence during implementation. Use only dedicated ESTATE test data and sanitized examples.
 
 ## Checks by layer
 

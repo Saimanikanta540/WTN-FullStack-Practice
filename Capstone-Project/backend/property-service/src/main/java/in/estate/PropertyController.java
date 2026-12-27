@@ -138,6 +138,12 @@ class PropertyController {
         images.remove(catalog.writable(id,jwt,version,false),imageId);
     }
 
+    @GetMapping("/internal/v1/properties/{id}/availability")
+    Map<String,Object> availability(@PathVariable long id) {
+        var p=catalog.lookup(id);
+        return Map.of("id",p.id,"agentId",p.agentId,"status",p.status);
+    }
+
     @GetMapping("/internal/v1/properties/search")
     Results<Summary> search(@Valid @ModelAttribute Filters filters) { return catalog.search(filters); }
 }

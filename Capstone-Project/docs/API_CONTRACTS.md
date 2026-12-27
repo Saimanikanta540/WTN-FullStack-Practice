@@ -1,6 +1,6 @@
 # Planned REST contracts
 
-All browser routes below use `http://localhost:8540/api/v1`. Identity, profile, listing, search and image routes are implemented. Enquiries, visits and inbox remain planned. Use JSON except for image bytes and multipart uploads. Require `Authorization: Bearer <access-token>` except on public routes. ADMIN is an explicit permission, never a substitute for listing ownership or participation.
+All browser routes below use `http://localhost:8540/api/v1`. Identity, profile, listing, search and image routes are implemented. Enquiry, visit and inbox routes are implemented and awaiting live verification. Use JSON except for image bytes and multipart uploads. Require `Authorization: Bearer <access-token>` except on public routes. ADMIN is an explicit permission, never a substitute for listing ownership or participation.
 
 ## Conventions
 
@@ -81,22 +81,23 @@ Generate opaque filenames under a configured, non-public directory. Resolve cano
 | `GET /enquiries/{id}` | Participant | None | Enquiry |
 | `PATCH /enquiries/{id}/response` | Assigned AGENT | `{response}` | Enquiry |
 | `PATCH /enquiries/{id}/close` | Participating CUSTOMER | None | Enquiry |
-| `POST /visits` | CUSTOMER | `{propertyId,startsAt}` | 201 Visit |
+| `POST /visits` | CUSTOMER | `{propertyId,startsAt,notes?}` | 201 Visit |
 | `GET /visits` | Participant | `status?` | `Page<Visit>` |
 | `GET /visits/{id}` | Participant | None | Visit |
-| `PATCH /visits/{id}/status` | Participant by transition | `{status}` | Visit |
+| `PATCH /visits/{id}/status` | Participant by transition | `{status,response?}` | Visit |
 | `GET /notifications` | CUSTOMER, AGENT | `unread?` | `Page<Notification>` for recipient |
+| `GET /notifications/unread-count` | CUSTOMER, AGENT | None | `{count}` |
 | `PATCH /notifications/{id}/read` | Recipient | None | Notification, idempotent |
 
 A participant is the requesting customer or listing agent. Filter lists by the verified subject. On creation require an AVAILABLE property. Derive `customerId` from the JWT and `agentId` from PropertyService. Enquiry and Visit include `id, propertyId, customerId, agentId, status, createdAt, updatedAt`.
 
 - **Enquiry** adds `message, response?, respondedAt?`. Text must be 1–1000 nonblank characters. Agent response moves OPEN to RESPONDED. The customer may close OPEN or RESPONDED. CLOSED is terminal.
-- **Visit** adds `startsAt`. Accept only future, offset-qualified [30-minute slots](DATABASE_DESIGN.md). The assigned agent may move REQUESTED to CONFIRMED or REJECTED. Revalidate listing, time and agent availability at confirmation. The customer may cancel a future REQUESTED or CONFIRMED visit to CANCELLED. Only the agent can mark CONFIRMED as COMPLETED after the slot ends. All other changes fail.
-- **Notification** returns `{id,eventType,entityId,message,occurredAt,readAt?}`. Marking as read preserves the original read time on retries.
+- **Visit** adds `startsAt, notes?, response?`. Notes and agent responses allow up to 1000 characters each. Customer cancellation cannot supply a response. Accept only future, offset-qualified [30-minute slots](DATABASE_DESIGN.md). The assigned agent may move REQUESTED to CONFIRMED or REJECTED. Revalidate listing, time and agent availability at confirmation. The customer may cancel a future REQUESTED or CONFIRMED visit to CANCELLED. Only the agent can mark CONFIRMED as COMPLETED after the slot ends. All other changes fail.
+- **Notification** returns `{id,eventType,entityId,title,message,occurredAt,createdAt,readAt?}`. Marking as read preserves the original read time on retries.
 
 ## Internal contracts and errors
 
-PropertyService exposes `GET /internal/v1/properties/search` to SearchService with the same filters and page shape, and plans Phase 4 support for `GET /internal/v1/properties/{id}/availability` to EnquiryService and VisitService returning `{id,agentId,status}`. Authenticate the calling service. Do not expose either path through the Gateway.
+PropertyService exposes `GET /internal/v1/properties/search` to SearchService and `GET /internal/v1/properties/{id}/availability` to EnquiryService and VisitService returning `{id,agentId,status}`. These callers and NotificationService also use Auth's account check. Verify a distinct X-Estate-Service credential per caller. Keep all internal paths off Gateway.
 
 Use central exception handlers and the same safe JSON format for Gateway and security failures. Example response to an agent slot conflict follows.
 

@@ -1,6 +1,6 @@
 # EnquiryService
 
-Planned for Phase 4. Own `estate_enquiry_db`. Resolve the listing agent before accepting a question. Scope threads to participants and publish creation and response events.
+[Phase 4 startup and verification](../../docs/PHASE_4.md). Own `estate_enquiry_db`. Resolve the listing agent before accepting a question. Scope threads to participants and publish creation and response events.
 
 **First verification** — Check that only the assigned agent can reply and that a closed enquiry cannot be answered.
 

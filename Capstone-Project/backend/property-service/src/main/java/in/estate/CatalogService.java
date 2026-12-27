@@ -72,6 +72,10 @@ class CatalogService {
 
     boolean isAdmin(Jwt jwt){return jwt!=null && "ADMIN".equals(jwt.getClaimAsString("role"));}
 
+    Property lookup(long id) {
+        return db.findById(id).orElseThrow(()->new ResponseStatusException(NOT_FOUND));
+    }
+
     Property visible(long id,Jwt jwt) {
         var p=db.findById(id).orElseThrow(()->new ResponseStatusException(NOT_FOUND));
         if(!p.status.equals("AVAILABLE") && !isAdmin(jwt) && (jwt==null || !jwt.getSubject().equals(""+p.agentId)))

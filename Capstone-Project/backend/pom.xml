@@ -10,6 +10,9 @@
     <module>user-service</module>
     <module>property-service</module>
     <module>search-service</module>
+    <module>enquiry-service</module>
+    <module>visit-service</module>
+    <module>notification-service</module>
   </modules>
   <dependencyManagement><dependencies>
     <dependency>

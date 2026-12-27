@@ -20,7 +20,11 @@ import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
 class Security {
     @Bean
     SecurityFilterChain chain(HttpSecurity http, @Value("${ESTATE_USER_SERVICE_CREDENTIAL}") String secret,
-            @Value("${ESTATE_PROPERTY_SERVICE_CREDENTIAL:}") String property) throws Exception {
+            @Value("${ESTATE_PROPERTY_SERVICE_CREDENTIAL:}") String property,
+            @Value("${ESTATE_ENQUIRY_SERVICE_CREDENTIAL:}") String enquiry,
+            @Value("${ESTATE_VISIT_SERVICE_CREDENTIAL:}") String visit,
+            @Value("${ESTATE_NOTIFICATION_SERVICE_CREDENTIAL:}") String notification) throws Exception {
+        var callers = List.of(secret, property, enquiry, visit, notification);
         if (secret.isBlank() || secret.length()<32) throw new IllegalStateException("Invalid service configuration");
         var converter = new JwtAuthenticationConverter();
         converter.setJwtGrantedAuthoritiesConverter(jwt -> List.of(
@@ -31,10 +35,8 @@ class Security {
                 .requestMatchers("/swagger-ui/**","/swagger-ui.html","/v3/api-docs/**").permitAll()
                 .requestMatchers("/internal/v1/accounts/*").access((auth,ctx) -> {
                     String header = ctx.getRequest().getHeader("X-Estate-Service");
-                    return new AuthorizationDecision(header != null && (MessageDigest.isEqual(
-                        secret.getBytes(StandardCharsets.UTF_8),header.getBytes(StandardCharsets.UTF_8))
-                        || (!property.isBlank() && property.length()>=32 && MessageDigest.isEqual(
-                            property.getBytes(StandardCharsets.UTF_8),header.getBytes(StandardCharsets.UTF_8)))));
+                    return new AuthorizationDecision(header != null && callers.stream().anyMatch(k -> k.length()>=32 && !k.isBlank() &&
+                        MessageDigest.isEqual(k.getBytes(StandardCharsets.UTF_8),header.getBytes(StandardCharsets.UTF_8))));
                 })
                 .requestMatchers("/api/v1/auth/login","/api/v1/auth/register").permitAll()
                 .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")

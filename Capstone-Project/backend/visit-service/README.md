@@ -1,6 +1,6 @@
 # VisitService
 
-Planned for Phase 4. Own `estate_visit_db`. Validate future slots and listing availability, enforce participation and confirmation uniqueness, and publish appointment changes.
+[Phase 4 startup and verification](../../docs/PHASE_4.md). Own `estate_visit_db`. Validate future slots and listing availability, enforce participation and confirmation uniqueness, and publish appointment changes.
 
 **First verification** — Race two confirmations for the same agent and slot. Verify one success, one conflict and no duplicate confirmation event.
 

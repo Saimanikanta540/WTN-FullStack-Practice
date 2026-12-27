@@ -1,5 +1,7 @@
 # Accelerated implementation plan
 
+See [Phase 4](PHASE_4.md) for current backend configuration, implementation and outstanding live checks.
+
 Target submission is **29 December 2026**. These dates are proposed milestones in IST. Phases 1–3 are complete locally. Await approval before starting Phase 4.
 
 | Phase | Target | Deliverable and exit check |

@@ -1,5 +1,7 @@
 # ESTATE architecture
 
+See [Phase 4](PHASE_4.md) for current backend configuration, implementation and outstanding live checks.
+
 Planned topology for one development machine. See the [port map](../README.md) for exact service names and the [database design](DATABASE_DESIGN.md) for ownership. Solid arrows carry requests, events or writes. Dotted arrows show discovery.
 
 ```mermaid

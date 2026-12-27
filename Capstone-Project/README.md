@@ -6,7 +6,7 @@ Wipro TalentNext Phase 2 · Individual capstone · Project 15 · Due 29 December
 
 Agents and owners will list properties for rent or sale. Customers will find approved homes, ask questions and arrange visits. Administrators will moderate listings and manage accounts. The demonstration follows a customer finding a **2BHK apartment in Vijayawada**, opening its details and scheduling a visit with the listing agent.
 
-**Phases 1–3 verified locally.** [Build, configuration and startup](docs/PHASE_2.md) cover Eureka, Auth, User and Gateway. [Phase 3](docs/PHASE_3.md) adds Property and Search. The [Phase 3 report](postman/phase-3-results.txt) records 23 passing JUnit tests, 44 live requests, 57 passing Newman assertions and a successful PropertyService restart. Enquiries, visits, notifications, Kafka delivery and UI remain planned.
+**Phases 1 through 4 tested locally.** [Build, configuration and startup](docs/PHASE_2.md) cover Eureka, Auth, User and Gateway. [Phase 3](docs/PHASE_3.md) adds Property and Search. The [Phase 3 report](postman/phase-3-results.txt) records 23 passing JUnit tests, 44 live requests, 57 passing Newman assertions and a successful PropertyService restart. [Phase 4](docs/PHASE_4.md) adds enquiries, visits, Kafka delivery and the notification inbox. [Phase 4 evidence](postman/phase-4-results.txt) covers 45 passing Maven tests, 83 Postman requests, 124 passing assertions including polling, and Kafka recovery. UI remains planned.
 
 ## Find the design
 
@@ -20,7 +20,7 @@ Agents and owners will list properties for rent or sale. Customers will find app
 
 ## Planned local deployment
 
-The React client calls only the Gateway. Seven Spring Boot services register with Eureka. Six own independent schemas on the existing MySQL server. Search delegates to Property through OpenFeign and LoadBalancer. Kafka feeds a durable in-app inbox.
+The React client calls only the Gateway. Seven business services and the Gateway register with Eureka. Six own independent schemas on the existing MySQL server. Search delegates to Property through OpenFeign and LoadBalancer. Kafka feeds a durable in-app inbox.
 
 | Component | Port | Responsibility |
 | --- | ---: | --- |
@@ -60,4 +60,4 @@ See the [placeholder configuration](.env.example) for the proposed environment n
 
 ## Submission evidence
 
-Import [ESTATE - Phase 3 Properties, Authentication and Profiles](postman/Capstone-Project.postman_collection.json) in Postman. Use the [local variable and runner checklist](postman/README.md) and run all folders in order against http://localhost:8540. [Earlier Phase 2 report](postman/phase-2-results.txt) covers 11 JUnit tests and 23 Newman assertions. [Screenshot index](screenshots/) has no captures yet.
+Import [ESTATE - Phase 4 Backend](postman/Capstone-Project.postman_collection.json) in Postman. Use the [local variable and runner checklist](postman/README.md) and run all folders in order against http://localhost:8540. [Earlier Phase 2 report](postman/phase-2-results.txt) covers 11 JUnit tests and 23 Newman assertions. [Screenshot index](screenshots/) has no captures yet.

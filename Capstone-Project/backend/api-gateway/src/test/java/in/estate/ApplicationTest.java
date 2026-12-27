@@ -34,6 +34,12 @@ class ApplicationTest {
         assertEquals(401,call("GET","/api/v1/admin/properties",null).statusCode());
         assertEquals(401,call("GET","/internal/v1/properties/search",null).statusCode());
     }
+    @Test void participantRoutes() throws Exception {
+        for(String path:List.of("/api/v1/enquiries","/api/v1/visits","/api/v1/notifications",
+                "/api/v1/notifications/unread-count","/internal/v1/properties/1/availability"))
+            assertEquals(401,call("GET",path,null).statusCode());
+    }
+
     @Test void guards() throws Exception {
         assertEquals(401,call("GET",Gateway.ME,null).statusCode());
         assertEquals(401,call("GET",Gateway.ME,null,"Authorization","Bearer invalid").statusCode());

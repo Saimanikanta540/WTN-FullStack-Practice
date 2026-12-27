@@ -23,6 +23,9 @@ class Gateway {
     @Bean
     RouteLocator routes(RouteLocatorBuilder builder) {
         return builder.routes()
+            .route("enquiry",r->r.path("/api/v1/enquiries","/api/v1/enquiries/**").uri("lb://enquiry-service"))
+            .route("visit",r->r.path("/api/v1/visits","/api/v1/visits/**").uri("lb://visit-service"))
+            .route("notification",r->r.path("/api/v1/notifications","/api/v1/notifications/**").uri("lb://notification-service"))
             .route("property",r->r.path("/api/v1/properties","/api/v1/properties/**","/api/v1/admin/properties","/api/v1/admin/properties/**").uri("lb://property-service"))
             .route("search",r->r.path("/api/v1/search/properties").uri("lb://search-service"))
             .route("auth",r->r.path(REGISTER,LOGIN,ACCOUNTS,ACCOUNTS+"/{id}").uri("lb://auth-service"))
@@ -51,6 +54,10 @@ class Gateway {
                 .pathMatchers(HttpMethod.GET,"/api/v1/search/properties","/api/v1/properties/*","/api/v1/properties/*/images/*").permitAll()
                 .pathMatchers("/api/v1/properties","/api/v1/properties/**").hasRole("AGENT")
                 .pathMatchers("/api/v1/admin/properties","/api/v1/admin/properties/**").hasRole("ADMIN")
+                .pathMatchers(HttpMethod.POST,"/api/v1/enquiries","/api/v1/visits").hasRole("CUSTOMER")
+                .pathMatchers("/api/v1/enquiries/*/response").hasRole("AGENT")
+                .pathMatchers("/api/v1/enquiries/*/close").hasRole("CUSTOMER")
+                .pathMatchers("/api/v1/enquiries/**","/api/v1/visits/**","/api/v1/notifications/**").hasAnyRole("CUSTOMER","AGENT")
                 .pathMatchers(ME).hasAnyRole("CUSTOMER","AGENT")
                 .pathMatchers(ACCOUNTS,ACCOUNTS+"/{id}",ADMIN).hasRole("ADMIN").anyExchange().denyAll())
             .exceptionHandling(e->e.authenticationEntryPoint((x,t)->error(x,401)).accessDeniedHandler((x,t)->error(x,403)))
