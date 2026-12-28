@@ -1,0 +1,19 @@
+# Local dependencies & build outputs
+node_modules/
+dist/
+target/
+.vite/
+.idea/
+.settings/
+*.iml
+
+# Local environment overrides (never commit real secrets)
+.env
+.env.local
+.env.*.local
+
+# Logs & temp runtime artifacts
+*.log
+*.tmp
+runtime/
+.runtime/
