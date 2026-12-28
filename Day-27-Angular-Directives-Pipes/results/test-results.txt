@@ -1,0 +1,48 @@
+> Building...
+√ Building...
+Initial chunk files                                    | Names                                               |  Raw size
+chunk-KOONVREZ.js                                      | -                                                   |  61.04 kB | 
+chunk-2TGL7Q4F.js                                      | -                                                   |  29.77 kB | 
+chunk-RTEB3BOI.js                                      | -                                                   |  23.57 kB | 
+chunk-PQQ3RCZN.js                                      | -                                                   |  16.53 kB | 
+chunk-ZAIZEE2F.js                                      | -                                                   |  10.68 kB | 
+styles.css                                             | styles                                              |   7.84 kB | 
+spec-app-components-student-student.js                 | spec-app-components-student-student                 |   7.47 kB | 
+chunk-LKBPMR36.js                                      | -                                                   |   4.98 kB | 
+chunk-SHTMZ5XJ.js                                      | -                                                   |   4.57 kB | 
+spec-app-app.js                                        | spec-app-app                                        |   3.81 kB | 
+chunk-55RAHXZR.js                                      | -                                                   |   3.39 kB | 
+spec-app-components-student-list-student-list.js       | spec-app-components-student-list-student-list       |   3.24 kB | 
+spec-app-components-directives-demo-directives-demo.js | spec-app-components-directives-demo-directives-demo |   2.40 kB | 
+spec-app-components-pipes-demo-pipes-demo.js           | spec-app-components-pipes-demo-pipes-demo           |   1.87 kB | 
+init-testbed.js                                        | init-testbed                                        |   1.21 kB | 
+chunk-MXSYPQ6V.js                                      | -                                                   |   1.14 kB | 
+chunk-KL5QBRKJ.js                                      | -                                                   |   1.12 kB | 
+vitest-mock-patch.js                                   | vitest-mock-patch                                   | 974 bytes | 
+spec-app-components-home-home.js                       | spec-app-components-home-home                       | 552 bytes | 
+spec-app-components-footer-footer.js                   | spec-app-components-footer-footer                   | 536 bytes | 
+spec-app-components-header-header.js                   | spec-app-components-header-header                   | 533 bytes | 
+
+                                                       | Initial total                                       | 187.24 kB
+
+Application bundle generation complete. [3.662 seconds] - 2026-12-28T18:47:47.137Z
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mD:/WTN-FullStack-Practice/Day-27-Angular-Directives-Pipes[39m
+
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/footer/footer.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 159[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/home/home.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 222[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/header/header.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 67[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/pipes-demo/pipes-demo.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 216[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/directives-demo/directives-demo.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 419[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/student-list/student-list.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 451[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/app.spec.ts [2m([22m[2m1 test[22m[2m)[22m[33m 536[2mms[22m[39m
+     [33m[2m✓[22m[39m should create and compose all Day-27 components in order [33m 532[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/student/student.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 760[2mms[22m[39m
+     [33m[2m✓[22m[39m displays initial student data via interpolation [33m 371[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m      Tests [22m [1m[32m20 passed[39m[22m[90m (20)[39m
+[2m   Start at [22m 00:17:47
+[2m   Duration [22m 5.69s[2m (transform 1.18s, setup 8.00s, import 2.26s, tests 2.83s, environment 22.56s)[22m
+
