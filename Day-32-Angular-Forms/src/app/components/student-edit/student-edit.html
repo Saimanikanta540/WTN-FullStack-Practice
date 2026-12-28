@@ -1,0 +1,47 @@
+<section class="main-stack" data-testid="student-edit">
+  <nav class="d31-breadcrumb" aria-label="Breadcrumb">
+    <a routerLink="/home">Home</a>
+    <span>/</span>
+    <a routerLink="/students">Students</a>
+    <span>/</span>
+    @if (studentId()) {
+      <a [routerLink]="['/students', studentId()]">#{{ studentId() }}</a>
+      <span>/</span>
+    }
+    <span>Edit</span>
+  </nav>
+
+  @if (loading()) {
+    <div class="d27-card">
+      <div class="d31-loading-box" role="status">
+        <span class="d31-spinner" aria-hidden="true"></span>
+        <span>Loading student record for editing…</span>
+      </div>
+    </div>
+  } @else if (invalidId()) {
+    <div class="d27-card">
+      <h2 class="d27-title">Invalid Student ID</h2>
+      <p class="d27-sub">Cannot edit a student without a valid positive numeric ID.</p>
+      <a routerLink="/students" class="d27-btn d27-btn--primary" style="text-decoration: none; margin-top: 0.75rem;">
+        Back to Students
+      </a>
+    </div>
+  } @else if (!student()) {
+    <div class="d27-card">
+      <div class="d30-alert d30-alert--error" role="alert">{{ errorMessage() || 'Student not found.' }}</div>
+      <a routerLink="/students" class="d27-btn d27-btn--primary" style="text-decoration: none; margin-top: 0.9rem;">
+        Back to Students
+      </a>
+    </div>
+  } @else {
+    <app-student-editor
+      mode="edit"
+      [initialStudent]="student()"
+      [departments]="departments()"
+      [errorMessage]="errorMessage()"
+      [saving]="saving()"
+      (save)="onSave($event)"
+      (cancel)="onCancel()">
+    </app-student-editor>
+  }
+</section>

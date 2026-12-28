@@ -1,0 +1,78 @@
+<section class="main-stack" aria-labelledby="welcome-heading" data-testid="home-component">
+  <div class="welcome-card">
+    <p class="eyebrow">Wipro TalentNext · Day 31</p>
+    <h2 id="welcome-heading" class="welcome-title">EduManage Angular — Routing &amp; REST API Integration</h2>
+    <p class="welcome-lead">
+      Multi-page Angular 21 application connected directly to the Spring Boot
+      <code>Day-04-Exception-Handling</code> REST API backed by MySQL (<code>studentdb</code>).
+      Demonstrates <code>RouterLink</code>, <code>RouterOutlet</code>, dynamic route parameters
+      (<code>/students/:id</code>), <code>HttpClient</code> CRUD, loading indicators, and error handling.
+    </p>
+    <div class="d27-btn-row" style="margin-top: 1.15rem;">
+      <a routerLink="/students" class="d27-btn d27-btn--primary" style="text-decoration: none;" data-testid="home-view-students">
+        View Students
+      </a>
+      <a routerLink="/add-student" class="d27-btn d27-btn--accent" style="text-decoration: none;" data-testid="home-add-student">
+        + Add Student
+      </a>
+      <a routerLink="/learning" class="d27-btn d27-btn--outline" style="text-decoration: none;" data-testid="home-learning">
+        Learning Archive (Days 26–30)
+      </a>
+    </div>
+  </div>
+
+  <div class="d27-grid-2">
+    <article class="d27-card" data-testid="backend-status-card">
+      <div class="d27-section-head">
+        <div>
+          <p class="d27-eyebrow">Live Backend Connectivity Check</p>
+          <h3 class="d27-title" style="font-size: 1.15rem;">Spring Boot &amp; MySQL Status</h3>
+        </div>
+        @if (connectivity() === 'checking') {
+          <span class="d27-badge d29-phase--changes" data-testid="home-status-badge">Checking…</span>
+        } @else if (connectivity() === 'connected') {
+          <span class="d27-badge status-active" data-testid="home-status-badge">Connected</span>
+        } @else {
+          <span class="d27-badge status-inactive" data-testid="home-status-badge">Disconnected</span>
+        }
+      </div>
+
+      @if (connectivity() === 'connected') {
+        <p class="d27-note" data-testid="home-connected-info">
+          Successfully queried <code>GET /api/students</code> via proxy to
+          <code>http://localhost:8000/students</code>. Live MySQL records found:
+          <strong>{{ studentCount() }}</strong>.
+        </p>
+      } @else if (connectivity() === 'offline') {
+        <div class="d30-alert d30-alert--error" style="margin-top: 0.75rem;" data-testid="home-offline-error">
+          <span>{{ errorMessage() }}</span>
+          <button type="button" class="d27-btn d27-btn--outline d30-btn-sm" (click)="checkBackend()">
+            Retry
+          </button>
+        </div>
+      } @else {
+        <p class="d27-sub" style="margin-top: 0.65rem;">Contacting Spring Boot backend…</p>
+      }
+    </article>
+
+    <article class="d27-card">
+      <p class="d27-eyebrow">Full-Stack Request Flow</p>
+      <h3 class="d27-title" style="font-size: 1.15rem;">End-to-End Architecture</h3>
+      <div class="d29-timeline" style="margin-top: 0.85rem;">
+        <span class="d29-step">Angular Router</span>
+        <span class="d29-arrow">→</span>
+        <span class="d29-step">HttpClient</span>
+        <span class="d29-arrow">→</span>
+        <span class="d29-step d29-step--init">Spring Boot</span>
+        <span class="d29-arrow">→</span>
+        <span class="d29-step d29-step--check">Spring Data JPA</span>
+        <span class="d29-arrow">→</span>
+        <span class="d29-step">MySQL</span>
+      </div>
+      <p class="d27-sub" style="margin-top: 0.75rem;">
+        Unlike Day 30's in-memory signal array, every create, edit, and delete persists inside
+        MySQL <code>studentdb.students</code> and survives browser reloads.
+      </p>
+    </article>
+  </div>
+</section>

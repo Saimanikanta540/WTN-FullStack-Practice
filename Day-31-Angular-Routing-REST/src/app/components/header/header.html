@@ -1,0 +1,67 @@
+<header class="site-header" data-testid="header-component">
+  <div class="page-container header-inner d31-header-inner">
+    <a routerLink="/home" class="brand-group" style="text-decoration: none;" (click)="closeMenu()">
+      <img
+        src="edumanage-mark.svg"
+        alt="EduManage Angular Logo"
+        class="brand-logo"
+        width="44"
+        height="44"
+      />
+      <div class="brand-text">
+        <h1 class="brand-title">EduManage Angular</h1>
+        <p class="brand-subtitle">Day 31 — Routing &amp; Spring Boot REST API</p>
+      </div>
+    </a>
+
+    <button
+      type="button"
+      class="d31-menu-toggle"
+      [attr.aria-expanded]="mobileMenuOpen()"
+      aria-label="Toggle navigation menu"
+      (click)="toggleMenu()"
+      data-testid="btn-mobile-nav">
+      {{ mobileMenuOpen() ? 'Close' : 'Menu' }}
+    </button>
+
+    <nav
+      class="d31-nav"
+      [class.d31-nav--open]="mobileMenuOpen()"
+      aria-label="Primary navigation"
+      data-testid="primary-nav">
+      <a
+        routerLink="/home"
+        routerLinkActive="d31-nav-link--active"
+        class="d31-nav-link"
+        (click)="closeMenu()"
+        data-testid="nav-home">
+        Home
+      </a>
+      <a
+        routerLink="/students"
+        routerLinkActive="d31-nav-link--active"
+        [routerLinkActiveOptions]="{ exact: false }"
+        class="d31-nav-link"
+        (click)="closeMenu()"
+        data-testid="nav-students">
+        Students
+      </a>
+      <a
+        routerLink="/add-student"
+        routerLinkActive="d31-nav-link--active"
+        class="d31-nav-link"
+        (click)="closeMenu()"
+        data-testid="nav-add-student">
+        Add Student
+      </a>
+      <a
+        routerLink="/learning"
+        routerLinkActive="d31-nav-link--active"
+        class="d31-nav-link"
+        (click)="closeMenu()"
+        data-testid="nav-learning">
+        Learning
+      </a>
+    </nav>
+  </div>
+</header>

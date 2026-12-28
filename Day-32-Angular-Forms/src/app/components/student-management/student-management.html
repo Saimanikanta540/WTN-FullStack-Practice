@@ -1,0 +1,242 @@
+<section class="main-stack" aria-labelledby="students-heading" data-testid="student-management">
+  <div class="d27-card">
+    <div class="d27-section-head">
+      <div>
+        <p class="d27-eyebrow">MySQL-Backed Directory · GET /api/students</p>
+        <h2 id="students-heading" class="d27-title">Student Management Directory</h2>
+        <p class="d27-sub">
+          Live records loaded from Spring Boot (<code>Day-04-Exception-Handling</code>) and MySQL
+          <code>studentdb.students</code>.
+        </p>
+      </div>
+      <div class="d30-toolbar-actions">
+        <a
+          routerLink="/add-student"
+          class="d27-btn d27-btn--primary"
+          style="text-decoration: none;"
+          data-testid="btn-add-student-route">
+          + Add Student
+        </a>
+        <button
+          type="button"
+          class="d27-btn d27-btn--outline"
+          [disabled]="loading()"
+          (click)="loadStudents()"
+          data-testid="btn-refresh-students">
+          {{ loading() ? 'Refreshing…' : 'Refresh Students' }}
+        </button>
+      </div>
+    </div>
+
+    @if (successMessage()) {
+      <div class="d30-alert d30-alert--success" role="status" style="margin-top: 0.85rem;" data-testid="mgmt-success">
+        <span>{{ successMessage() }}</span>
+        <button type="button" class="d27-btn d27-btn--outline d30-btn-sm" (click)="successMessage.set('')">
+          Dismiss
+        </button>
+      </div>
+    }
+
+    @if (errorMessage()) {
+      <div class="d30-alert d30-alert--error" role="alert" style="margin-top: 0.85rem;" data-testid="mgmt-error">
+        <span>{{ errorMessage() }}</span>
+        <button
+          type="button"
+          class="d27-btn d27-btn--outline d30-btn-sm"
+          (click)="loadStudents()"
+          data-testid="btn-retry-students">
+          Retry
+        </button>
+      </div>
+    }
+  </div>
+
+  <!-- Live Statistics -->
+  @if (!loading() && !errorMessage()) {
+    <app-student-summary
+      [totalStudents]="totalStudents()"
+      [departmentCount]="departmentCount()"
+      [averageMarks]="averageMarks()"
+      [passedStudents]="passedStudents()"
+      [failedStudents]="failedStudents()">
+    </app-student-summary>
+  }
+
+  <!-- Delete Confirmation -->
+  @if (pendingDelete(); as target) {
+    <div class="d30-confirm-panel" role="alertdialog" aria-labelledby="del-title" data-testid="delete-confirmation">
+      <h4 id="del-title">Confirm Delete Student #{{ target.studentId }}</h4>
+      <p style="margin: 0 0 0.85rem; font-size: 0.9rem;">
+        Send <code>DELETE /api/students/{{ target.studentId }}</code> to permanently remove
+        <strong>{{ target.studentName }}</strong> from MySQL?
+      </p>
+      <div class="d27-btn-row">
+        <button
+          type="button"
+          class="d27-btn d29-btn d29-btn--danger"
+          [disabled]="deleting()"
+          (click)="confirmDelete()"
+          data-testid="btn-confirm-delete">
+          {{ deleting() ? 'Deleting…' : 'Confirm Delete' }}
+        </button>
+        <button
+          type="button"
+          class="d27-btn d27-btn--outline"
+          [disabled]="deleting()"
+          (click)="cancelDelete()"
+          data-testid="btn-cancel-delete">
+          Cancel
+        </button>
+      </div>
+    </div>
+  }
+
+  <div class="d27-card" data-testid="student-table-card">
+    <div class="d27-filters" style="grid-template-columns: 2fr 1fr auto;">
+      <div class="d27-field">
+        <label for="st-search">Search (Name, ID, or Email)</label>
+        <input
+          id="st-search"
+          type="text"
+          class="d27-input"
+          placeholder="Search student name, ID, or email..."
+          [ngModel]="searchQuery()"
+          (ngModelChange)="searchQuery.set($event)"
+          data-testid="input-student-search" />
+      </div>
+      <div class="d27-field">
+        <label for="st-dept">Department</label>
+        <select
+          id="st-dept"
+          class="d27-input"
+          [ngModel]="departmentFilter()"
+          (ngModelChange)="departmentFilter.set($event)"
+          data-testid="select-dept-filter">
+          <option value="ALL">All Departments</option>
+          @for (dept of departmentOptions(); track dept) {
+            <option [value]="dept">{{ dept }}</option>
+          }
+        </select>
+      </div>
+      <button
+        type="button"
+        class="d27-btn d27-btn--outline"
+        (click)="resetFilters()"
+        data-testid="btn-reset-filters">
+        Reset Filters
+      </button>
+    </div>
+
+    <div style="margin-top: 1rem;">
+      @if (loading()) {
+        <div class="d31-loading-box" role="status" data-testid="students-loading">
+          <span class="d31-spinner" aria-hidden="true"></span>
+          <span>Loading students from Spring Boot / MySQL…</span>
+        </div>
+      } @else if (errorMessage() && students().length === 0) {
+        <div class="d27-empty" data-testid="students-error-empty">
+          <strong>Unable to load students</strong>
+          Check that Spring Boot is running on port <code>8000</code> and click <em>Retry</em>.
+        </div>
+      } @else if (students().length === 0) {
+        <div class="d27-empty" data-testid="db-empty-state">
+          <strong>No student records exist in MySQL yet</strong>
+          Click <em>+ Add Student</em> to create the first persistent record.
+        </div>
+      } @else if (filteredStudents().length === 0) {
+        <div class="d27-empty" data-testid="filter-empty-state">
+          <strong>No students match your current search or department filter</strong>
+          Adjust your filters or click <em>Reset Filters</em>.
+        </div>
+      } @else {
+        <div class="d27-meta-row" style="margin-top: 0; padding-top: 0; border-top: 0; margin-bottom: 0.65rem;">
+          <span>
+            Showing <strong data-testid="visible-count">{{ filteredStudents().length }}</strong>
+            of <strong data-testid="total-count">{{ students().length }}</strong> records
+          </span>
+          <span class="d29-mono">Average: {{ averageMarks() }}</span>
+        </div>
+
+        <div class="d27-table-wrap">
+          <table class="d27-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Student Name</th>
+                <th>Department</th>
+                <th>Email</th>
+                <th>Marks</th>
+                <th>Grade</th>
+                <th>Result</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (s of filteredStudents(); track s.studentId) {
+                <tr [attr.data-testid]="'student-row-' + s.studentId">
+                  <td class="d29-mono"><strong>{{ s.studentId }}</strong></td>
+                  <td>
+                    <a
+                      [routerLink]="['/students', s.studentId]"
+                      style="color: var(--color-primary); font-weight: 700; text-decoration: none;">
+                      {{ s.studentName }}
+                    </a>
+                  </td>
+                  <td>
+                    <span class="d27-badge dept-cse">{{ getDepartmentLabel(s) }}</span>
+                  </td>
+                  <td style="color: var(--color-text-secondary);">{{ s.email }}</td>
+                  <td style="min-width: 96px;">
+                    <strong>{{ s.marks }}</strong>
+                    <div class="d27-progress-track">
+                      <div
+                        class="d27-progress-fill"
+                        [ngStyle]="{
+                          width: s.marks + '%',
+                          'background-color': getBarColor(s.marks)
+                        }">
+                      </div>
+                    </div>
+                  </td>
+                  <td><strong>{{ getGrade(s.marks) }}</strong></td>
+                  <td>
+                    <span
+                      class="d27-badge"
+                      [ngClass]="getPassStatus(s.marks) === 'PASS' ? 'perf-pass' : 'perf-fail'">
+                      {{ getPassStatus(s.marks) }}
+                    </span>
+                  </td>
+                  <td>
+                    <div class="d30-table-actions">
+                      <a
+                        [routerLink]="['/students', s.studentId]"
+                        class="d27-btn d27-btn--outline d30-btn-sm"
+                        style="text-decoration: none;"
+                        [attr.data-testid]="'btn-view-' + s.studentId">
+                        View
+                      </a>
+                      <a
+                        [routerLink]="['/students', s.studentId, 'edit']"
+                        class="d27-btn d27-btn--accent d30-btn-sm"
+                        style="text-decoration: none;"
+                        [attr.data-testid]="'btn-edit-' + s.studentId">
+                        Edit
+                      </a>
+                      <button
+                        type="button"
+                        class="d27-btn d29-btn d29-btn--danger d30-btn-sm"
+                        (click)="requestDelete(s)"
+                        [attr.data-testid]="'btn-delete-' + s.studentId">
+                        Delete
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+  </div>
+</section>

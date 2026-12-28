@@ -1,0 +1,116 @@
+> Building...
+√ Building...
+Initial chunk files                                                  | Names                                                             |  Raw size
+chunk-7UU2AQ7X.js                                                    | -                                                                 | 102.89 kB | 
+chunk-FW4OSB3H.js                                                    | -                                                                 |  78.67 kB | 
+chunk-ODWO5PCH.js                                                    | -                                                                 |  57.90 kB | 
+chunk-QVGTOR5N.js                                                    | -                                                                 |  48.14 kB | 
+chunk-FZP4BXYK.js                                                    | -                                                                 |  29.77 kB | 
+chunk-LVYRTJXJ.js                                                    | -                                                                 |  23.57 kB | 
+styles.css                                                           | styles                                                            |  22.05 kB | 
+chunk-57JLVHPB.js                                                    | -                                                                 |  19.56 kB | 
+chunk-TQ323BGA.js                                                    | -                                                                 |  17.52 kB | 
+chunk-L4RCLCCM.js                                                    | -                                                                 |  17.05 kB | 
+chunk-PQQ3RCZN.js                                                    | -                                                                 |  16.53 kB | 
+chunk-NXBTMMNC.js                                                    | -                                                                 |  12.73 kB | 
+chunk-OAIB35ST.js                                                    | -                                                                 |  10.47 kB | 
+chunk-JMGT252E.js                                                    | -                                                                 |   9.72 kB | 
+spec-app-components-lifecycle-demo-lifecycle-demo.js                 | spec-app-components-lifecycle-demo-lifecycle-demo                 |   9.70 kB | 
+chunk-2FMGICRJ.js                                                    | -                                                                 |   9.32 kB | 
+chunk-CPCWZYJG.js                                                    | -                                                                 |   8.84 kB | 
+chunk-R7I3QIDD.js                                                    | -                                                                 |   6.43 kB | 
+spec-app-app.js                                                      | spec-app-app                                                      |   5.90 kB | 
+spec-app-services-student.js                                         | spec-app-services-student                                         |   5.25 kB | 
+chunk-BPGOIWI2.js                                                    | -                                                                 |   4.87 kB | 
+chunk-RSTWSNOR.js                                                    | -                                                                 |   4.75 kB | 
+spec-app-components-student-management-student-management.js         | spec-app-components-student-management-student-management         |   4.66 kB | 
+spec-app-components-lifecycle-dashboard-lifecycle-dashboard.js       | spec-app-components-lifecycle-dashboard-lifecycle-dashboard       |   4.62 kB | 
+chunk-A2SJKEJR.js                                                    | -                                                                 |   4.46 kB | 
+spec-app-components-parent-parent.js                                 | spec-app-components-parent-parent                                 |   4.36 kB | 
+chunk-3FU574VM.js                                                    | -                                                                 |   3.48 kB | 
+spec-app-components-student-list-student-list.js                     | spec-app-components-student-list-student-list                     |   3.24 kB | 
+spec-app-components-student-details-student-details.js               | spec-app-components-student-details-student-details               |   3.22 kB | 
+spec-app-components-lifecycle-student-list-lifecycle-student-list.js | spec-app-components-lifecycle-student-list-lifecycle-student-list |   2.65 kB | 
+spec-app-components-student-registration-student-registration.js     | spec-app-components-student-registration-student-registration     |   2.60 kB | 
+spec-app-components-directives-demo-directives-demo.js               | spec-app-components-directives-demo-directives-demo               |   2.40 kB | 
+spec-app-components-student-edit-student-edit.js                     | spec-app-components-student-edit-student-edit                     |   2.08 kB | 
+spec-app-components-child-child.js                                   | spec-app-components-child-child                                   |   2.06 kB | 
+spec-app-components-student-card-student-card.js                     | spec-app-components-student-card-student-card                     |   1.89 kB | 
+spec-app-components-pipes-demo-pipes-demo.js                         | spec-app-components-pipes-demo-pipes-demo                         |   1.87 kB | 
+spec-app-components-home-home.js                                     | spec-app-components-home-home                                     |   1.73 kB | 
+spec-app-components-header-header.js                                 | spec-app-components-header-header                                 |   1.54 kB | 
+spec-app-components-student-editor-student-editor.js                 | spec-app-components-student-editor-student-editor                 |   1.47 kB | 
+spec-app-components-not-found-not-found.js                           | spec-app-components-not-found-not-found                           |   1.42 kB | 
+spec-app-components-student-summary-student-summary.js               | spec-app-components-student-summary-student-summary               |   1.40 kB | 
+spec-app-components-di-demo-di-demo.js                               | spec-app-components-di-demo-di-demo                               |   1.22 kB | 
+init-testbed.js                                                      | init-testbed                                                      |   1.21 kB | 
+spec-app-components-student-student.js                               | spec-app-components-student-student                               |   1.19 kB | 
+chunk-MXSYPQ6V.js                                                    | -                                                                 |   1.14 kB | 
+spec-app-components-learning-learning.js                             | spec-app-components-learning-learning                             |   1.14 kB | 
+vitest-mock-patch.js                                                 | vitest-mock-patch                                                 | 974 bytes | 
+chunk-KUOYTZR5.js                                                    | -                                                                 | 892 bytes | 
+spec-app-components-footer-footer.js                                 | spec-app-components-footer-footer                                 | 536 bytes | 
+
+                                                                     | Initial total                                                     | 581.08 kB
+
+Application bundle generation complete. [13.102 seconds] - 2026-12-28T20:00:48.157Z
+
+
+ RUN  v4.1.12 D:/WTN-FullStack-Practice/Day-31-Angular-Routing-REST
+
+ ✓  student-angular-app  src/app/services/student.spec.ts (7 tests) 247ms
+ ✓  student-angular-app  src/app/components/lifecycle-demo/lifecycle-demo.spec.ts (4 tests) 720ms
+     ✓ executes initial hooks in the documented Angular order with content projection and ViewChild  478ms
+stdout | src/app/components/lifecycle-student-list/lifecycle-student-list.spec.ts > LifecycleStudentList > creates independent copies of student records so mutations do not affect SAMPLE_STUDENTS
+[LifecycleStudentList #1] ngOnInit — Student records loaded: 5 (active: 4, avg: 86.40)
+[LifecycleStudentList #1] ngOnDestroy — Student list instance #1 destroyed (5 records released)
+[LifecycleStudentList #1] ngOnInit — Student records loaded: 5 (active: 4, avg: 86.40)
+[LifecycleStudentList #1] ngOnDestroy — Student list instance #1 destroyed (5 records released)
+
+ ✓  student-angular-app  src/app/components/lifecycle-student-list/lifecycle-student-list.spec.ts (2 tests) 283ms
+ ✓  student-angular-app  src/app/components/student-list/student-list.spec.ts (3 tests) 969ms
+     ✓ displays accurate summary totals and all 5 students initially  553ms
+ ✓  student-angular-app  src/app/components/child/child.spec.ts (2 tests) 85ms
+ ✓  student-angular-app  src/app/components/student-details/student-details.spec.ts (3 tests) 833ms
+     ✓ handles invalid ID without sending an HTTP request  349ms
+     ✓ switches reactively between different student IDs  390ms
+ ✓  student-angular-app  src/app/components/student-management/student-management.spec.ts (2 tests) 1078ms
+     ✓ shows loading state, renders fetched students, computes stats, filters, and handles delete confirmation  974ms
+ ✓  student-angular-app  src/app/components/directives-demo/directives-demo.spec.ts (3 tests) 705ms
+ ✓  student-angular-app  src/app/components/student-card/student-card.spec.ts (2 tests) 140ms
+ ✓  student-angular-app  src/app/components/lifecycle-dashboard/lifecycle-dashboard.spec.ts (3 tests) 1811ms
+     ✓ mounts, destroys, recreates LifecycleDemo and updates immutable inputs via DOM actions  1157ms
+     ✓ recreates LifecycleStudentList via DOM buttons and increments ngOnInit execution count  629ms
+ ✓  student-angular-app  src/app/components/student-summary/student-summary.spec.ts (1 test) 52ms
+ ✓  student-angular-app  src/app/components/student-registration/student-registration.spec.ts (1 test) 254ms
+ ✓  student-angular-app  src/app/components/pipes-demo/pipes-demo.spec.ts (2 tests) 288ms
+ ✓  student-angular-app  src/app/components/student-editor/student-editor.spec.ts (1 test) 292ms
+ ✓  student-angular-app  src/app/components/parent/parent.spec.ts (5 tests) 2290ms
+     ✓ renders 5 cards and accurate initial summary totals  730ms
+     ✓ updates details panel, selection counter, and history on StudentCard selection  448ms
+     ✓ updates only the targeted student immutably on status change request and refreshes active count  352ms
+     ✓ toggles academic details across all cards, clears selection, and clears history  341ms
+     ✓ filters cards by department, name/ID search, status, and resets cleanly  410ms
+ ✓  student-angular-app  src/app/components/header/header.spec.ts (1 test) 203ms
+ ✓  student-angular-app  src/app/components/di-demo/di-demo.spec.ts (1 test) 589ms
+     ✓ shares the isolated DemoStudentService instance without touching the REST StudentService  589ms
+ ✓  student-angular-app  src/app/components/student/student.spec.ts (1 test) 685ms
+     ✓ consumes DemoStudentService via constructor DI and updates in-memory state  684ms
+ ✓  student-angular-app  src/app/components/footer/footer.spec.ts (1 test) 44ms
+ ✓  student-angular-app  src/app/components/student-edit/student-edit.spec.ts (1 test) 538ms
+     ✓ loads student & departments, updates via PUT, and navigates cleanly  537ms
+ ✓  student-angular-app  src/app/components/home/home.spec.ts (1 test) 528ms
+     ✓ shows Connected only after a genuine GET /api/students succeeds  527ms
+ ✓  student-angular-app  src/app/components/not-found/not-found.spec.ts (1 test) 55ms
+ ✓  student-angular-app  src/app/app.spec.ts (3 tests) 2836ms
+     ✓ renders Header, RouterOutlet, and Footer shell  507ms
+     ✓ redirects root path to /home and verifies live connectivity  375ms
+     ✓ navigates to /students, /add-student, /students/:id, /students/:id/edit, /learning, and wildcard 404  1947ms
+ ✓  student-angular-app  src/app/components/learning/learning.spec.ts (1 test) 947ms
+     ✓ renders isolated learning archive demos with lifecycle dashboard closed initially  947ms
+
+ Test Files  24 passed (24)
+      Tests  52 passed (52)
+   Start at  01:30:49
+   Duration  11.51s (transform 5.29s, setup 11.74s, import 13.23s, tests 16.47s, environment 100.77s)
+

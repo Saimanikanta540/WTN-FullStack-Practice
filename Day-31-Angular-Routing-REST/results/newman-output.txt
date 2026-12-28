@@ -1,0 +1,72 @@
+node.exe : (node:18308) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+At C:\Users\saipa\AppData\Roaming\npm\npx.ps1:24 char:5
++     & "node$exe"  "$basedir/node_modules/npm/bin/npx-cli.js" $args
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:18308) [D...ts.F_OK instead:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+Day-31-Angular-Routing-REST
+
+□ Students CRUD
+└ GET All Students
+  GET http://localhost:8000/students [200 OK, 2.89kB, 186ms]
+  √  Status is 200 OK
+  √  Response is an array of students
+
+└ GET Departments
+  GET http://localhost:8000/departments [200 OK, 365B, 66ms]
+  √  Status is 200 OK
+  √  Departments array returned
+
+└ POST Create Student
+  POST http://localhost:8000/students [201 Created, 377B, 38ms]
+  √  Status is 201 Created
+  √  Captures generated studentId
+
+└ GET Student by ID
+  GET http://localhost:8000/students/46 [200 OK, 372B, 18ms]
+  √  Status is 200 OK
+  √  Matches created student ID
+
+└ PUT Update Student
+  PUT http://localhost:8000/students/46 [200 OK, 372B, 37ms]
+  √  Status is 200 OK
+  √  Marks and name updated
+
+└ DELETE Student
+  DELETE http://localhost:8000/students/46 [204 No Content, 112B, 28ms]
+  √  Status is 204 No Content
+
+□ Validation & Error Handling
+└ GET Missing Student
+  GET http://localhost:8000/students/999999 [404 Not Found, 321B, 34ms]
+  √  Status is 404 Not Found
+  √  Returns structured error message
+
+└ POST Invalid Student
+  POST http://localhost:8000/students [400 Bad Request, 405B, 20ms]
+  √  Status is 400 Bad Request
+  √  Includes fieldErrors validation map
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                 8 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                 8 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 0 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                15 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 1292ms                                      │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 3.97kB (approx)                            │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 53ms [min: 18ms, max: 186ms, s.d.: 52ms] │
+└─────────────────────────────────────────────────────────────────┘

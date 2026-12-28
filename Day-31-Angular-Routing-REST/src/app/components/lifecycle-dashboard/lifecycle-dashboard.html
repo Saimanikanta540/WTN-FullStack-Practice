@@ -1,0 +1,538 @@
+<section class="d27-section" aria-labelledby="lifecycle-heading" data-testid="lifecycle-dashboard">
+  <!-- Summary Metrics -->
+  <div class="d27-summary-grid" data-testid="lifecycle-summary-grid">
+    <div class="d27-stat">
+      <div class="d27-stat-label">Active Instance</div>
+      <p class="d27-stat-val" data-testid="summary-instance-status">
+        {{ demoMounted ? '#' + demoInstanceId : 'None' }}
+      </p>
+      <p class="d27-stat-hint">{{ demoMounted ? 'Mounted via &#64;if' : 'Destroyed (cleaned up)' }}</p>
+    </div>
+    <div class="d27-stat">
+      <div class="d27-stat-label">Recorded Events</div>
+      <p class="d27-stat-val" data-testid="summary-total-events">{{ snapshot().totalRecorded }}</p>
+      <p class="d27-stat-hint">Bounded window: latest {{ recorder.maxEntries }}</p>
+    </div>
+    <div class="d27-stat">
+      <div class="d27-stat-label">Input Changes</div>
+      <p class="d27-stat-val" data-testid="summary-input-changes">{{ snapshot().inputChanges.length }}</p>
+      <p class="d27-stat-hint">Genuine SimpleChanges entries</p>
+    </div>
+    <div class="d27-stat">
+      <div class="d27-stat-label">Destroyed Emissions</div>
+      <p class="d27-stat-val" data-testid="summary-post-destroy-emissions">{{ snapshot().totalEmissionsAfterDestroy }}</p>
+      <p class="d27-stat-hint">{{ destroyedCount }} instance(s) cleaned up</p>
+    </div>
+  </div>
+
+  <!-- Lifecycle Controls & Mounted Demo -->
+  <div class="d27-card" data-testid="lifecycle-controls-card">
+    <div class="d27-section-head">
+      <div>
+        <p class="d27-eyebrow">Interactive Parent Controller · Exercises 1, 3, 4 &amp; 5</p>
+        <h2 id="lifecycle-heading" class="d27-title">Angular Lifecycle Dashboard</h2>
+        <p class="d27-sub">
+          Control mounting, destruction, recreation, and immutable <code>&#64;Input</code> updates to
+          observe real Angular lifecycle hooks execute.
+        </p>
+      </div>
+      <div class="d27-btn-row">
+        <button
+          type="button"
+          class="d27-btn d29-btn d29-btn--success"
+          [disabled]="demoMounted"
+          (click)="mountDemo()"
+          data-testid="btn-mount-demo">
+          Mount Component
+        </button>
+        <button
+          type="button"
+          class="d27-btn d29-btn d29-btn--danger"
+          [disabled]="!demoMounted"
+          (click)="destroyDemo()"
+          data-testid="btn-destroy-demo">
+          Destroy Component
+        </button>
+        <button
+          type="button"
+          class="d27-btn d27-btn--accent"
+          (click)="recreateDemo()"
+          data-testid="btn-recreate-demo">
+          Recreate Component
+        </button>
+      </div>
+    </div>
+
+    <div class="d29-controls-grid" style="margin-top: 1rem;">
+      <div class="d27-field">
+        <label for="lc-student-select">Select Student (new reference)</label>
+        <select
+          id="lc-student-select"
+          class="d27-input"
+          [ngModel]="selectedStudentId"
+          (ngModelChange)="onSelectStudent($event)"
+          data-testid="select-student">
+          @for (s of students; track s.studentId) {
+            <option [ngValue]="s.studentId">
+              {{ s.studentId }} — {{ s.studentName }} ({{ s.department }})
+            </option>
+          }
+        </select>
+      </div>
+
+      <div class="d27-field">
+        <label for="lc-title-input">Component Title ([title])</label>
+        <div style="display: flex; gap: 0.4rem;">
+          <input
+            id="lc-title-input"
+            type="text"
+            class="d27-input"
+            [(ngModel)]="draftTitle"
+            placeholder="Enter title"
+            data-testid="input-title" />
+          <button
+            type="button"
+            class="d27-btn d27-btn--primary"
+            (click)="applyTitle()"
+            data-testid="btn-apply-title">
+            Apply
+          </button>
+        </div>
+      </div>
+
+      <div class="d27-field">
+        <label for="lc-marks-input">Marks (0–100, immutable update)</label>
+        <div style="display: flex; gap: 0.4rem;">
+          <input
+            id="lc-marks-input"
+            type="number"
+            min="0"
+            max="100"
+            class="d27-input"
+            [(ngModel)]="draftMarks"
+            data-testid="input-marks" />
+          <button
+            type="button"
+            class="d27-btn d27-btn--primary"
+            (click)="applyMarks()"
+            data-testid="btn-apply-marks">
+            Update
+          </button>
+        </div>
+        @if (marksError) {
+          <span style="color: #b91c1c; font-size: 0.78rem;" role="alert">{{ marksError }}</span>
+        }
+      </div>
+
+      <div class="d27-field">
+        <label>Input Toggles</label>
+        <div class="d27-btn-row">
+          <button
+            type="button"
+            class="d27-btn d27-btn--outline"
+            (click)="toggleAcademicDetails()"
+            data-testid="btn-toggle-academic">
+            {{ showAcademicDetails ? 'Hide Academic' : 'Show Academic' }}
+          </button>
+          <button
+            type="button"
+            class="d27-btn d27-btn--outline"
+            (click)="toggleStudentActive()"
+            data-testid="btn-toggle-active">
+            Toggle Active
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <p class="d27-note" data-testid="dashboard-action-note">{{ lastActionNote }}</p>
+
+    <div style="margin-top: 1.15rem;">
+      @if (demoMounted) {
+        <app-lifecycle-demo
+          [student]="selectedStudent"
+          [title]="demoTitle"
+          [showAcademicDetails]="showAcademicDetails"
+          [instanceId]="demoInstanceId"
+          [recorder]="recorder">
+          <p #projectedNote style="margin: 0.25rem 0 0;" data-testid="projected-content-note">
+            Student information projected from <strong>LifecycleDashboard</strong> into
+            <code>&lt;ng-content&gt;</code> for
+            <strong>#{{ selectedStudent.studentId }} {{ selectedStudent.studentName }}</strong>.
+          </p>
+        </app-lifecycle-demo>
+      } @else {
+        <div class="d29-destroyed-card" data-testid="demo-destroyed-placeholder">
+          <strong>LifecycleDemo Instance #{{ demoInstanceId }} Destroyed</strong>
+          <p style="margin: 0.2rem 0 0; font-size: 0.9rem;">
+            Removed from the DOM using <code>&#64;if</code>. <code>ngOnDestroy()</code> unsubscribed
+            the RxJS <code>interval(1000)</code> stream so no background timer emissions continue.
+          </p>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Initial Execution Sequence -->
+  <div class="d27-card" data-testid="initial-sequence-card">
+    <p class="d27-eyebrow">Observed Lifecycle Execution Order</p>
+    <h3 class="d27-title" style="font-size: 1.15rem;">Typical vs. Observed Initial Sequence</h3>
+    <p class="d27-sub">
+      The <code>constructor</code> runs first as a plain TypeScript class constructor (not an
+      Angular lifecycle hook). Angular then executes the hooks below in sequence for instance
+      <strong class="d29-mono">
+        {{ snapshot().initialSequenceInstanceId ? '#' + snapshot().initialSequenceInstanceId : '—' }}
+      </strong>.
+    </p>
+    <div class="d29-timeline" data-testid="observed-sequence-timeline">
+      <span class="d29-step d29-step--ctor">constructor (JS)</span>
+      @for (hook of snapshot().initialSequence; track $index) {
+        <span class="d29-arrow" aria-hidden="true">→</span>
+        <span
+          class="d29-step"
+          [ngClass]="{
+            'd29-step--init': hook === 'ngOnInit' || hook === 'ngAfterContentInit' || hook === 'ngAfterViewInit',
+            'd29-step--check': hook === 'ngDoCheck' || hook === 'ngAfterContentChecked' || hook === 'ngAfterViewChecked',
+            'd29-step--destroy': hook === 'ngOnDestroy'
+          }">
+          {{ hook }}()
+        </span>
+      } @empty {
+        <span class="d27-sub" style="margin: 0 0 0 0.4rem;">No sequence recorded yet (mount or refresh).</span>
+      }
+    </div>
+  </div>
+
+  <!-- All 8 Lifecycle Hooks Overview Table -->
+  <div class="d27-card" data-testid="hooks-overview-card">
+    <p class="d27-eyebrow">Exercise 1 · Complete Reference &amp; Live Counts</p>
+    <h3 class="d27-title" style="font-size: 1.15rem;">All Eight Angular Lifecycle Hooks</h3>
+    <p class="d27-sub">
+      Counts reflect genuine hook invocations captured by the non-reactive recorder across
+      <code>LifecycleDemo</code> and <code>LifecycleStudentList</code>.
+    </p>
+    <div class="d27-table-wrap" style="margin-top: 0.85rem;">
+      <table class="d27-table">
+        <thead>
+          <tr>
+            <th>Hook Name</th>
+            <th>Phase</th>
+            <th>Frequency</th>
+            <th>Purpose</th>
+            <th>Observed Count</th>
+            <th>Latest Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of snapshot().hookSummaries; track item.hook) {
+            <tr [attr.data-testid]="'hook-row-' + item.hook">
+              <td class="d29-mono"><strong>{{ item.hook }}()</strong></td>
+              <td>
+                <span class="d29-phase-badge" [ngClass]="getPhaseClass(item.phase)">
+                  {{ item.phase }}
+                </span>
+              </td>
+              <td>{{ item.frequency }}</td>
+              <td style="color: var(--color-text-secondary);">{{ item.purpose }}</td>
+              <td class="d29-mono" [attr.data-testid]="'hook-count-' + item.hook">
+                <strong>{{ item.count }}</strong>
+              </td>
+              <td class="d29-mono">{{ item.lastTimestamp }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Exercise 2: ngOnInit Student Records -->
+  <div class="d27-card" data-testid="student-init-card">
+    <div class="d27-section-head">
+      <div>
+        <p class="d27-eyebrow">Exercise 2 · Data Initialization</p>
+        <h3 class="d27-title" style="font-size: 1.15rem;">Student Records Loaded via ngOnInit()</h3>
+        <p class="d27-sub">
+          <code>LifecycleStudentList</code> copies the five fictional records inside
+          <code>ngOnInit()</code>. Total <code>ngOnInit()</code> runs observed:
+          <strong class="d29-mono" data-testid="list-init-runs">{{ snapshot().studentListInitCount }}</strong>
+          (latest: <span class="d29-mono">{{ snapshot().studentListLastInitAt ?? '—' }}</span>).
+        </p>
+      </div>
+      <div class="d27-btn-row">
+        <button
+          type="button"
+          class="d27-btn d29-btn d29-btn--success"
+          [disabled]="listMounted"
+          (click)="mountStudentList()"
+          data-testid="btn-create-list">
+          Create Student List
+        </button>
+        <button
+          type="button"
+          class="d27-btn d29-btn d29-btn--danger"
+          [disabled]="!listMounted"
+          (click)="destroyStudentList()"
+          data-testid="btn-destroy-list">
+          Destroy Student List
+        </button>
+        <button
+          type="button"
+          class="d27-btn d27-btn--accent"
+          (click)="recreateStudentList()"
+          data-testid="btn-recreate-list">
+          Recreate Student List
+        </button>
+      </div>
+    </div>
+
+    <div style="margin-top: 1rem;">
+      @if (listMounted) {
+        <app-lifecycle-student-list
+          [instanceId]="listInstanceId"
+          [recorder]="recorder">
+        </app-lifecycle-student-list>
+      } @else {
+        <div class="d29-destroyed-card" data-testid="list-destroyed-placeholder">
+          <strong>LifecycleStudentList Instance #{{ listInstanceId }} Destroyed</strong>
+          <p style="margin: 0.2rem 0 0; font-size: 0.88rem;">
+            Click <em>Create Student List</em> or <em>Recreate Student List</em> to mount a fresh
+            instance and trigger <code>ngOnInit()</code> again.
+          </p>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Exercise 3: ngOnChanges Input Change History -->
+  <div class="d27-card" data-testid="input-changes-card">
+    <p class="d27-eyebrow">Exercise 3 · SimpleChanges Tracking</p>
+    <h3 class="d27-title" style="font-size: 1.15rem;">ngOnChanges() Input Change History</h3>
+    <p class="d27-sub">
+      Parent creates a new object reference (<code>&#123; ...student, marks &#125;</code>) instead
+      of mutating in place, so Angular detects the reference change and invokes
+      <code>ngOnChanges(changes: SimpleChanges)</code>.
+    </p>
+    <div class="d27-table-wrap" style="margin-top: 0.85rem;">
+      <table class="d27-table">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Instance</th>
+            <th>Property</th>
+            <th>Previous Value</th>
+            <th>Current Value</th>
+            <th>firstChange</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (change of snapshot().inputChanges; track change.id) {
+            <tr data-testid="input-change-row">
+              <td class="d29-mono">{{ change.timestamp }}</td>
+              <td class="d29-mono">#{{ change.instanceId }}</td>
+              <td class="d29-mono"><strong>{{ change.property }}</strong></td>
+              <td class="d29-mono" style="color: var(--color-text-secondary);">{{ change.previousValue }}</td>
+              <td class="d29-mono">{{ change.currentValue }}</td>
+              <td>
+                <span
+                  class="d27-badge"
+                  [ngClass]="change.firstChange ? 'd29-phase--changes' : 'd29-phase--init'">
+                  {{ change.firstChange ? 'true' : 'false' }}
+                </span>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="d27-empty">No input changes recorded.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Content Projection & ViewChild Inspection -->
+  <div class="d27-grid-2">
+    <div class="d27-card" data-testid="content-projection-card">
+      <p class="d27-eyebrow">Content Lifecycle · ngAfterContentInit / Checked</p>
+      <h3 class="d27-title" style="font-size: 1.1rem;">Content Projection (&#64;ContentChild)</h3>
+      @if (snapshot().projectedContent; as pc) {
+        <dl class="d28-kv" style="margin-top: 0.8rem;">
+          <div>
+            <dt>Instance</dt>
+            <dd class="d29-mono">#{{ pc.instanceId }}</dd>
+          </div>
+          <div>
+            <dt>Ref Available</dt>
+            <dd>{{ pc.available ? 'Yes' : 'No' }}</dd>
+          </div>
+          <div>
+            <dt>Projected Element</dt>
+            <dd class="d29-mono">&lt;{{ pc.tagName }}&gt;</dd>
+          </div>
+          <div>
+            <dt>Captured At</dt>
+            <dd class="d29-mono">{{ pc.capturedAt }}</dd>
+          </div>
+        </dl>
+        <p class="d27-note">{{ pc.textPreview }}</p>
+      } @else {
+        <p class="d27-sub">Awaiting first projected content inspection.</p>
+      }
+    </div>
+
+    <div class="d27-card" data-testid="viewchild-card">
+      <p class="d27-eyebrow">View Lifecycle · ngAfterViewInit / Checked</p>
+      <h3 class="d27-title" style="font-size: 1.1rem;">Component View (&#64;ViewChild)</h3>
+      @if (snapshot().viewChildInfo; as vc) {
+        <dl class="d28-kv" style="margin-top: 0.8rem;">
+          <div>
+            <dt>Instance</dt>
+            <dd class="d29-mono">#{{ vc.instanceId }}</dd>
+          </div>
+          <div>
+            <dt>Ref Available</dt>
+            <dd>{{ vc.available ? 'Yes' : 'No' }}</dd>
+          </div>
+          <div>
+            <dt>Element &amp; Size</dt>
+            <dd class="d29-mono">&lt;{{ vc.tagName }}&gt; {{ vc.width }} × {{ vc.height }} px</dd>
+          </div>
+          <div>
+            <dt>Captured At</dt>
+            <dd class="d29-mono">{{ vc.capturedAt }}</dd>
+          </div>
+        </dl>
+        <p class="d27-note">{{ vc.textPreview }}</p>
+      } @else {
+        <p class="d27-sub">Awaiting first ViewChild DOM measurement.</p>
+      }
+    </div>
+  </div>
+
+  <!-- Exercise 4: Resource Cleanup Verification -->
+  <div class="d27-card" data-testid="timer-cleanup-card">
+    <p class="d27-eyebrow">Exercise 4 · ngOnDestroy() Resource Cleanup</p>
+    <h3 class="d27-title" style="font-size: 1.15rem;">RxJS Subscription &amp; Timer Cleanup History</h3>
+    <p class="d27-sub">
+      Each mounted <code>LifecycleDemo</code> instance creates an RxJS <code>interval(1000)</code>
+      subscription in <code>ngOnInit()</code> and unsubscribes inside <code>ngOnDestroy()</code>.
+      Any emission recorded for a destroyed instance increments <em>Emissions After Destroy</em>.
+    </p>
+    <div class="d27-table-wrap" style="margin-top: 0.85rem;">
+      <table class="d27-table">
+        <thead>
+          <tr>
+            <th>Instance</th>
+            <th>Status</th>
+            <th>Started At</th>
+            <th>Stopped At</th>
+            <th>Elapsed (s)</th>
+            <th>Emissions After Destroy</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (rec of snapshot().timerRecords; track rec.instanceId) {
+            <tr [attr.data-testid]="'timer-row-' + rec.instanceId">
+              <td class="d29-mono"><strong>#{{ rec.instanceId }}</strong></td>
+              <td>
+                <span
+                  class="d27-badge"
+                  [ngClass]="rec.status === 'Running' ? 'status-active' : 'd29-phase--destroy'">
+                  {{ rec.status }}
+                </span>
+              </td>
+              <td class="d29-mono">{{ rec.startedAt }}</td>
+              <td class="d29-mono">{{ rec.stoppedAt ?? 'Active' }}</td>
+              <td class="d29-mono">{{ rec.elapsedSeconds }}s</td>
+              <td class="d29-mono">
+                <strong [style.color]="rec.emissionsAfterDestroy === 0 ? '#166534' : '#b91c1c'">
+                  {{ rec.emissionsAfterDestroy }}
+                </strong>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="d27-empty">No timer instances recorded yet.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Exercise 5: Lifecycle Event Monitor -->
+  <div class="d27-card" data-testid="event-monitor-card">
+    <div class="d27-section-head">
+      <div>
+        <p class="d27-eyebrow">Exercise 5 · Live Console &amp; Bounded Event Monitor</p>
+        <h3 class="d27-title" style="font-size: 1.15rem;">Chronological Lifecycle Event History</h3>
+        <p class="d27-sub">
+          Showing <strong>{{ filteredEvents.length }}</strong> of
+          <strong>{{ snapshot().events.length }}</strong> retained events
+          ({{ snapshot().totalRecorded }} total, {{ snapshot().droppedCount }} rotated out).
+          Snapshot: <span class="d29-mono">{{ snapshot().lastSnapshotAt }}</span>.
+        </p>
+      </div>
+      <div class="d27-btn-row">
+        <select
+          class="d27-input"
+          style="width: auto; min-width: 190px;"
+          aria-label="Filter logs by lifecycle hook"
+          [(ngModel)]="hookFilter"
+          data-testid="select-hook-filter">
+          <option value="ALL">All Lifecycle Hooks</option>
+          @for (hook of hookOptions; track hook) {
+            <option [value]="hook">{{ hook }}</option>
+          }
+        </select>
+        <button
+          type="button"
+          class="d27-btn d27-btn--outline"
+          (click)="refreshSnapshot()"
+          data-testid="btn-refresh-logs">
+          Refresh Snapshot
+        </button>
+        <button
+          type="button"
+          class="d27-btn d27-btn--outline"
+          (click)="togglePauseDisplay()"
+          data-testid="btn-pause-logs">
+          {{ displayPaused ? 'Resume Display' : 'Pause Display' }}
+        </button>
+        <button
+          type="button"
+          class="d27-btn d29-btn d29-btn--danger"
+          (click)="clearLogs()"
+          data-testid="btn-clear-logs">
+          Clear Logs
+        </button>
+      </div>
+    </div>
+
+    @if (displayPaused) {
+      <p class="d27-note" data-testid="logs-paused-banner">
+        Display updates are paused. <code>console.log()</code> and the bounded non-reactive
+        recorder continue capturing genuine lifecycle executions in the background.
+      </p>
+    }
+
+    <div class="d29-log-scroll" style="margin-top: 0.85rem;" data-testid="lifecycle-event-list">
+      @for (event of filteredEvents; track event.id) {
+        <div class="d29-log-row" data-testid="lifecycle-log-row">
+          <span class="d29-log-time">{{ event.timestamp }}</span>
+          <span class="d29-log-inst">#{{ event.instanceId }}</span>
+          <span class="d29-log-hook" [ngClass]="getHookLogClass(event.hook)">
+            {{ event.hook }}
+          </span>
+          <span class="d29-log-detail">
+            <strong>{{ event.componentName }}</strong> · {{ event.details }}
+          </span>
+        </div>
+      } @empty {
+        <div style="padding: 1.5rem; text-align: center; color: #94a3b8;">
+          No lifecycle events match the current filter.
+        </div>
+      }
+    </div>
+  </div>
+</section>

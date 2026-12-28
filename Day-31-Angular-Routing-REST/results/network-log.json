@@ -1,0 +1,182 @@
+[
+  {
+    "method": "GET",
+    "url": "http://localhost:4200/api/students",
+    "postData": null,
+    "time": "2026-12-28T20:04:26.170Z",
+    "status": 200,
+    "statusText": "OK",
+    "mimeType": "application/json"
+  },
+  {
+    "method": "GET",
+    "url": "http://localhost:4200/api/students",
+    "postData": null,
+    "time": "2026-12-28T20:04:27.076Z",
+    "status": 200,
+    "statusText": "OK",
+    "mimeType": "application/json"
+  },
+  {
+    "method": "GET",
+    "url": "http://localhost:4200/api/students/1",
+    "postData": null,
+    "time": "2026-12-28T20:04:28.259Z",
+    "status": 200,
+    "statusText": "OK",
+    "mimeType": "application/json"
+  },
+  {
+    "method": "GET",
+    "url": "http://localhost:4200/api/students/2",
+    "postData": null,
+    "time": "2026-12-28T20:04:29.182Z",
+    "status": 200,
+    "statusText": "OK",
+    "mimeType": "application/json"
+  },
+  {
+    "method": "GET",
+    "url": "http://localhost:4200/api/students/999999",
+    "postData": null,
+    "time": "2026-12-28T20:04:30.064Z",
+    "status": 404,
+    "statusText": "Not Found",
+    "mimeType": "application/json"
+  },
+  {
+    "method": "GET",
+    "url": "http://localhost:4200/api/departments",
+    "postData": null,
+    "time": "2026-12-28T20:04:31.310Z",
+    "status": 200,
+    "statusText": "OK",
+    "mimeType": "application/json"
+  },
+  {
+    "method": "POST",
+    "url": "http://localhost:4200/api/students",
+    "postData": "{\"studentName\":\"Duplicate Email Probe\",\"email\":\"saimanikanta@example.com\",\"marks\":70,\"department\":null}",
+    "time": "2026-12-28T20:04:32.010Z",
+    "status": 409,
+    "statusText": "Conflict",
+    "mimeType": "application/json"
+  },
+  {
+    "method": "POST",
+    "url": "http://localhost:4200/api/students",
+    "postData": "{\"studentName\":\"Kavya Day31 E2E\",\"email\":\"kavya.day31.e2e@example.test\",\"marks\":89.5,\"department\":{\"departmentId\":1}}",
+    "time": "2026-12-28T20:04:33.170Z",
+    "status": 201,
+    "statusText": "Created",
+    "mimeType": "application/json"
+  },
+  {
+    "method": "GET",
+    "url": "http://localhost:4200/api/students/48",
+    "postData": null,
+    "time": "2026-12-28T20:04:33.258Z",
+    "status": 200,
+    "statusText": "OK",
+    "mimeType": "application/json"
+  },
+  {
+    "method": "GET",
+    "url": "http://localhost:4200/api/students/48",
+    "postData": null,
+    "time": "2026-12-28T20:04:35.374Z",
+    "status": 200,
+    "statusText": "OK",
+    "mimeType": "application/json"
+  },
+  {
+    "method": "GET",
+    "url": "http://localhost:4200/api/students/48",
+    "postData": null,
+    "time": "2026-12-28T20:04:36.062Z",
+    "status": 200,
+    "statusText": "OK",
+    "mimeType": "application/json"
+  },
+  {
+    "method": "GET",
+    "url": "http://localhost:4200/api/departments",
+    "postData": null,
+    "time": "2026-12-28T20:04:36.065Z",
+    "status": 200,
+    "statusText": "OK",
+    "mimeType": "application/json"
+  },
+  {
+    "method": "PUT",
+    "url": "http://localhost:4200/api/students/48",
+    "postData": "{\"studentName\":\"Kavya Day31 Updated\",\"email\":\"kavya.day31.e2e@example.test\",\"marks\":96,\"department\":{\"departmentId\":1}}",
+    "time": "2026-12-28T20:04:36.988Z",
+    "status": 200,
+    "statusText": "OK",
+    "mimeType": "application/json"
+  },
+  {
+    "method": "GET",
+    "url": "http://localhost:4200/api/students/48",
+    "postData": null,
+    "time": "2026-12-28T20:04:37.058Z",
+    "status": 200,
+    "statusText": "OK",
+    "mimeType": "application/json"
+  },
+  {
+    "method": "GET",
+    "url": "http://localhost:4200/api/students",
+    "postData": null,
+    "time": "2026-12-28T20:04:37.794Z",
+    "status": 200,
+    "statusText": "OK",
+    "mimeType": "application/json"
+  },
+  {
+    "method": "DELETE",
+    "url": "http://localhost:4200/api/students/48",
+    "postData": null,
+    "time": "2026-12-28T20:04:40.669Z",
+    "status": 204,
+    "statusText": "No Content",
+    "mimeType": "text/plain"
+  },
+  {
+    "method": "GET",
+    "url": "http://localhost:4200/api/students",
+    "postData": null,
+    "time": "2026-12-28T20:04:40.708Z",
+    "status": 200,
+    "statusText": "OK",
+    "mimeType": "application/json"
+  },
+  {
+    "method": "GET",
+    "url": "http://localhost:4200/api/students",
+    "postData": null,
+    "time": "2026-12-28T20:04:41.478Z",
+    "status": 200,
+    "statusText": "OK",
+    "mimeType": "application/json"
+  },
+  {
+    "method": "GET",
+    "url": "http://localhost:4200/api/students",
+    "postData": null,
+    "time": "2026-12-28T20:04:44.028Z",
+    "status": 200,
+    "statusText": "OK",
+    "mimeType": "application/json"
+  },
+  {
+    "method": "GET",
+    "url": "http://localhost:4200/api/students",
+    "postData": null,
+    "time": "2026-12-28T20:04:50.412Z",
+    "status": 200,
+    "statusText": "OK",
+    "mimeType": "application/json"
+  }
+]

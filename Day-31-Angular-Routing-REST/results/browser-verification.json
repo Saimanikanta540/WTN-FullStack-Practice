@@ -1,0 +1,211 @@
+{
+  "timestamp": "2026-12-28T20:05:12.391Z",
+  "frontendUrl": "http://localhost:4200",
+  "backendUrl": "http://localhost:8000",
+  "passedCount": 22,
+  "totalChecks": 22,
+  "createdTestStudentId": 48,
+  "unexpectedConsoleErrors": 0,
+  "pageExceptions": 0,
+  "overflowResults": [
+    {
+      "width": 1440,
+      "scrollW": 1425,
+      "innerW": 1440,
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "scrollW": 1009,
+      "innerW": 1024,
+      "ok": true
+    },
+    {
+      "width": 768,
+      "scrollW": 768,
+      "innerW": 768,
+      "ok": true
+    },
+    {
+      "width": 390,
+      "scrollW": 390,
+      "innerW": 390,
+      "ok": true
+    }
+  ],
+  "checks": [
+    {
+      "id": 1,
+      "name": "Root redirects to /home",
+      "passed": true,
+      "detail": "/home"
+    },
+    {
+      "id": 2,
+      "name": "Home page shows live Connected status",
+      "passed": true,
+      "detail": "Connected"
+    },
+    {
+      "id": 3,
+      "name": "RouterLink navigates to /students without reload",
+      "passed": true,
+      "detail": "/students"
+    },
+    {
+      "id": 4,
+      "name": "Active navigation link highlighted",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 5,
+      "name": "Students page loads real MySQL records (12 baseline)",
+      "passed": true,
+      "detail": "total=12"
+    },
+    {
+      "id": 6,
+      "name": "Dynamic route /students/1 renders Sai Manikanta",
+      "passed": true,
+      "detail": "Sai Manikanta"
+    },
+    {
+      "id": 7,
+      "name": "Direct URL navigation to /students/2 works",
+      "passed": true,
+      "detail": "Anusha Reddy"
+    },
+    {
+      "id": 8,
+      "name": "Missing student ID displays Student Not Found (404)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 9,
+      "name": "Invalid student ID handled gracefully without crashing",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 10,
+      "name": "Backend duplicate email error (409) displayed cleanly",
+      "passed": true,
+      "detail": "Email is already registered"
+    },
+    {
+      "id": 11,
+      "name": "POST creates real student in MySQL",
+      "passed": true,
+      "detail": "createdId=48"
+    },
+    {
+      "id": 12,
+      "name": "Created student persists across browser refresh",
+      "passed": true,
+      "detail": "Kavya Day31 E2E"
+    },
+    {
+      "id": 13,
+      "name": "PUT updates student in MySQL",
+      "passed": true,
+      "detail": "Kavya Day31 Updated | 96 / 100"
+    },
+    {
+      "id": 14,
+      "name": "Search filters real MySQL rows",
+      "passed": true,
+      "detail": "rows=1"
+    },
+    {
+      "id": 15,
+      "name": "DELETE removes temporary student & returns total to 12",
+      "passed": true,
+      "detail": "total=12"
+    },
+    {
+      "id": 16,
+      "name": "Loading indicator shown while GET request is pending",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 17,
+      "name": "Connection error displayed on failed GET (status 0)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 18,
+      "name": "Retry succeeds after recovery",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 19,
+      "name": "Wildcard route renders 404 Page Not Found",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 20,
+      "name": "Learning archive /learning loads cleanly",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 21,
+      "name": "No horizontal overflow at 1440/1024/768/390",
+      "passed": true,
+      "detail": "[{\"width\":1440,\"scrollW\":1425,\"innerW\":1440,\"ok\":true},{\"width\":1024,\"scrollW\":1009,\"innerW\":1024,\"ok\":true},{\"width\":768,\"scrollW\":768,\"innerW\":768,\"ok\":true},{\"width\":390,\"scrollW\":390,\"innerW\":390,\"ok\":true}]"
+    },
+    {
+      "id": 22,
+      "name": "No unexpected console errors or page exceptions",
+      "passed": true,
+      "detail": "unexpected=0, exceptions=0"
+    }
+  ],
+  "screenshotsCaptured": [
+    "01-angular-application-running.png",
+    "02-spring-boot-backend-running.png",
+    "03-home-route.png",
+    "04-students-route.png",
+    "05-active-navigation.png",
+    "06-router-outlet-demonstration.png",
+    "07-dynamic-student-details-route.png",
+    "08-direct-url-navigation.png",
+    "09-student-not-found.png",
+    "10-add-student-route.png",
+    "11-student-created-successfully.png",
+    "12-student-persisted-after-refresh.png",
+    "13-edit-student-route.png",
+    "14-student-updated-successfully.png",
+    "15-delete-confirmation.png",
+    "16-student-deleted-successfully.png",
+    "17-student-search.png",
+    "18-department-filter.png",
+    "19-loading-state.png",
+    "20-backend-connection-error.png",
+    "21-retry-successful.png",
+    "22-validation-error.png",
+    "23-page-not-found.png",
+    "24-browser-network-get.png",
+    "25-browser-network-post.png",
+    "26-browser-network-put.png",
+    "27-browser-network-delete.png",
+    "28-postman-get-all-students.png",
+    "29-postman-get-student-by-id.png",
+    "30-postman-create-student.png",
+    "31-postman-update-student.png",
+    "32-postman-delete-student.png",
+    "33-mysql-existing-records.png",
+    "34-mysql-created-record.png",
+    "35-mysql-updated-record.png",
+    "36-mysql-delete-verification.png",
+    "37-responsive-mobile.png",
+    "38-production-build.png",
+    "39-automated-test-results.png"
+  ]
+}

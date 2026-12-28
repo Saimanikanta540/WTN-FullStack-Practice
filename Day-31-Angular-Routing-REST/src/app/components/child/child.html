@@ -1,0 +1,60 @@
+<article class="d27-card" [class.d28-student-card--selected]="selected" data-testid="child-component">
+  <div class="d27-section-head">
+    <div>
+      <span class="d27-syntax">&#64;Input / &#64;Output — ChildComponent</span>
+      <h3 style="margin: 0; font-size: 1.08rem;" data-testid="child-title">{{ title }}</h3>
+      <p class="d27-sub">Receives student data from <code>ParentComponent</code> and emits selection events upward.</p>
+    </div>
+    <span
+      class="d27-badge"
+      [ngClass]="{ 'status-active': student.active, 'status-inactive': !student.active }"
+      data-testid="child-status"
+    >
+      {{ student.active ? 'Active' : 'Inactive' }}
+    </span>
+  </div>
+
+  <dl class="d28-details-grid">
+    <div class="d28-detail-box">
+      <dt>Student ID</dt>
+      <dd data-testid="child-id">{{ student.studentId }}</dd>
+    </div>
+    <div class="d28-detail-box">
+      <dt>Student Name</dt>
+      <dd data-testid="child-name">{{ student.studentName }}</dd>
+    </div>
+    <div class="d28-detail-box">
+      <dt>Department</dt>
+      <dd data-testid="child-dept">{{ student.department }}</dd>
+    </div>
+    <div class="d28-detail-box">
+      <dt>Email</dt>
+      <dd data-testid="child-email">{{ student.email }}</dd>
+    </div>
+    @if (showAcademicDetails) {
+      <div class="d28-detail-box" data-testid="child-academic-marks">
+        <dt>Marks &amp; Grade</dt>
+        <dd>{{ student.marks }} / 100 · {{ grade }}</dd>
+        <div class="d27-progress-track">
+          <div class="d27-progress-fill" [ngStyle]="{ 'width.%': student.marks, 'background-color': marksColor }"></div>
+        </div>
+      </div>
+    }
+    <div class="d28-detail-box">
+      <dt>Selected Input Flag</dt>
+      <dd data-testid="child-selected-flag">{{ selected ? 'true' : 'false' }}</dd>
+    </div>
+  </dl>
+
+  <div class="d27-btn-row" style="margin-top: 1rem;">
+    <button
+      type="button"
+      class="d27-btn d27-btn--primary"
+      (click)="selectStudent()"
+      data-testid="child-select-btn"
+    >
+      Select Student (Emit &#64;Output)
+    </button>
+    <span class="d27-sub">Never mutates the parent-owned <code>Student</code> object directly.</span>
+  </div>
+</article>

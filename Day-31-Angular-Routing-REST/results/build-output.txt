@@ -1,0 +1,26 @@
+> Building...
+√ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-EHVQJACC.js    | main          | 480.94 kB |               116.73 kB
+styles-FSB2HZLF.css | styles        |  26.00 kB |                 3.86 kB
+
+                    | Initial total | 506.94 kB |               120.59 kB
+
+Application bundle generation complete. [19.644 seconds] - 2026-12-28T20:00:24.692Z
+
+node.exe : ▲ [WARNING] bundle initial exceeded maximum budget. Budget 500.00 kB was not met by 6.93 kB with a total of 
+506.94 kB.
+At C:\Users\saipa\AppData\Roaming\npm\npx.ps1:24 char:5
++     & "node$exe"  "$basedir/node_modules/npm/bin/npx-cli.js" $args
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (▲ [WARNING] bun...l of 506.94 kB.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+
+▲ [WARNING] src/app/components/student/student.css exceeded maximum budget. Budget 4.00 kB was not met by 2.28 kB with 
+a total of 6.28 kB.
+
+
+Output location: D:\WTN-FullStack-Practice\Day-31-Angular-Routing-REST\dist\student-angular-app
+
