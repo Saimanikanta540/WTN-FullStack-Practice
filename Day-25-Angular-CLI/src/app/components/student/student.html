@@ -1,0 +1,39 @@
+<section class="student-section" aria-labelledby="student-heading" data-testid="student-component">
+  <h3 id="student-heading" class="section-heading">Sample Student Information</h3>
+
+  <article class="student-card">
+    <div class="student-card-header">
+      <div class="student-identity">
+        <div class="student-avatar" aria-hidden="true">AK</div>
+        <div>
+          <h4 class="student-name">{{ student.studentName }}</h4>
+          <p class="student-id">Student ID: {{ student.studentId }}</p>
+        </div>
+      </div>
+      <span class="dept-badge">{{ student.department }}</span>
+    </div>
+
+    <dl class="student-details">
+      <div class="detail-item">
+        <dt>Student ID</dt>
+        <dd>{{ student.studentId }}</dd>
+      </div>
+      <div class="detail-item">
+        <dt>Student Name</dt>
+        <dd>{{ student.studentName }}</dd>
+      </div>
+      <div class="detail-item">
+        <dt>Department</dt>
+        <dd>{{ student.department }}</dd>
+      </div>
+      <div class="detail-item">
+        <dt>Email</dt>
+        <dd>{{ student.email }}</dd>
+      </div>
+      <div class="detail-item">
+        <dt>Marks</dt>
+        <dd>{{ student.marks }} / 100</dd>
+      </div>
+    </dl>
+  </article>
+</section>

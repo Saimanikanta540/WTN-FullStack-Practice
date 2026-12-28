@@ -1,0 +1,12 @@
+> Building...
+√ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-4IVU3PQ6.js    | main          | 106.96 kB |                31.15 kB
+styles-IJ6DOM2T.css | styles        | 877 bytes |               877 bytes
+
+                    | Initial total | 107.84 kB |                32.03 kB
+
+Application bundle generation complete. [10.543 seconds] - 2026-12-28T18:14:14.366Z
+
+Output location: D:\WTN-FullStack-Practice\Day-25-Angular-CLI\dist\student-angular-app
+

@@ -1,0 +1,27 @@
+{
+  "viewports": {
+    "desktop1440": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflow": false
+    },
+    "laptop1024": {
+      "scrollWidth": 1009,
+      "clientWidth": 1009,
+      "overflow": false
+    },
+    "tablet768": {
+      "scrollWidth": 753,
+      "clientWidth": 753,
+      "overflow": false
+    },
+    "mobile390": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": false
+    }
+  },
+  "imgOk": true,
+  "consoleErrors": [],
+  "exceptions": []
+}
