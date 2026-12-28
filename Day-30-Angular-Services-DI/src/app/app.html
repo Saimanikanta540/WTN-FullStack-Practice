@@ -1,0 +1,44 @@
+<div class="app-shell">
+  <app-header></app-header>
+
+  <main class="app-main">
+    <div class="page-container main-stack">
+      <app-home></app-home>
+      <app-student-summary></app-student-summary>
+      <app-student-management></app-student-management>
+      <app-di-demo></app-di-demo>
+      <app-student></app-student>
+
+      <hr class="d27-divider" />
+      <p class="d27-archive-label">Previous Concepts Archive (Days 27–29 — Independent Educational Examples)</p>
+
+      <div class="d27-card d30-archive-toggle" data-testid="lifecycle-archive-card">
+        <div>
+          <p class="d27-eyebrow">Day 29 Archive · On-Demand Mount</p>
+          <p class="d27-sub" style="margin: 0;">
+            The Day-29 Lifecycle Dashboard runs a live RxJS <code>interval(1000)</code> timer and
+            console logging. Keep it closed to avoid background timer logs during normal CRUD work.
+          </p>
+        </div>
+        <button
+          type="button"
+          class="d27-btn d27-btn--outline"
+          (click)="toggleLifecycleArchive()"
+          data-testid="btn-toggle-lifecycle-archive">
+          {{ showLifecycleArchive() ? 'Hide Day 29 Lifecycle Demo' : 'Open Day 29 Lifecycle Demo' }}
+        </button>
+      </div>
+
+      @if (showLifecycleArchive()) {
+        <app-lifecycle-dashboard></app-lifecycle-dashboard>
+      }
+
+      <app-parent></app-parent>
+      <app-student-list></app-student-list>
+      <app-directives-demo></app-directives-demo>
+      <app-pipes-demo></app-pipes-demo>
+    </div>
+  </main>
+
+  <app-footer></app-footer>
+</div>

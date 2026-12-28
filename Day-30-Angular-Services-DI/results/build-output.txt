@@ -1,0 +1,22 @@
+> Building...
+√ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-IWMLNSZP.js    | main          | 356.98 kB |                88.16 kB
+styles-5TCIH3OS.css | styles        |  23.93 kB |                 3.47 kB
+
+                    | Initial total | 380.91 kB |                91.63 kB
+
+Application bundle generation complete. [14.099 seconds] - 2026-12-28T19:44:36.883Z
+
+node.exe : ▲ [WARNING] src/app/components/student/student.css exceeded maximum budget. Budget 4.00 kB was not met by 
+2.28 kB with a total of 6.28 kB.
+At C:\Users\saipa\AppData\Roaming\npm\npx.ps1:24 char:5
++     & "node$exe"  "$basedir/node_modules/npm/bin/npx-cli.js" $args
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (▲ [WARNING] src...tal of 6.28 kB.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+
+Output location: D:\WTN-FullStack-Practice\Day-30-Angular-Services-DI\dist\student-angular-app
+

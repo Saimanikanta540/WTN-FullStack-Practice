@@ -1,0 +1,106 @@
+> Building...
+√ Building...
+Initial chunk files                                                  | Names                                                             |  Raw size
+chunk-DQQ5VJWR.js                                                    | -                                                                 |  78.67 kB | 
+chunk-NF6RLICH.js                                                    | -                                                                 |  54.51 kB | 
+chunk-LPPB7QBK.js                                                    | -                                                                 |  48.28 kB | 
+chunk-ONVFECQN.js                                                    | -                                                                 |  48.14 kB | 
+chunk-FZP4BXYK.js                                                    | -                                                                 |  29.77 kB | 
+chunk-LVYRTJXJ.js                                                    | -                                                                 |  23.57 kB | 
+chunk-RFPFJUIE.js                                                    | -                                                                 |  19.56 kB | 
+styles.css                                                           | styles                                                            |  19.41 kB | 
+chunk-6UHHZVDM.js                                                    | -                                                                 |  18.16 kB | 
+chunk-D2LGH3O5.js                                                    | -                                                                 |  17.05 kB | 
+chunk-PQQ3RCZN.js                                                    | -                                                                 |  16.53 kB | 
+chunk-O4V5KSF3.js                                                    | -                                                                 |  12.73 kB | 
+chunk-YMFXALUZ.js                                                    | -                                                                 |  11.38 kB | 
+chunk-OAIB35ST.js                                                    | -                                                                 |  10.47 kB | 
+chunk-N6I4P65N.js                                                    | -                                                                 |  10.01 kB | 
+chunk-JMGT252E.js                                                    | -                                                                 |   9.72 kB | 
+spec-app-components-lifecycle-demo-lifecycle-demo.js                 | spec-app-components-lifecycle-demo-lifecycle-demo                 |   9.70 kB | 
+chunk-IXL7NGDE.js                                                    | -                                                                 |   8.84 kB | 
+spec-app-app.js                                                      | spec-app-app                                                      |   8.17 kB | 
+chunk-S2J5ISA6.js                                                    | -                                                                 |   7.87 kB | 
+spec-app-services-student.js                                         | spec-app-services-student                                         |   6.39 kB | 
+spec-app-components-student-management-student-management.js         | spec-app-components-student-management-student-management         |   5.52 kB | 
+chunk-JBWBLPNK.js                                                    | -                                                                 |   5.19 kB | 
+chunk-OJAN45WF.js                                                    | -                                                                 |   4.96 kB | 
+spec-app-components-lifecycle-dashboard-lifecycle-dashboard.js       | spec-app-components-lifecycle-dashboard-lifecycle-dashboard       |   4.62 kB | 
+spec-app-components-parent-parent.js                                 | spec-app-components-parent-parent                                 |   4.36 kB | 
+spec-app-components-student-student.js                               | spec-app-components-student-student                               |   4.24 kB | 
+chunk-TNS5WJLE.js                                                    | -                                                                 |   3.44 kB | 
+spec-app-components-student-list-student-list.js                     | spec-app-components-student-list-student-list                     |   3.24 kB | 
+spec-app-components-lifecycle-student-list-lifecycle-student-list.js | spec-app-components-lifecycle-student-list-lifecycle-student-list |   2.65 kB | 
+spec-app-components-di-demo-di-demo.js                               | spec-app-components-di-demo-di-demo                               |   2.50 kB | 
+spec-app-components-student-summary-student-summary.js               | spec-app-components-student-summary-student-summary               |   2.41 kB | 
+spec-app-components-directives-demo-directives-demo.js               | spec-app-components-directives-demo-directives-demo               |   2.40 kB | 
+spec-app-components-child-child.js                                   | spec-app-components-child-child                                   |   2.06 kB | 
+spec-app-components-student-card-student-card.js                     | spec-app-components-student-card-student-card                     |   1.89 kB | 
+spec-app-components-pipes-demo-pipes-demo.js                         | spec-app-components-pipes-demo-pipes-demo                         |   1.87 kB | 
+spec-app-components-student-editor-student-editor.js                 | spec-app-components-student-editor-student-editor                 |   1.38 kB | 
+init-testbed.js                                                      | init-testbed                                                      |   1.21 kB | 
+chunk-MXSYPQ6V.js                                                    | -                                                                 |   1.14 kB | 
+vitest-mock-patch.js                                                 | vitest-mock-patch                                                 | 974 bytes | 
+chunk-KUOYTZR5.js                                                    | -                                                                 | 892 bytes | 
+spec-app-components-home-home.js                                     | spec-app-components-home-home                                     | 616 bytes | 
+spec-app-components-footer-footer.js                                 | spec-app-components-footer-footer                                 | 599 bytes | 
+spec-app-components-header-header.js                                 | spec-app-components-header-header                                 | 596 bytes | 
+
+                                                                     | Initial total                                                     | 527.68 kB
+
+Application bundle generation complete. [11.161 seconds] - 2026-12-28T19:44:56.289Z
+
+
+ RUN  v4.1.12 D:/WTN-FullStack-Practice/Day-30-Angular-Services-DI
+
+ ✓  student-angular-app  src/app/services/student.spec.ts (8 tests) 621ms
+     ✓ is created as a root singleton with 5 initial sample records  316ms
+ ✓  student-angular-app  src/app/components/lifecycle-demo/lifecycle-demo.spec.ts (4 tests) 1206ms
+     ✓ executes initial hooks in the documented Angular order with content projection and ViewChild  767ms
+stdout | src/app/components/lifecycle-student-list/lifecycle-student-list.spec.ts > LifecycleStudentList > creates independent copies of student records so mutations do not affect SAMPLE_STUDENTS
+[LifecycleStudentList #1] ngOnInit — Student records loaded: 5 (active: 4, avg: 86.40)
+[LifecycleStudentList #1] ngOnDestroy — Student list instance #1 destroyed (5 records released)
+[LifecycleStudentList #1] ngOnInit — Student records loaded: 5 (active: 4, avg: 86.40)
+[LifecycleStudentList #1] ngOnDestroy — Student list instance #1 destroyed (5 records released)
+
+ ✓  student-angular-app  src/app/components/lifecycle-student-list/lifecycle-student-list.spec.ts (2 tests) 830ms
+     ✓ loads five fictional student records during ngOnInit and calculates summary values  581ms
+ ✓  student-angular-app  src/app/components/student-list/student-list.spec.ts (3 tests) 1540ms
+     ✓ displays accurate summary totals and all 5 students initially  861ms
+     ✓ filters by department (CSE=3, ECE=1, IT=1, EEE=empty)  354ms
+     ✓ supports case-insensitive name search, ID search, status filter, combined filters, and reset  316ms
+ ✓  student-angular-app  src/app/components/student-summary/student-summary.spec.ts (1 test) 100ms
+ ✓  student-angular-app  src/app/components/child/child.spec.ts (2 tests) 182ms
+ ✓  student-angular-app  src/app/components/student-management/student-management.spec.ts (2 tests) 2058ms
+     ✓ supports lookup, add, duplicate validation, edit, delete cancel/confirm, filters, and reset  1905ms
+ ✓  student-angular-app  src/app/components/student-card/student-card.spec.ts (2 tests) 180ms
+ ✓  student-angular-app  src/app/components/directives-demo/directives-demo.spec.ts (3 tests) 828ms
+     ✓ toggles @if/@else and @for/@empty blocks  351ms
+ ✓  student-angular-app  src/app/components/student/student.spec.ts (5 tests) 2641ms
+     ✓ receives root StudentService via constructor injection and renders selected student  1311ms
+     ✓ updates StudentService when editing fields and reflects invalid marks without corrupting state  389ms
+     ✓ toggles status through StudentService and disables View Academic Details button  317ms
+     ✓ handles click counter, visibility toggle, and event probe independently  355ms
+ ✓  student-angular-app  src/app/components/pipes-demo/pipes-demo.spec.ts (2 tests) 230ms
+ ✓  student-angular-app  src/app/components/di-demo/di-demo.spec.ts (1 test) 1352ms
+     ✓ injects the exact same root StudentService instance into all four active components  1351ms
+ ✓  student-angular-app  src/app/components/student-editor/student-editor.spec.ts (1 test) 276ms
+ ✓  student-angular-app  src/app/components/lifecycle-dashboard/lifecycle-dashboard.spec.ts (3 tests) 2559ms
+     ✓ mounts, destroys, recreates LifecycleDemo and updates immutable inputs via DOM actions  1962ms
+     ✓ recreates LifecycleStudentList via DOM buttons and increments ngOnInit execution count  554ms
+ ✓  student-angular-app  src/app/components/home/home.spec.ts (1 test) 61ms
+ ✓  student-angular-app  src/app/components/header/header.spec.ts (1 test) 86ms
+ ✓  student-angular-app  src/app/components/footer/footer.spec.ts (1 test) 107ms
+ ✓  student-angular-app  src/app/components/parent/parent.spec.ts (5 tests) 3121ms
+     ✓ renders 5 cards and accurate initial summary totals  1133ms
+     ✓ updates details panel, selection counter, and history on StudentCard selection  930ms
+     ✓ updates only the targeted student immutably on status change request and refreshes active count  408ms
+     ✓ toggles academic details across all cards, clears selection, and clears history  341ms
+ ✓  student-angular-app  src/app/app.spec.ts (1 test) 984ms
+     ✓ composes Header, Home, StudentSummary, StudentManagement, DiDemo, StudentComponent, Archive, and Footer  983ms
+
+ Test Files  19 passed (19)
+      Tests  48 passed (48)
+   Start at  01:14:57
+   Duration  19.18s (transform 7.45s, setup 37.11s, import 15.02s, tests 18.96s, environment 120.69s)
+

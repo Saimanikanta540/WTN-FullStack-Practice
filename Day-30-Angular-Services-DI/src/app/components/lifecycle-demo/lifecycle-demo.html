@@ -1,0 +1,90 @@
+<article class="d29-demo-box" data-testid="lifecycle-demo">
+  <div class="d29-demo-head">
+    <div>
+      <p class="d27-eyebrow">Child Component · All 8 Lifecycle Hooks Active</p>
+      <h3 class="d27-title" style="font-size: 1.2rem;" data-testid="demo-title">{{ title }}</h3>
+      <p class="d27-sub">
+        Instance <strong class="d29-mono" data-testid="demo-instance-id">#{{ instanceId }}</strong>
+        · Bound student updated immutably from parent
+      </p>
+    </div>
+    <span class="d27-badge status-active" data-testid="demo-mounted-badge">Mounted &amp; Active</span>
+  </div>
+
+  <!-- Projected Content Slot -->
+  <section class="d29-projected-slot" aria-label="Projected content" data-testid="demo-projected-slot">
+    <span class="d27-syntax">&lt;ng-content&gt; · &#64;ContentChild('projectedNote')</span>
+    <ng-content></ng-content>
+  </section>
+
+  <!-- ViewChild Target Element -->
+  <div #studentView class="d29-view-box" data-testid="demo-student-view">
+    <div class="d28-identity">
+      <div class="d28-avatar d28-avatar--selected">{{ initials }}</div>
+      <div>
+        <h4 class="d28-name" data-testid="demo-student-name">{{ student.studentName }}</h4>
+        <p class="d28-sub">
+          ID: <span class="d29-mono">{{ student.studentId }}</span> · {{ student.department }} · {{ student.email }}
+        </p>
+      </div>
+    </div>
+    <div class="d27-btn-row">
+      <span
+        class="d27-badge"
+        [ngClass]="student.active ? 'status-active' : 'status-inactive'"
+        data-testid="demo-student-status">
+        {{ student.active ? 'Active' : 'Inactive' }}
+      </span>
+      <span class="d27-badge perf-good" data-testid="demo-student-grade">Grade: {{ grade }}</span>
+    </div>
+  </div>
+
+  @if (showAcademicDetails) {
+    <dl class="d28-details-grid" style="margin-top: 0;" data-testid="demo-academic-details">
+      <div class="d28-detail-box">
+        <dt>Marks</dt>
+        <dd>
+          <span data-testid="demo-student-marks">{{ student.marks }}</span> / 100
+          <div class="d27-progress-track">
+            <div
+              class="d27-progress-fill"
+              [ngStyle]="{
+                width: student.marks + '%',
+                'background-color': barColor
+              }">
+            </div>
+          </div>
+        </dd>
+      </div>
+      <div class="d28-detail-box">
+        <dt>Enrollment Date</dt>
+        <dd>{{ student.enrollmentDate | date: 'mediumDate' }}</dd>
+      </div>
+      <div class="d28-detail-box">
+        <dt>Course Fee</dt>
+        <dd>{{ student.courseFee | currency: 'INR' : 'symbol' : '1.0-0' }}</dd>
+      </div>
+    </dl>
+  } @else {
+    <p class="d27-note" style="margin-top: 0;" data-testid="demo-academic-hidden">
+      Academic details hidden via <code>[showAcademicDetails]="false"</code> input binding.
+    </p>
+  }
+
+  <!-- Component-Owned RxJS Timer -->
+  <div class="d29-timer-banner" data-testid="demo-timer-banner">
+    <div>
+      <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #94a3b8; font-weight: 700;">
+        RxJS interval(1000) Subscription · Instance #{{ instanceId }}
+      </div>
+      <div style="font-size: 0.86rem; color: #cbd5e1; margin-top: 0.2rem;">
+        Status: <strong style="color: #86efac;" data-testid="demo-resource-status">{{ resourceStatus() }}</strong>
+        · Timer: <strong data-testid="demo-timer-state">{{ timerRunning() ? 'Running' : 'Stopped' }}</strong>
+      </div>
+    </div>
+    <div style="text-align: right;">
+      <div style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8;">Elapsed</div>
+      <div class="d29-timer-val" data-testid="demo-elapsed-seconds">{{ elapsedSeconds() }}s</div>
+    </div>
+  </div>
+</article>

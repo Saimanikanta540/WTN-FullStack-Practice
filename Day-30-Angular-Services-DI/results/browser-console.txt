@@ -1,0 +1,3 @@
+[DEBUG] [vite] connecting...
+[DEBUG] [vite] connected.
+[LOG] Angular is running in development mode.

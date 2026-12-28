@@ -1,0 +1,43 @@
+<section class="d27-section" aria-labelledby="summary-heading" data-testid="student-summary">
+  <div class="d27-section-head">
+    <div>
+      <p class="d27-eyebrow">Reactive Computed Signals · Injected via inject()</p>
+      <h2 id="summary-heading" class="d27-title">Student Summary Dashboard</h2>
+      <p class="d27-sub">
+        Automatically recalculates from <code>StudentService</code> signals whenever records change.
+        Instance: <span class="d30-instance-id" data-testid="summary-service-id">{{ studentService.instanceId }}</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="d30-summary-grid">
+    <div class="d30-stat">
+      <div class="d27-stat-label">Total Students</div>
+      <p class="d30-stat-val" data-testid="summary-total">{{ studentService.totalStudents() }}</p>
+    </div>
+    <div class="d30-stat">
+      <div class="d27-stat-label">Active</div>
+      <p class="d30-stat-val" style="color: #166534;" data-testid="summary-active">{{ studentService.activeStudents() }}</p>
+    </div>
+    <div class="d30-stat">
+      <div class="d27-stat-label">Inactive</div>
+      <p class="d30-stat-val" style="color: #991b1b;" data-testid="summary-inactive">{{ studentService.inactiveStudents() }}</p>
+    </div>
+    <div class="d30-stat">
+      <div class="d27-stat-label">Departments</div>
+      <p class="d30-stat-val" data-testid="summary-departments">{{ studentService.departmentCount() }}</p>
+    </div>
+    <div class="d30-stat">
+      <div class="d27-stat-label">Average Marks</div>
+      <p class="d30-stat-val" data-testid="summary-average">{{ studentService.averageMarks() }}</p>
+    </div>
+    <div class="d30-stat">
+      <div class="d27-stat-label">Passed (&ge;40)</div>
+      <p class="d30-stat-val" style="color: #1e40af;" data-testid="summary-passed">{{ studentService.passedStudents() }}</p>
+    </div>
+    <div class="d30-stat">
+      <div class="d27-stat-label">Failed (&lt;40)</div>
+      <p class="d30-stat-val" style="color: #991b1b;" data-testid="summary-failed">{{ studentService.failedStudents() }}</p>
+    </div>
+  </div>
+</section>

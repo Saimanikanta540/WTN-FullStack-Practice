@@ -1,0 +1,142 @@
+<div class="d27-card" style="border: 2px solid var(--color-accent); background: #f8fbff;" data-testid="student-editor">
+  <div class="d27-section-head">
+    <div>
+      <p class="d27-eyebrow">
+        {{ mode === 'add' ? 'Create New Record · addStudent()' : 'Modify Existing Record · updateStudent()' }}
+      </p>
+      <h3 class="d27-title" style="font-size: 1.15rem;" data-testid="editor-heading">
+        {{ mode === 'add' ? 'Add Student' : 'Edit Student #' + draft.studentId }}
+      </h3>
+      <p class="d27-sub">
+        {{ mode === 'edit'
+          ? 'Populated with a copy of the selected record; Student ID is read-only.'
+          : 'All inputs are validated inside StudentService before updating state.' }}
+      </p>
+    </div>
+  </div>
+
+  @if (errorMessage) {
+    <div class="d30-alert d30-alert--error" role="alert" style="margin-top: 0.85rem;" data-testid="editor-error">
+      {{ errorMessage }}
+    </div>
+  }
+
+  <form (ngSubmit)="onSubmit()" novalidate style="margin-top: 0.9rem;">
+    <div class="d30-editor-grid">
+      <div class="d27-field">
+        <label for="se-id">Student ID</label>
+        <input
+          id="se-id"
+          name="studentId"
+          type="number"
+          min="1"
+          step="1"
+          class="d27-input"
+          [class.d30-readonly]="mode === 'edit'"
+          [readonly]="mode === 'edit'"
+          [(ngModel)]="draft.studentId"
+          data-testid="editor-id" />
+      </div>
+
+      <div class="d27-field">
+        <label for="se-name">Student Name</label>
+        <input
+          id="se-name"
+          name="studentName"
+          type="text"
+          class="d27-input"
+          placeholder="e.g. Sneha Reddy"
+          [(ngModel)]="draft.studentName"
+          data-testid="editor-name" />
+      </div>
+
+      <div class="d27-field">
+        <label for="se-dept">Department</label>
+        <select
+          id="se-dept"
+          name="department"
+          class="d27-input"
+          [(ngModel)]="draft.department"
+          data-testid="editor-department">
+          @for (dept of departments; track dept) {
+            <option [value]="dept">{{ dept }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="d27-field">
+        <label for="se-email">Email</label>
+        <input
+          id="se-email"
+          name="email"
+          type="email"
+          class="d27-input"
+          placeholder="name@example.com"
+          [(ngModel)]="draft.email"
+          data-testid="editor-email" />
+      </div>
+
+      <div class="d27-field">
+        <label for="se-marks">Marks (0–100)</label>
+        <input
+          id="se-marks"
+          name="marks"
+          type="number"
+          min="0"
+          max="100"
+          step="any"
+          class="d27-input"
+          [(ngModel)]="draft.marks"
+          data-testid="editor-marks" />
+      </div>
+
+      <div class="d27-field">
+        <label for="se-date">Enrollment Date</label>
+        <input
+          id="se-date"
+          name="enrollmentDate"
+          type="date"
+          class="d27-input"
+          [(ngModel)]="draft.enrollmentDate"
+          data-testid="editor-date" />
+      </div>
+
+      <div class="d27-field">
+        <label for="se-fee">Course Fee (INR)</label>
+        <input
+          id="se-fee"
+          name="courseFee"
+          type="number"
+          min="0"
+          step="any"
+          class="d27-input"
+          [(ngModel)]="draft.courseFee"
+          data-testid="editor-fee" />
+      </div>
+
+      <div class="d27-field" style="justify-content: center;">
+        <label class="checkbox-row" for="se-active" style="margin-top: 1.25rem;">
+          <input
+            id="se-active"
+            name="active"
+            type="checkbox"
+            [(ngModel)]="draft.active"
+            data-testid="editor-active" />
+          <span>Active Student</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="d27-btn-row" style="margin-top: 1rem;">
+      <button type="submit" class="d27-btn d27-btn--primary" data-testid="btn-save-student">
+        {{ mode === 'add' ? 'Save Student' : 'Save Changes' }}
+      </button>
+      <button type="button" class="d27-btn d27-btn--outline" (click)="onClear()" data-testid="btn-clear-editor">
+        Clear
+      </button>
+      <button type="button" class="d27-btn d27-btn--outline" (click)="onCancel()" data-testid="btn-cancel-editor">
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>

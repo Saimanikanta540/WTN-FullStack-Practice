@@ -1,0 +1,210 @@
+{
+  "timestamp": "2026-12-28T19:47:15.993Z",
+  "url": "http://localhost:4200/",
+  "passedCount": 23,
+  "totalChecks": 23,
+  "serviceInstanceVerified": "ROOT-SVC-1",
+  "consoleLineCount": 3,
+  "consoleErrorCount": 0,
+  "pageExceptionCount": 0,
+  "consoleErrors": [],
+  "pageExceptions": [],
+  "overflowResults": [
+    {
+      "width": 1440,
+      "scrollW": 1440,
+      "innerW": 1440,
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "scrollW": 1009,
+      "innerW": 1024,
+      "ok": true
+    },
+    {
+      "width": 768,
+      "scrollW": 768,
+      "innerW": 768,
+      "ok": true
+    },
+    {
+      "width": 390,
+      "scrollW": 390,
+      "innerW": 390,
+      "ok": true
+    }
+  ],
+  "checks": [
+    {
+      "id": 1,
+      "name": "Application loads successfully",
+      "passed": true,
+      "detail": "http://localhost:4200/"
+    },
+    {
+      "id": 2,
+      "name": "Five initial student records appear",
+      "passed": true,
+      "detail": "rows=5"
+    },
+    {
+      "id": 3,
+      "name": "Initial summary values are correct",
+      "passed": true,
+      "detail": "{\"total\":\"5\",\"active\":\"4\",\"inactive\":\"1\",\"depts\":\"3\",\"avg\":\"86.40\",\"passed\":\"5\",\"failed\":\"0\"}"
+    },
+    {
+      "id": 4,
+      "name": "StudentComponent and all active components share root StudentService",
+      "passed": true,
+      "detail": "ROOT-SVC-1 / ROOT-SVC-1 / ROOT-SVC-1 / ROOT-SVC-1"
+    },
+    {
+      "id": 5,
+      "name": "Existing student lookup (101) succeeds",
+      "passed": true,
+      "detail": "Found #101 Arjun Kumar (CSE, 92 marks)."
+    },
+    {
+      "id": 6,
+      "name": "Missing student lookup (999) shows not found",
+      "passed": true,
+      "detail": "Student with ID 999 was not found (getStudentById(999) returned undefined)."
+    },
+    {
+      "id": 7,
+      "name": "Student 106 Sneha Reddy added successfully",
+      "passed": true,
+      "detail": "total=6, active=5"
+    },
+    {
+      "id": 8,
+      "name": "Duplicate student ID is rejected",
+      "passed": true,
+      "detail": "Student ID 106 already exists. Student IDs must be unique."
+    },
+    {
+      "id": 9,
+      "name": "Invalid email is rejected",
+      "passed": true,
+      "detail": "Enter a valid email address (for example: name@example.com)."
+    },
+    {
+      "id": 10,
+      "name": "Invalid marks are rejected",
+      "passed": true,
+      "detail": "Marks must be a finite number between 0 and 100."
+    },
+    {
+      "id": 11,
+      "name": "Student 106 details view works",
+      "passed": true,
+      "detail": "#106 — Sneha Reddy"
+    },
+    {
+      "id": 12,
+      "name": "Student 106 updated (95, CSE, Grade A+) and synced everywhere",
+      "passed": true,
+      "detail": "95 / 100 (Grade A+) | CSE"
+    },
+    {
+      "id": 13,
+      "name": "Canceling edit preserves existing data",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 14,
+      "name": "Delete confirmation shown and cancellation preserves student 106",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 15,
+      "name": "Confirming delete removes student 106 and returns count to 5",
+      "passed": true,
+      "detail": "total=5, active=4"
+    },
+    {
+      "id": 16,
+      "name": "Status toggle updates reactive summary automatically",
+      "passed": true,
+      "detail": "active=3"
+    },
+    {
+      "id": 17,
+      "name": "Department filter works (CSE = 3)",
+      "passed": true,
+      "detail": "cse=3"
+    },
+    {
+      "id": 18,
+      "name": "Name search works (priya = 1)",
+      "passed": true,
+      "detail": "search=1"
+    },
+    {
+      "id": 19,
+      "name": "Empty-state message appears when filters match zero records",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 20,
+      "name": "Reset Sample Data restores original 5 records (active=4, avg=86.40)",
+      "passed": true,
+      "detail": "active=4, avg=86.40"
+    },
+    {
+      "id": 21,
+      "name": "Previous learning demonstrations preserved cleanly",
+      "passed": true,
+      "detail": "{\"parent\":true,\"list\":true,\"directives\":true,\"pipes\":true,\"toggle\":true}"
+    },
+    {
+      "id": 22,
+      "name": "No horizontal overflow at 1440/1024/768/390",
+      "passed": true,
+      "detail": "[{\"width\":1440,\"scrollW\":1440,\"innerW\":1440,\"ok\":true},{\"width\":1024,\"scrollW\":1009,\"innerW\":1024,\"ok\":true},{\"width\":768,\"scrollW\":768,\"innerW\":768,\"ok\":true},{\"width\":390,\"scrollW\":390,\"innerW\":390,\"ok\":true}]"
+    },
+    {
+      "id": 23,
+      "name": "No unexpected browser console errors or page exceptions",
+      "passed": true,
+      "detail": "errors=0, exceptions=0"
+    }
+  ],
+  "screenshotsCaptured": [
+    "01-angular-application-running.png",
+    "02-complete-student-dashboard.png",
+    "03-initial-student-records.png",
+    "04-student-service-di-demo.png",
+    "05-shared-service-state.png",
+    "06-get-all-students.png",
+    "07-get-student-by-id.png",
+    "08-student-not-found.png",
+    "09-add-student-editor.png",
+    "10-student-created-successfully.png",
+    "11-reactive-summary-after-add.png",
+    "12-duplicate-student-validation.png",
+    "13-invalid-email-validation.png",
+    "14-invalid-marks-validation.png",
+    "15-student-details.png",
+    "16-edit-student-editor.png",
+    "17-student-updated-successfully.png",
+    "18-shared-state-after-update.png",
+    "19-delete-confirmation.png",
+    "20-delete-cancelled.png",
+    "21-student-deleted-successfully.png",
+    "22-reactive-summary-after-delete.png",
+    "23-student-status-updated.png",
+    "24-department-filter.png",
+    "25-student-search.png",
+    "26-empty-student-results.png",
+    "27-reset-sample-data.png",
+    "28-responsive-mobile.png",
+    "29-production-build.png",
+    "30-automated-test-results.png"
+  ]
+}
