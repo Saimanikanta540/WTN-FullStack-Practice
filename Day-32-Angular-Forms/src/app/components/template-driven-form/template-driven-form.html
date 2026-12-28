@@ -1,1 +1,244 @@
-<p>template-driven-form works!</p>
+<section class="main-stack" data-testid="template-driven-page">
+  <div class="d32-tabs" aria-label="Form approach navigation">
+    <a routerLink="/forms/template-driven" routerLinkActive="d32-tab--active" class="d32-tab">Template-Driven Form</a>
+    <a routerLink="/forms/reactive" routerLinkActive="d32-tab--active" class="d32-tab">Reactive Form</a>
+    <a routerLink="/forms/comparison" routerLinkActive="d32-tab--active" class="d32-tab">Compare Both</a>
+  </div>
+
+  <div class="d27-card">
+    <div class="d27-section-head">
+      <div>
+        <p class="d27-eyebrow">Exercise 1 · FormsModule · ngForm &amp; ngModel</p>
+        <h2 class="d27-title">Student Registration — Template-Driven Form</h2>
+        <p class="d27-sub">
+          Validation rules are declared with HTML directives and submitted to
+          <code>POST /api/students</code> (Spring Boot + MySQL).
+        </p>
+      </div>
+    </div>
+
+    @if (deptError()) {
+      <div class="d30-alert d30-alert--error" role="alert" style="margin-top: 0.9rem;" data-testid="td-dept-error">
+        <span>Unable to load departments: {{ deptError() }}</span>
+        <button type="button" class="d27-btn d27-btn--outline d30-btn-sm" (click)="loadDepartments()" data-testid="td-retry-depts">
+          Retry
+        </button>
+      </div>
+    }
+
+    @if (createdStudent(); as created) {
+      <div class="d30-alert d30-alert--success" role="status" style="margin-top: 0.9rem;" data-testid="td-success">
+        <div>
+          <strong>Student registered successfully!</strong>
+          Server-generated ID: <strong class="d29-mono" data-testid="td-created-id">#{{ created.studentId }}</strong>
+          · {{ created.studentName }} ({{ created.department?.departmentName ?? 'Unassigned' }}, {{ created.marks }} marks)
+        </div>
+        <div class="d27-btn-row">
+          <a [routerLink]="['/students', created.studentId]" class="d27-btn d27-btn--primary d30-btn-sm" style="text-decoration: none;" data-testid="td-view-student">
+            View Student
+          </a>
+          <button type="button" class="d27-btn d27-btn--outline d30-btn-sm" (click)="registerAnother(studentForm)" data-testid="td-register-another">
+            Register Another
+          </button>
+        </div>
+      </div>
+    }
+
+    @if (apiError()) {
+      <div class="d30-alert d30-alert--error" role="alert" style="margin-top: 0.9rem;" data-testid="td-api-error">
+        {{ apiError() }}
+      </div>
+    }
+
+    <form
+      #studentForm="ngForm"
+      (ngSubmit)="onSubmit(studentForm)"
+      novalidate
+      style="margin-top: 1.15rem;"
+      data-testid="td-form">
+      <div class="d32-form-grid">
+        <!-- Student Name -->
+        <div class="d27-field">
+          <label for="td-name">Student Name<span class="d32-req">*</span></label>
+          <input
+            id="td-name"
+            name="studentName"
+            type="text"
+            class="d27-input"
+            placeholder="e.g. Aarav Nair"
+            [(ngModel)]="student.studentName"
+            #studentName="ngModel"
+            required
+            minlength="3"
+            [pattern]="namePattern"
+            [disabled]="submitting()"
+            [class.d32-input-error]="(studentName.invalid || isWhitespaceName || isTrimmedNameTooShort) && (studentName.touched || studentForm.submitted)"
+            [attr.aria-invalid]="(studentName.invalid || isWhitespaceName || isTrimmedNameTooShort) && (studentName.touched || studentForm.submitted)"
+            aria-describedby="td-name-err"
+            data-testid="td-input-name" />
+          <div id="td-name-err">
+            @if ((studentName.invalid || isWhitespaceName || isTrimmedNameTooShort) && (studentName.touched || studentForm.submitted)) {
+              @if (studentName.errors?.['required'] || isWhitespaceName) {
+                <p class="d32-error-text" data-testid="td-err-name-required">Student name is required.</p>
+              } @else if (studentName.errors?.['minlength'] || isTrimmedNameTooShort) {
+                <p class="d32-error-text" data-testid="td-err-name-minlength">Student name must contain at least 3 characters.</p>
+              } @else if (studentName.errors?.['pattern']) {
+                <p class="d32-error-text" data-testid="td-err-name-pattern">Enter a valid student name.</p>
+              }
+            }
+            @if (backendFieldErrors()['studentName']) {
+              <p class="d32-error-text">{{ backendFieldErrors()['studentName'] }}</p>
+            }
+          </div>
+        </div>
+
+        <!-- Department -->
+        <div class="d27-field">
+          <label for="td-dept">Department<span class="d32-req">*</span></label>
+          <select
+            id="td-dept"
+            name="departmentId"
+            class="d27-input"
+            [(ngModel)]="student.departmentId"
+            #departmentId="ngModel"
+            required
+            [disabled]="submitting() || loadingDepartments() || departments().length === 0"
+            [class.d32-input-error]="departmentId.invalid && (departmentId.touched || studentForm.submitted)"
+            [attr.aria-invalid]="departmentId.invalid && (departmentId.touched || studentForm.submitted)"
+            aria-describedby="td-dept-err"
+            data-testid="td-select-dept">
+            <option value="">
+              {{ loadingDepartments() ? 'Loading departments…' : (departments().length === 0 ? 'No departments available' : 'Select a department') }}
+            </option>
+            @for (dept of departments(); track dept.departmentId) {
+              <option [value]="dept.departmentId">{{ dept.departmentName }}</option>
+            }
+          </select>
+          <div id="td-dept-err">
+            @if (departmentId.invalid && (departmentId.touched || studentForm.submitted)) {
+              <p class="d32-error-text" data-testid="td-err-dept-required">Please select a department.</p>
+            }
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="d27-field">
+          <label for="td-email">Email Address<span class="d32-req">*</span></label>
+          <input
+            id="td-email"
+            name="email"
+            type="email"
+            class="d27-input"
+            placeholder="name@example.com"
+            [(ngModel)]="student.email"
+            #email="ngModel"
+            required
+            email
+            [disabled]="submitting()"
+            [class.d32-input-error]="email.invalid && (email.touched || studentForm.submitted)"
+            [attr.aria-invalid]="email.invalid && (email.touched || studentForm.submitted)"
+            aria-describedby="td-email-err"
+            data-testid="td-input-email" />
+          <div id="td-email-err">
+            @if (email.invalid && (email.touched || studentForm.submitted)) {
+              @if (email.errors?.['required']) {
+                <p class="d32-error-text" data-testid="td-err-email-required">Email is required.</p>
+              } @else if (email.errors?.['email']) {
+                <p class="d32-error-text" data-testid="td-err-email-format">Enter a valid email address.</p>
+              }
+            }
+            @if (backendFieldErrors()['email']) {
+              <p class="d32-error-text">{{ backendFieldErrors()['email'] }}</p>
+            }
+          </div>
+        </div>
+
+        <!-- Marks -->
+        <div class="d27-field">
+          <label for="td-marks">Marks (0–100)<span class="d32-req">*</span></label>
+          <input
+            id="td-marks"
+            name="marks"
+            type="number"
+            min="0"
+            max="100"
+            step="any"
+            class="d27-input"
+            placeholder="0 to 100"
+            [(ngModel)]="student.marks"
+            #marks="ngModel"
+            required
+            [disabled]="submitting()"
+            [class.d32-input-error]="(marks.invalid || isMarksOutOfRangeLow || isMarksOutOfRangeHigh) && (marks.touched || studentForm.submitted)"
+            [attr.aria-invalid]="(marks.invalid || isMarksOutOfRangeLow || isMarksOutOfRangeHigh) && (marks.touched || studentForm.submitted)"
+            aria-describedby="td-marks-err"
+            data-testid="td-input-marks" />
+          <div id="td-marks-err">
+            @if ((marks.invalid || isMarksOutOfRangeLow || isMarksOutOfRangeHigh) && (marks.touched || studentForm.submitted)) {
+              @if (marks.errors?.['required'] && student.marks !== 0) {
+                <p class="d32-error-text" data-testid="td-err-marks-required">Marks are required.</p>
+              } @else if (isMarksOutOfRangeLow) {
+                <p class="d32-error-text" data-testid="td-err-marks-min">Marks cannot be below 0.</p>
+              } @else if (isMarksOutOfRangeHigh) {
+                <p class="d32-error-text" data-testid="td-err-marks-max">Marks cannot exceed 100.</p>
+              }
+            }
+            @if (backendFieldErrors()['marks']) {
+              <p class="d32-error-text">{{ backendFieldErrors()['marks'] }}</p>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="d27-btn-row" style="margin-top: 1.25rem;">
+        <button
+          type="submit"
+          class="d27-btn d27-btn--primary"
+          [disabled]="submitting() || loadingDepartments() || departments().length === 0"
+          data-testid="td-submit-btn">
+          @if (submitting()) {
+            <span class="d31-spinner" style="width: 14px; height: 14px; border-width: 2px;"></span>
+            <span>Registering Student…</span>
+          } @else {
+            Register Student
+          }
+        </button>
+        <button
+          type="button"
+          class="d27-btn d27-btn--outline"
+          [disabled]="submitting()"
+          (click)="resetForm(studentForm)"
+          data-testid="td-reset-btn">
+          Reset Form
+        </button>
+        <button
+          type="button"
+          class="d27-btn d27-btn--outline"
+          [disabled]="submitting()"
+          (click)="cancel()"
+          data-testid="td-cancel-btn">
+          Cancel
+        </button>
+      </div>
+
+      <div class="d32-status-grid" data-testid="td-status-panel">
+        <div class="d32-status-chip">
+          <span class="d27-stat-label">Validity</span>
+          <strong>{{ studentForm.valid && !isWhitespaceName && !isTrimmedNameTooShort && !isMarksOutOfRangeLow && !isMarksOutOfRangeHigh ? 'VALID' : 'INVALID' }}</strong>
+        </div>
+        <div class="d32-status-chip">
+          <span class="d27-stat-label">Pristine / Dirty</span>
+          <strong>{{ studentForm.pristine ? 'Pristine' : 'Dirty' }}</strong>
+        </div>
+        <div class="d32-status-chip">
+          <span class="d27-stat-label">Touched</span>
+          <strong>{{ studentForm.touched ? 'Touched' : 'Untouched' }}</strong>
+        </div>
+        <div class="d32-status-chip">
+          <span class="d27-stat-label">Submitted</span>
+          <strong>{{ studentForm.submitted ? 'Yes' : 'No' }}</strong>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>

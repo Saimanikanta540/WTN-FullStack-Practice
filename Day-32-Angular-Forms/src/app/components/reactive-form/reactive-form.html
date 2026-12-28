@@ -1,1 +1,231 @@
-<p>reactive-form works!</p>
+<section class="main-stack" data-testid="reactive-form-page">
+  <div class="d32-tabs" aria-label="Form approach navigation">
+    <a routerLink="/forms/template-driven" routerLinkActive="d32-tab--active" class="d32-tab">Template-Driven Form</a>
+    <a routerLink="/forms/reactive" routerLinkActive="d32-tab--active" class="d32-tab">Reactive Form</a>
+    <a routerLink="/forms/comparison" routerLinkActive="d32-tab--active" class="d32-tab">Compare Both</a>
+  </div>
+
+  <div class="d27-card">
+    <div class="d27-section-head">
+      <div>
+        <p class="d27-eyebrow">Exercise 2 · ReactiveFormsModule · FormBuilder &amp; Validators</p>
+        <h2 class="d27-title">Student Registration — Reactive Form</h2>
+        <p class="d27-sub">
+          Typed <code>FormGroup</code> with explicit validators, <code>valueChanges</code>,
+          <code>statusChanges</code>, <code>setValue()</code>, and <code>patchValue()</code>.
+        </p>
+      </div>
+      <button
+        type="button"
+        class="d27-btn d27-btn--outline"
+        [disabled]="submitting() || departments().length === 0"
+        (click)="loadDemoValues()"
+        data-testid="rf-demo-btn">
+        Load Demo Values
+      </button>
+    </div>
+
+    @if (deptError()) {
+      <div class="d30-alert d30-alert--error" role="alert" style="margin-top: 0.9rem;" data-testid="rf-dept-error">
+        <span>Unable to load departments: {{ deptError() }}</span>
+        <button type="button" class="d27-btn d27-btn--outline d30-btn-sm" (click)="loadDepartments()" data-testid="rf-retry-depts">
+          Retry
+        </button>
+      </div>
+    }
+
+    @if (createdStudent(); as created) {
+      <div class="d30-alert d30-alert--success" role="status" style="margin-top: 0.9rem;" data-testid="rf-success">
+        <div>
+          <strong>Student registered via Reactive Form!</strong>
+          Server-generated ID: <strong class="d29-mono" data-testid="rf-created-id">#{{ created.studentId }}</strong>
+          · {{ created.studentName }} ({{ created.department?.departmentName ?? 'Unassigned' }}, {{ created.marks }} marks)
+        </div>
+        <div class="d27-btn-row">
+          <a [routerLink]="['/students', created.studentId]" class="d27-btn d27-btn--primary d30-btn-sm" style="text-decoration: none;" data-testid="rf-view-student">
+            View Student
+          </a>
+          <button type="button" class="d27-btn d27-btn--outline d30-btn-sm" (click)="resetForm()">
+            Register Another
+          </button>
+        </div>
+      </div>
+    }
+
+    @if (apiError()) {
+      <div class="d30-alert d30-alert--error" role="alert" style="margin-top: 0.9rem;" data-testid="rf-api-error">
+        {{ apiError() }}
+      </div>
+    }
+
+    <form
+      [formGroup]="studentForm"
+      (ngSubmit)="onSubmit()"
+      novalidate
+      style="margin-top: 1.15rem;"
+      data-testid="rf-form">
+      <div class="d32-form-grid">
+        <!-- Student Name -->
+        <div class="d27-field">
+          <label for="rf-name">Student Name<span class="d32-req">*</span></label>
+          <input
+            id="rf-name"
+            type="text"
+            class="d27-input"
+            placeholder="e.g. Meera Krishnan"
+            formControlName="studentName"
+            [class.d32-input-error]="showError('studentName')"
+            [attr.aria-invalid]="showError('studentName')"
+            aria-describedby="rf-name-err"
+            data-testid="rf-input-name" />
+          <div id="rf-name-err">
+            @if (showError('studentName')) {
+              @if (studentForm.controls.studentName.errors?.['required']) {
+                <p class="d32-error-text" data-testid="rf-err-name-required">Student name is required.</p>
+              } @else if (studentForm.controls.studentName.errors?.['minlength']) {
+                <p class="d32-error-text" data-testid="rf-err-name-minlength">Student name must contain at least 3 characters.</p>
+              } @else if (studentForm.controls.studentName.errors?.['pattern']) {
+                <p class="d32-error-text" data-testid="rf-err-name-pattern">Enter a valid student name.</p>
+              }
+            }
+          </div>
+        </div>
+
+        <!-- Department -->
+        <div class="d27-field">
+          <label for="rf-dept">Department<span class="d32-req">*</span></label>
+          <select
+            id="rf-dept"
+            class="d27-input"
+            formControlName="departmentId"
+            [class.d32-input-error]="showError('departmentId')"
+            [attr.aria-invalid]="showError('departmentId')"
+            aria-describedby="rf-dept-err"
+            data-testid="rf-select-dept">
+            <option [ngValue]="null">
+              {{ loadingDepartments() ? 'Loading departments…' : (departments().length === 0 ? 'No departments available' : 'Select a department') }}
+            </option>
+            @for (dept of departments(); track dept.departmentId) {
+              <option [ngValue]="dept.departmentId">{{ dept.departmentName }}</option>
+            }
+          </select>
+          <div id="rf-dept-err">
+            @if (showError('departmentId')) {
+              <p class="d32-error-text" data-testid="rf-err-dept-required">Please select a department.</p>
+            }
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="d27-field">
+          <label for="rf-email">Email Address<span class="d32-req">*</span></label>
+          <input
+            id="rf-email"
+            type="email"
+            class="d27-input"
+            placeholder="name@example.com"
+            formControlName="email"
+            [class.d32-input-error]="showError('email')"
+            [attr.aria-invalid]="showError('email')"
+            aria-describedby="rf-email-err"
+            data-testid="rf-input-email" />
+          <div id="rf-email-err">
+            @if (showError('email')) {
+              @if (studentForm.controls.email.errors?.['required']) {
+                <p class="d32-error-text" data-testid="rf-err-email-required">Email is required.</p>
+              } @else if (studentForm.controls.email.errors?.['email']) {
+                <p class="d32-error-text" data-testid="rf-err-email-format">Enter a valid email address.</p>
+              } @else if (studentForm.controls.email.errors?.['backend']) {
+                <p class="d32-error-text">{{ studentForm.controls.email.errors?.['backend'] }}</p>
+              }
+            }
+          </div>
+        </div>
+
+        <!-- Marks -->
+        <div class="d27-field">
+          <label for="rf-marks">Marks (0–100)<span class="d32-req">*</span></label>
+          <input
+            id="rf-marks"
+            type="number"
+            min="0"
+            max="100"
+            step="any"
+            class="d27-input"
+            placeholder="0 to 100"
+            formControlName="marks"
+            [class.d32-input-error]="showError('marks')"
+            [attr.aria-invalid]="showError('marks')"
+            aria-describedby="rf-marks-err"
+            data-testid="rf-input-marks" />
+          <div id="rf-marks-err">
+            @if (showError('marks')) {
+              @if (studentForm.controls.marks.errors?.['required']) {
+                <p class="d32-error-text" data-testid="rf-err-marks-required">Marks are required.</p>
+              } @else if (studentForm.controls.marks.errors?.['min']) {
+                <p class="d32-error-text" data-testid="rf-err-marks-min">Marks cannot be below 0.</p>
+              } @else if (studentForm.controls.marks.errors?.['max']) {
+                <p class="d32-error-text" data-testid="rf-err-marks-max">Marks cannot exceed 100.</p>
+              }
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="d27-btn-row" style="margin-top: 1.25rem;">
+        <button
+          type="submit"
+          class="d27-btn d27-btn--primary"
+          [disabled]="submitting() || loadingDepartments() || departments().length === 0"
+          data-testid="rf-submit-btn">
+          @if (submitting()) {
+            <span class="d31-spinner" style="width: 14px; height: 14px; border-width: 2px;"></span>
+            <span>Registering Student…</span>
+          } @else {
+            Register Student
+          }
+        </button>
+        <button
+          type="button"
+          class="d27-btn d27-btn--outline"
+          [disabled]="submitting()"
+          (click)="resetForm()"
+          data-testid="rf-reset-btn">
+          Reset Form
+        </button>
+        <button
+          type="button"
+          class="d27-btn d27-btn--outline"
+          [disabled]="submitting()"
+          (click)="cancel()"
+          data-testid="rf-cancel-btn">
+          Cancel
+        </button>
+      </div>
+    </form>
+
+    <div class="d32-status-grid" data-testid="rf-status-panel">
+      <div class="d32-status-chip">
+        <span class="d27-stat-label">Validation Status</span>
+        <strong data-testid="rf-status-value">{{ formStatus() }}</strong>
+      </div>
+      <div class="d32-status-chip">
+        <span class="d27-stat-label">Pristine / Dirty</span>
+        <strong>{{ studentForm.pristine ? 'Pristine' : 'Dirty' }}</strong>
+      </div>
+      <div class="d32-status-chip">
+        <span class="d27-stat-label">Touched</span>
+        <strong>{{ studentForm.touched ? 'Touched' : 'Untouched' }}</strong>
+      </div>
+      <div class="d32-status-chip">
+        <span class="d27-stat-label">valueChanges Events</span>
+        <strong class="d29-mono">{{ valueChangeCount() }}</strong>
+      </div>
+    </div>
+    <p class="d27-sub" style="margin-top: 0.6rem; font-size: 0.8rem;">
+      Note: Synchronous validators keep status <code>VALID</code> / <code>INVALID</code>; HTTP
+      submission state is tracked separately via the <code>submitting</code> signal.
+      Recent status transitions: <span class="d29-mono">{{ statusHistory().join(' ← ') }}</span>
+    </p>
+  </div>
+</section>

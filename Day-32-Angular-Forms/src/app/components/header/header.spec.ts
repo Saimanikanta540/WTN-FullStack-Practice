@@ -4,7 +4,7 @@ import { Header } from './header';
 import { routes } from '../../app.routes';
 
 describe('Header', () => {
-  it('renders Day 31 navigation links using RouterLink', async () => {
+  it('renders Day 32 navigation links using RouterLink', async () => {
     await TestBed.configureTestingModule({
       imports: [Header],
       providers: [provideRouter(routes)],
@@ -14,6 +14,7 @@ describe('Header', () => {
     expect(f.nativeElement.querySelector('[data-testid="nav-home"]')).not.toBeNull();
     expect(f.nativeElement.querySelector('[data-testid="nav-students"]')).not.toBeNull();
     expect(f.nativeElement.querySelector('[data-testid="nav-add-student"]')).not.toBeNull();
+    expect(f.nativeElement.querySelector('[data-testid="nav-forms"]')).not.toBeNull();
     expect(f.nativeElement.querySelector('[data-testid="nav-learning"]')).not.toBeNull();
   });
 });

@@ -8,7 +8,7 @@
       <a [routerLink]="['/students', studentId()]">#{{ studentId() }}</a>
       <span>/</span>
     }
-    <span>Edit</span>
+    <span>Edit (Reactive Form)</span>
   </nav>
 
   @if (loading()) {
@@ -34,14 +34,124 @@
       </a>
     </div>
   } @else {
-    <app-student-editor
-      mode="edit"
-      [initialStudent]="student()"
-      [departments]="departments()"
-      [errorMessage]="errorMessage()"
-      [saving]="saving()"
-      (save)="onSave($event)"
-      (cancel)="onCancel()">
-    </app-student-editor>
+    <div class="d27-card" style="border: 2px solid var(--color-accent); background: #f8fbff;">
+      <p class="d27-eyebrow">PUT /api/students/{{ studentId() }} · Reactive Forms (patchValue)</p>
+      <h2 class="d27-title">Edit Student #{{ studentId() }}</h2>
+      <p class="d27-sub">
+        Student ID is immutable and preserved on save. Use <em>Reset Changes</em> to restore loaded
+        values without calling the backend.
+      </p>
+
+      @if (errorMessage()) {
+        <div class="d30-alert d30-alert--error" role="alert" style="margin-top: 0.9rem;" data-testid="edit-api-error">
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <form [formGroup]="editForm" (ngSubmit)="onSubmit()" novalidate style="margin-top: 1.1rem;" data-testid="edit-form">
+        <div class="d32-form-grid">
+          <div class="d27-field">
+            <label for="edit-id">Student ID (Immutable)</label>
+            <input
+              id="edit-id"
+              type="text"
+              class="d27-input d30-readonly"
+              [value]="studentId()"
+              readonly
+              data-testid="edit-input-id" />
+          </div>
+
+          <div class="d27-field">
+            <label for="edit-name">Student Name<span class="d32-req">*</span></label>
+            <input
+              id="edit-name"
+              type="text"
+              class="d27-input"
+              formControlName="studentName"
+              [class.d32-input-error]="showError('studentName')"
+              [attr.aria-invalid]="showError('studentName')"
+              data-testid="edit-input-name" />
+            @if (showError('studentName')) {
+              @if (editForm.controls.studentName.errors?.['required']) {
+                <p class="d32-error-text">Student name is required.</p>
+              } @else if (editForm.controls.studentName.errors?.['minlength']) {
+                <p class="d32-error-text">Student name must contain at least 3 characters.</p>
+              } @else if (editForm.controls.studentName.errors?.['pattern']) {
+                <p class="d32-error-text">Enter a valid student name.</p>
+              }
+            }
+          </div>
+
+          <div class="d27-field">
+            <label for="edit-email">Email<span class="d32-req">*</span></label>
+            <input
+              id="edit-email"
+              type="email"
+              class="d27-input"
+              formControlName="email"
+              [class.d32-input-error]="showError('email')"
+              [attr.aria-invalid]="showError('email')"
+              data-testid="edit-input-email" />
+            @if (showError('email')) {
+              @if (editForm.controls.email.errors?.['required']) {
+                <p class="d32-error-text">Email is required.</p>
+              } @else if (editForm.controls.email.errors?.['email']) {
+                <p class="d32-error-text">Enter a valid email address.</p>
+              }
+            }
+          </div>
+
+          <div class="d27-field">
+            <label for="edit-marks">Marks (0–100)<span class="d32-req">*</span></label>
+            <input
+              id="edit-marks"
+              type="number"
+              min="0"
+              max="100"
+              step="any"
+              class="d27-input"
+              formControlName="marks"
+              [class.d32-input-error]="showError('marks')"
+              [attr.aria-invalid]="showError('marks')"
+              data-testid="edit-input-marks" />
+            @if (showError('marks')) {
+              @if (editForm.controls.marks.errors?.['required']) {
+                <p class="d32-error-text">Marks are required.</p>
+              } @else if (editForm.controls.marks.errors?.['min']) {
+                <p class="d32-error-text" data-testid="edit-err-marks-min">Marks cannot be below 0.</p>
+              } @else if (editForm.controls.marks.errors?.['max']) {
+                <p class="d32-error-text" data-testid="edit-err-marks-max">Marks cannot exceed 100.</p>
+              }
+            }
+          </div>
+
+          <div class="d27-field">
+            <label for="edit-dept">Department</label>
+            <select
+              id="edit-dept"
+              class="d27-input"
+              formControlName="departmentId"
+              data-testid="edit-select-dept">
+              <option [ngValue]="null">Unassigned</option>
+              @for (dept of departments(); track dept.departmentId) {
+                <option [ngValue]="dept.departmentId">{{ dept.departmentName }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <div class="d27-btn-row" style="margin-top: 1.25rem;">
+          <button type="submit" class="d27-btn d27-btn--primary" [disabled]="saving()" data-testid="edit-save-btn">
+            {{ saving() ? 'Updating Student…' : 'Save Changes' }}
+          </button>
+          <button type="button" class="d27-btn d27-btn--outline" [disabled]="saving()" (click)="resetChanges()" data-testid="edit-reset-btn">
+            Reset Changes
+          </button>
+          <button type="button" class="d27-btn d27-btn--outline" [disabled]="saving()" (click)="onCancel()" data-testid="edit-cancel-btn">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
   }
 </section>

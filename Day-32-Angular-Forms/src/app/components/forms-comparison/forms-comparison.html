@@ -1,1 +1,79 @@
-<p>forms-comparison works!</p>
+<section class="main-stack" data-testid="forms-comparison-page">
+  <div class="d32-tabs" aria-label="Form approach navigation">
+    <a routerLink="/forms/template-driven" routerLinkActive="d32-tab--active" class="d32-tab">Template-Driven Form</a>
+    <a routerLink="/forms/reactive" routerLinkActive="d32-tab--active" class="d32-tab">Reactive Form</a>
+    <a routerLink="/forms/comparison" routerLinkActive="d32-tab--active" class="d32-tab">Compare Both</a>
+  </div>
+
+  <div class="d27-card">
+    <p class="d27-eyebrow">Angular Forms Architecture Guide</p>
+    <h2 class="d27-title">Template-Driven vs. Reactive Forms</h2>
+    <p class="d27-sub">
+      Neither approach is universally better — choose based on form complexity, testability needs,
+      and how dynamically fields change at runtime.
+    </p>
+
+    <div class="d27-table-wrap" style="margin-top: 1rem;">
+      <table class="d27-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Template-Driven Forms</th>
+            <th>Reactive Forms</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Module</strong></td><td class="d29-mono">FormsModule</td><td class="d29-mono">ReactiveFormsModule</td></tr>
+          <tr><td><strong>Form Definition</strong></td><td>HTML template</td><td>TypeScript class</td></tr>
+          <tr><td><strong>Binding</strong></td><td class="d29-mono">[(ngModel)]</td><td class="d29-mono">formControlName</td></tr>
+          <tr><td><strong>Form Object</strong></td><td class="d29-mono">NgForm</td><td class="d29-mono">FormGroup / FormControl</td></tr>
+          <tr><td><strong>Validation</strong></td><td>Template directives (<code>required</code>, <code>minlength</code>)</td><td class="d29-mono">Validators.*</td></tr>
+          <tr><td><strong>Data Updates</strong></td><td>Two-way binding</td><td>Explicit (<code>setValue</code>, <code>patchValue</code>)</td></tr>
+          <tr><td><strong>Observability</strong></td><td>Implicit template refs</td><td class="d29-mono">valueChanges / statusChanges</td></tr>
+          <tr><td><strong>Unit Testing</strong></td><td>More template-dependent</td><td>Direct model-level testing</td></tr>
+          <tr><td><strong>Best Suited For</strong></td><td>Simple registration &amp; contact forms</td><td>Complex, dynamic, multi-step forms</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="d27-btn-row" style="margin-top: 1.1rem;">
+      <a routerLink="/forms/template-driven" class="d27-btn d27-btn--primary" style="text-decoration: none;">
+        Try Template-Driven Form
+      </a>
+      <a routerLink="/forms/reactive" class="d27-btn d27-btn--accent" style="text-decoration: none;">
+        Try Reactive Form
+      </a>
+    </div>
+  </div>
+
+  <div class="d27-grid-2">
+    <div class="d27-card">
+      <p class="d27-eyebrow">Template-Driven Snippet</p>
+      <h3 class="d27-title" style="font-size: 1.05rem;">Directives in HTML</h3>
+      <pre class="d27-code">&lt;input name="studentName"
+  [(ngModel)]="student.studentName"
+  #studentName="ngModel"
+  required minlength="3"
+  [pattern]="namePattern" /&gt;</pre>
+    </div>
+    <div class="d27-card">
+      <p class="d27-eyebrow">Reactive Snippet</p>
+      <h3 class="d27-title" style="font-size: 1.05rem;">Explicit FormBuilder Model</h3>
+      <pre class="d27-code">studentName: this.fb.nonNullable.control('', [
+  Validators.required,
+  nonWhitespaceValidator(),
+  trimmedPatternValidator(STUDENT_NAME_PATTERN),
+])</pre>
+    </div>
+  </div>
+
+  <div class="d27-card">
+    <p class="d27-eyebrow">Angular Form Control States</p>
+    <h3 class="d27-title" style="font-size: 1.1rem;">Understanding Validation &amp; Interaction States</h3>
+    <p class="d27-sub">
+      <code>valid</code> / <code>invalid</code> track validation rules; <code>pristine</code> / <code>dirty</code> track value edits;
+      <code>touched</code> / <code>untouched</code> track blur interaction; <code>submitted</code> tracks submission attempts;
+      <code>pending</code> applies only when <em>async validators</em> are executing (not ordinary HTTP submits).
+    </p>
+  </div>
+</section>

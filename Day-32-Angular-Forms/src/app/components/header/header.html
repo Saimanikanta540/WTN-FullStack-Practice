@@ -10,7 +10,7 @@
       />
       <div class="brand-text">
         <h1 class="brand-title">EduManage Angular</h1>
-        <p class="brand-subtitle">Day 31 — Routing &amp; Spring Boot REST API</p>
+        <p class="brand-subtitle">Day 32 — Template-Driven &amp; Reactive Forms</p>
       </div>
     </a>
 
@@ -47,12 +47,20 @@
         Students
       </a>
       <a
-        routerLink="/add-student"
+        routerLink="/forms/template-driven"
         routerLinkActive="d31-nav-link--active"
         class="d31-nav-link"
         (click)="closeMenu()"
         data-testid="nav-add-student">
         Add Student
+      </a>
+      <a
+        routerLink="/forms/comparison"
+        routerLinkActive="d31-nav-link--active"
+        class="d31-nav-link"
+        (click)="closeMenu()"
+        data-testid="nav-forms">
+        Angular Forms
       </a>
       <a
         routerLink="/learning"

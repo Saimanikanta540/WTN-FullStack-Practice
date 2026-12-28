@@ -1,0 +1,93 @@
+node.exe : (node:23884) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+At C:\Users\saipa\AppData\Roaming\npm\npx.ps1:24 char:5
++     & "node$exe"  "$basedir/node_modules/npm/bin/npx-cli.js" $args
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:23884) [D...ts.F_OK instead:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+Day-32-Angular-Forms
+
+□ Reference Data
+└ GET Departments
+  GET http://localhost:8000/departments [200 OK, 365B, 87ms]
+  √  Status 200 OK
+  √  At least one department
+
+└ GET Students
+  GET http://localhost:8000/students [200 OK, 2.89kB, 76ms]
+  √  Status 200 OK
+  √  Returns array
+
+□ Validation Rules
+└ POST Invalid Email
+  POST http://localhost:8000/students [400 Bad Request, 325B, 268ms]
+  √  Status 400 Bad Request
+  √  email fieldError present
+
+└ POST Missing Student Name
+  POST http://localhost:8000/students [400 Bad Request, 331B, 39ms]
+  √  Status 400 Bad Request
+  √  studentName fieldError present
+
+└ POST Marks Below Zero
+  POST http://localhost:8000/students [400 Bad Request, 325B, 16ms]
+  √  Status 400 Bad Request
+  √  marks fieldError present
+
+└ POST Marks Above 100
+  POST http://localhost:8000/students [400 Bad Request, 326B, 13ms]
+  √  Status 400 Bad Request
+  √  marks fieldError present
+
+□ Registration & Cleanup Lifecycle
+└ POST Valid Student
+  POST http://localhost:8000/students [201 Created, 375B, 466ms]
+  √  Status 201 Created
+  √  Generated ID returned
+
+└ POST Duplicate Email
+  POST http://localhost:8000/students [409 Conflict, 307B, 34ms]
+  √  Status 409 Conflict
+  √  Duplicate email message
+
+└ GET Created Student
+  GET http://localhost:8000/students/49 [200 OK, 370B, 20ms]
+  √  Status 200 OK
+  √  Matches studentId
+
+└ PUT Valid Student Update
+  PUT http://localhost:8000/students/49 [200 OK, 370B, 114ms]
+  √  Status 200 OK
+  √  Updated marks persisted
+
+└ PUT Invalid Student Update
+  PUT http://localhost:8000/students/49 [400 Bad Request, 408B, 21ms]
+  √  Status 400 Bad Request
+  √  Includes fieldErrors
+
+└ DELETE Temporary Test Student
+  DELETE http://localhost:8000/students/49 [204 No Content, 112B, 55ms]
+  √  Status 204 No Content
+
+┌─────────────────────────┬────────────────────┬────────────────────┐
+│                         │           executed │             failed │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              iterations │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│                requests │                 12 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│            test-scripts │                 12 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│      prerequest-scripts │                  0 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              assertions │                 23 │                  0 │
+├─────────────────────────┴────────────────────┴────────────────────┤
+│ total run duration: 2.5s                                          │
+├───────────────────────────────────────────────────────────────────┤
+│ total data received: 4.69kB (approx)                              │
+├───────────────────────────────────────────────────────────────────┤
+│ average response time: 100ms [min: 13ms, max: 466ms, s.d.: 129ms] │
+└───────────────────────────────────────────────────────────────────┘

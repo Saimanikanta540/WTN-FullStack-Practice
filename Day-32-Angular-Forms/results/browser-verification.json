@@ -1,0 +1,258 @@
+{
+  "timestamp": "2026-12-28T20:23:12.946Z",
+  "frontendUrl": "http://localhost:4200",
+  "backendUrl": "http://localhost:8000",
+  "passedCount": 29,
+  "totalChecks": 29,
+  "tdCreatedId": 51,
+  "rfCreatedId": 52,
+  "unexpectedConsoleErrors": 0,
+  "pageExceptions": 0,
+  "overflowResults": [
+    {
+      "width": 1440,
+      "scrollW": 1425,
+      "innerW": 1440,
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "scrollW": 1009,
+      "innerW": 1024,
+      "ok": true
+    },
+    {
+      "width": 768,
+      "scrollW": 768,
+      "innerW": 768,
+      "ok": true
+    },
+    {
+      "width": 390,
+      "scrollW": 390,
+      "innerW": 390,
+      "ok": true
+    }
+  ],
+  "checks": [
+    {
+      "id": 1,
+      "name": "Forms comparison route opens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 2,
+      "name": "Template-driven route loads live backend departments",
+      "passed": true,
+      "detail": "departments=4"
+    },
+    {
+      "id": 3,
+      "name": "TD required validation messages shown on invalid submit",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 4,
+      "name": "TD minlength validation works",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 5,
+      "name": "TD pattern validation works",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 6,
+      "name": "TD email validation works",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 7,
+      "name": "TD min marks validation works",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 8,
+      "name": "TD max marks validation works",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 9,
+      "name": "TD treats zero marks as valid (not falsy)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 10,
+      "name": "TD registration POST persists in MySQL",
+      "passed": true,
+      "detail": "tdId=51"
+    },
+    {
+      "id": 11,
+      "name": "TD reset clears form & messages cleanly",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 12,
+      "name": "RF required validation works on submit",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 13,
+      "name": "RF minlength validation works",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 14,
+      "name": "RF pattern validation works",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 15,
+      "name": "RF email validation works",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 16,
+      "name": "RF min marks validation works",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 17,
+      "name": "RF max marks validation works",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 18,
+      "name": "RF Load Demo Values fills valid form without submitting",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 19,
+      "name": "RF registration POST persists in MySQL",
+      "passed": true,
+      "detail": "rfId=52"
+    },
+    {
+      "id": 20,
+      "name": "RF duplicate email preserves values and displays 409 error",
+      "passed": true,
+      "detail": "Email is already registered"
+    },
+    {
+      "id": 21,
+      "name": "Simulated network error handled gracefully (status 0)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 22,
+      "name": "RF reset restores empty pristine state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 23,
+      "name": "Reactive edit validates max marks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 24,
+      "name": "Reset Changes restores originally loaded value (92)",
+      "passed": true,
+      "detail": "marks=92"
+    },
+    {
+      "id": 25,
+      "name": "Reactive edit PUT persists updated values",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 26,
+      "name": "Student list displays both new persisted records (14 total)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 27,
+      "name": "No horizontal overflow at 1440/1024/768/390",
+      "passed": true,
+      "detail": "[{\"width\":1440,\"scrollW\":1425,\"innerW\":1440,\"ok\":true},{\"width\":1024,\"scrollW\":1009,\"innerW\":1024,\"ok\":true},{\"width\":768,\"scrollW\":768,\"innerW\":768,\"ok\":true},{\"width\":390,\"scrollW\":390,\"innerW\":390,\"ok\":true}]"
+    },
+    {
+      "id": 28,
+      "name": "Temporary E2E test records cleaned up cleanly",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 29,
+      "name": "No unexpected browser console errors or page exceptions",
+      "passed": true,
+      "detail": "unexpected=0, exceptions=0"
+    }
+  ],
+  "screenshotsCaptured": [
+    "01-angular-application-running.png",
+    "02-forms-overview.png",
+    "03-template-driven-form.png",
+    "04-template-driven-required-validation.png",
+    "05-template-driven-minlength-validation.png",
+    "06-template-driven-pattern-validation.png",
+    "07-template-driven-email-validation.png",
+    "08-template-driven-min-validation.png",
+    "09-template-driven-max-validation.png",
+    "10-template-driven-valid-form.png",
+    "11-template-driven-registration-success.png",
+    "12-template-driven-reset.png",
+    "13-reactive-form.png",
+    "14-reactive-required-validation.png",
+    "15-reactive-minlength-validation.png",
+    "16-reactive-pattern-validation.png",
+    "17-reactive-email-validation.png",
+    "18-reactive-min-validation.png",
+    "19-reactive-max-validation.png",
+    "20-reactive-demo-values.png",
+    "21-reactive-form-status.png",
+    "22-reactive-valid-form.png",
+    "23-reactive-registration-success.png",
+    "24-reactive-reset.png",
+    "25-backend-department-options.png",
+    "26-submission-loading-state.png",
+    "27-duplicate-email-error.png",
+    "28-backend-connection-error.png",
+    "29-reactive-edit-form.png",
+    "30-edit-validation-error.png",
+    "31-student-updated-successfully.png",
+    "32-reset-changes.png",
+    "33-forms-comparison.png",
+    "34-student-list-after-registration.png",
+    "35-postman-validation-results.png",
+    "36-postman-registration-results.png",
+    "37-mysql-template-driven-record.png",
+    "38-mysql-reactive-form-record.png",
+    "39-mysql-updated-record.png",
+    "40-mysql-cleanup-verification.png",
+    "41-responsive-mobile.png",
+    "42-production-build.png",
+    "43-automated-test-results.png"
+  ]
+}

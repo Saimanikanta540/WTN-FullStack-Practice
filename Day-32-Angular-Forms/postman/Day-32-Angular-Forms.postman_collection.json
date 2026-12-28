@@ -1,0 +1,242 @@
+{
+  "info": {
+    "name": "Day-32-Angular-Forms",
+    "description": "Verified backend validation & CRUD collection for WTN Day 32 (reusing Day-04-Exception-Handling on http://localhost:8000).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000" },
+    { "key": "departmentId", "value": "1" },
+    { "key": "studentId", "value": "" },
+    { "key": "testEmail", "value": "day32.postman.valid@example.test" }
+  ],
+  "item": [
+    {
+      "name": "Reference Data",
+      "item": [
+        {
+          "name": "GET Departments",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/departments" },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                "const list = pm.response.json();",
+                "pm.test('At least one department', () => { pm.expect(Array.isArray(list)).to.be.true; pm.expect(list.length).to.be.greaterThan(0); });",
+                "if (list.length > 0) pm.collectionVariables.set('departmentId', String(list[0].departmentId));"
+              ]
+            }
+          }]
+        },
+        {
+          "name": "GET Students",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/students" },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                "pm.test('Returns array', () => pm.expect(Array.isArray(pm.response.json())).to.be.true);"
+              ]
+            }
+          }]
+        }
+      ]
+    },
+    {
+      "name": "Validation Rules",
+      "item": [
+        {
+          "name": "POST Invalid Email",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"studentName\": \"Valid Name\",\n  \"email\": \"bad-email\",\n  \"marks\": 75,\n  \"department\": { \"departmentId\": {{departmentId}} }\n}" },
+            "url": "{{baseUrl}}/students"
+          },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));",
+                "pm.test('email fieldError present', () => pm.expect(pm.response.json().fieldErrors).to.have.property('email'));"
+              ]
+            }
+          }]
+        },
+        {
+          "name": "POST Missing Student Name",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"studentName\": \"   \",\n  \"email\": \"missingname.d32@example.test\",\n  \"marks\": 75\n}" },
+            "url": "{{baseUrl}}/students"
+          },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));",
+                "pm.test('studentName fieldError present', () => pm.expect(pm.response.json().fieldErrors).to.have.property('studentName'));"
+              ]
+            }
+          }]
+        },
+        {
+          "name": "POST Marks Below Zero",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"studentName\": \"Negative Marks\",\n  \"email\": \"negmarks.d32@example.test\",\n  \"marks\": -5\n}" },
+            "url": "{{baseUrl}}/students"
+          },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));",
+                "pm.test('marks fieldError present', () => pm.expect(pm.response.json().fieldErrors).to.have.property('marks'));"
+              ]
+            }
+          }]
+        },
+        {
+          "name": "POST Marks Above 100",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"studentName\": \"High Marks\",\n  \"email\": \"highmarks.d32@example.test\",\n  \"marks\": 120\n}" },
+            "url": "{{baseUrl}}/students"
+          },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));",
+                "pm.test('marks fieldError present', () => pm.expect(pm.response.json().fieldErrors).to.have.property('marks'));"
+              ]
+            }
+          }]
+        }
+      ]
+    },
+    {
+      "name": "Registration & Cleanup Lifecycle",
+      "item": [
+        {
+          "name": "POST Valid Student",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"studentName\": \"Day32 Postman Student\",\n  \"email\": \"{{testEmail}}\",\n  \"marks\": 87,\n  \"department\": { \"departmentId\": {{departmentId}} }\n}" },
+            "url": "{{baseUrl}}/students"
+          },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+                "const body = pm.response.json();",
+                "pm.test('Generated ID returned', () => pm.expect(body.studentId).to.be.a('number'));",
+                "pm.collectionVariables.set('studentId', String(body.studentId));"
+              ]
+            }
+          }]
+        },
+        {
+          "name": "POST Duplicate Email",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"studentName\": \"Duplicate Email Test\",\n  \"email\": \"{{testEmail}}\",\n  \"marks\": 70,\n  \"department\": { \"departmentId\": {{departmentId}} }\n}" },
+            "url": "{{baseUrl}}/students"
+          },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status 409 Conflict', () => pm.response.to.have.status(409));",
+                "pm.test('Duplicate email message', () => pm.expect(pm.response.json().message.toLowerCase()).to.include('already'));"
+              ]
+            }
+          }]
+        },
+        {
+          "name": "GET Created Student",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/students/{{studentId}}" },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                "pm.test('Matches studentId', () => pm.expect(String(pm.response.json().studentId)).to.eql(pm.collectionVariables.get('studentId')));"
+              ]
+            }
+          }]
+        },
+        {
+          "name": "PUT Valid Student Update",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"studentName\": \"Day32 Postman Updated\",\n  \"email\": \"{{testEmail}}\",\n  \"marks\": 93,\n  \"department\": { \"departmentId\": {{departmentId}} }\n}" },
+            "url": "{{baseUrl}}/students/{{studentId}}"
+          },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status 200 OK', () => pm.response.to.have.status(200));",
+                "pm.test('Updated marks persisted', () => pm.expect(pm.response.json().marks).to.eql(93));"
+              ]
+            }
+          }]
+        },
+        {
+          "name": "PUT Invalid Student Update",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"studentName\": \"\",\n  \"email\": \"invalid\",\n  \"marks\": 150\n}" },
+            "url": "{{baseUrl}}/students/{{studentId}}"
+          },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status 400 Bad Request', () => pm.response.to.have.status(400));",
+                "pm.test('Includes fieldErrors', () => pm.expect(pm.response.json().fieldErrors).to.be.an('object'));"
+              ]
+            }
+          }]
+        },
+        {
+          "name": "DELETE Temporary Test Student",
+          "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/students/{{studentId}}" },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status 204 No Content', () => pm.response.to.have.status(204));"
+              ]
+            }
+          }]
+        }
+      ]
+    }
+  ]
+}
+

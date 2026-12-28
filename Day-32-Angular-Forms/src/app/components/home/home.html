@@ -1,22 +1,25 @@
 <section class="main-stack" aria-labelledby="welcome-heading" data-testid="home-component">
   <div class="welcome-card">
-    <p class="eyebrow">Wipro TalentNext · Day 31</p>
-    <h2 id="welcome-heading" class="welcome-title">EduManage Angular — Routing &amp; REST API Integration</h2>
+    <p class="eyebrow">Wipro TalentNext · Day 32</p>
+    <h2 id="welcome-heading" class="welcome-title">EduManage Angular — Forms &amp; Validation</h2>
     <p class="welcome-lead">
-      Multi-page Angular 21 application connected directly to the Spring Boot
+      Implements both <strong>Template-Driven Forms</strong> (<code>FormsModule</code>, <code>ngForm</code>, <code>ngModel</code>)
+      and <strong>Reactive Forms</strong> (<code>ReactiveFormsModule</code>, <code>FormBuilder</code>, <code>FormGroup</code>,
+      <code>Validators</code>) with all six validations submitting directly to the Spring Boot
       <code>Day-04-Exception-Handling</code> REST API backed by MySQL (<code>studentdb</code>).
-      Demonstrates <code>RouterLink</code>, <code>RouterOutlet</code>, dynamic route parameters
-      (<code>/students/:id</code>), <code>HttpClient</code> CRUD, loading indicators, and error handling.
     </p>
     <div class="d27-btn-row" style="margin-top: 1.15rem;">
-      <a routerLink="/students" class="d27-btn d27-btn--primary" style="text-decoration: none;" data-testid="home-view-students">
+      <a routerLink="/forms/template-driven" class="d27-btn d27-btn--primary" style="text-decoration: none;" data-testid="home-template-form">
+        Template-Driven Form
+      </a>
+      <a routerLink="/forms/reactive" class="d27-btn d27-btn--accent" style="text-decoration: none;" data-testid="home-reactive-form">
+        Reactive Form
+      </a>
+      <a routerLink="/forms/comparison" class="d27-btn d27-btn--outline" style="text-decoration: none;" data-testid="home-comparison">
+        Compare Forms
+      </a>
+      <a routerLink="/students" class="d27-btn d27-btn--outline" style="text-decoration: none;" data-testid="home-view-students">
         View Students
-      </a>
-      <a routerLink="/add-student" class="d27-btn d27-btn--accent" style="text-decoration: none;" data-testid="home-add-student">
-        + Add Student
-      </a>
-      <a routerLink="/learning" class="d27-btn d27-btn--outline" style="text-decoration: none;" data-testid="home-learning">
-        Learning Archive (Days 26–30)
       </a>
     </div>
   </div>
@@ -39,9 +42,8 @@
 
       @if (connectivity() === 'connected') {
         <p class="d27-note" data-testid="home-connected-info">
-          Successfully queried <code>GET /api/students</code> via proxy to
-          <code>http://localhost:8000/students</code>. Live MySQL records found:
-          <strong>{{ studentCount() }}</strong>.
+          Connected via proxy <code>/api</code> → <code>http://localhost:8000</code>. Live MySQL
+          records found: <strong>{{ studentCount() }}</strong>.
         </p>
       } @else if (connectivity() === 'offline') {
         <div class="d30-alert d30-alert--error" style="margin-top: 0.75rem;" data-testid="home-offline-error">
@@ -56,22 +58,22 @@
     </article>
 
     <article class="d27-card">
-      <p class="d27-eyebrow">Full-Stack Request Flow</p>
-      <h3 class="d27-title" style="font-size: 1.15rem;">End-to-End Architecture</h3>
+      <p class="d27-eyebrow">Form Submission Pipeline</p>
+      <h3 class="d27-title" style="font-size: 1.15rem;">Client + Server Validation Flow</h3>
       <div class="d29-timeline" style="margin-top: 0.85rem;">
-        <span class="d29-step">Angular Router</span>
+        <span class="d29-step">User Input</span>
         <span class="d29-arrow">→</span>
-        <span class="d29-step">HttpClient</span>
+        <span class="d29-step">Angular Validators</span>
         <span class="d29-arrow">→</span>
-        <span class="d29-step d29-step--init">Spring Boot</span>
+        <span class="d29-step d29-step--init">HttpClient</span>
         <span class="d29-arrow">→</span>
-        <span class="d29-step d29-step--check">Spring Data JPA</span>
+        <span class="d29-step d29-step--check">Spring Boot &#64;Valid</span>
         <span class="d29-arrow">→</span>
         <span class="d29-step">MySQL</span>
       </div>
       <p class="d27-sub" style="margin-top: 0.75rem;">
-        Unlike Day 30's in-memory signal array, every create, edit, and delete persists inside
-        MySQL <code>studentdb.students</code> and survives browser reloads.
+        Client validation gives immediate UX feedback; backend Bean Validation and database
+        constraints remain the authoritative source of truth.
       </p>
     </article>
   </div>

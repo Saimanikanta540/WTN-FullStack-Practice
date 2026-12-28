@@ -2,9 +2,10 @@ import { Routes } from '@angular/router';
 import { Home } from './components/home/home';
 import { StudentManagement } from './components/student-management/student-management';
 import { StudentDetails } from './components/student-details/student-details';
-import { StudentRegistration } from './components/student-registration/student-registration';
 import { StudentEdit } from './components/student-edit/student-edit';
-import { Learning } from './components/learning/learning';
+import { TemplateDrivenForm } from './components/template-driven-form/template-driven-form';
+import { ReactiveForm } from './components/reactive-form/reactive-form';
+import { FormsComparison } from './components/forms-comparison/forms-comparison';
 import { NotFound } from './components/not-found/not-found';
 
 export const routes: Routes = [
@@ -26,7 +27,7 @@ export const routes: Routes = [
   {
     path: 'students/:id/edit',
     component: StudentEdit,
-    title: 'Edit Student — EduManage Angular',
+    title: 'Edit Student (Reactive) — EduManage Angular',
   },
   {
     path: 'students/:id',
@@ -35,12 +36,28 @@ export const routes: Routes = [
   },
   {
     path: 'add-student',
-    component: StudentRegistration,
-    title: 'Add Student — EduManage Angular',
+    redirectTo: 'forms/template-driven',
+    pathMatch: 'full',
+  },
+  {
+    path: 'forms/template-driven',
+    component: TemplateDrivenForm,
+    title: 'Template-Driven Form — EduManage Angular',
+  },
+  {
+    path: 'forms/reactive',
+    component: ReactiveForm,
+    title: 'Reactive Form — EduManage Angular',
+  },
+  {
+    path: 'forms/comparison',
+    component: FormsComparison,
+    title: 'Forms Comparison — EduManage Angular',
   },
   {
     path: 'learning',
-    component: Learning,
+    loadComponent: () =>
+      import('./components/learning/learning').then((m) => m.Learning),
     title: 'Learning Lab — EduManage Angular',
   },
   {
