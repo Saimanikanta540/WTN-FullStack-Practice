@@ -75,3 +75,9 @@ flowchart TB
 Use a Resilience4j circuit breaker per caller and remote operation. Start with 1 s connect and 2 s read timeouts, a 10-call window, at least 5 calls and a 50% failure threshold. Count connection errors, timeouts and upstream 5xx. Exclude business 4xx. Open for 15 s, then allow two half-open probes. Disable automatic request retries.
 
 Return `503 PROPERTY_SERVICE_UNAVAILABLE` for a failed property dependency or open circuit. Do not save an unverified visit or enquiry. Only a successful lookup with zero matches yields `200` and an empty page. The UI should offer retry. Kafka outages leave committed changes intact and notifications pending under the [delivery policy](KAFKA_EVENTS.md).
+
+## Browser application
+
+The [Vite client](../frontend/README.md) runs on localhost:5173. Google Stitch and Figma were intentionally skipped. React Router gates portal routes by the in-memory account role. The Gateway and downstream services retain authorization authority. A shared Axios instance targets the configured Gateway, attaches the in-memory bearer token and clears it after expiry, logout or authenticated 401. Reloading requires sign-in. Image requests accept only listing image paths, use authenticated blobs and revoke object URLs on cleanup.
+
+Search filters live in the URL. Portal lists use server paging. Overview cards read account and listing statistics or filtered totals. Upcoming visits show up to four future slots from the newest 100 confirmed records. The inbox and unread badge poll every 30 seconds. Other lists refresh on local writes, navigation or explicit reload. Profile updates include version and listing changes use If-Match. All appointments use India time with a +05:30 offset.

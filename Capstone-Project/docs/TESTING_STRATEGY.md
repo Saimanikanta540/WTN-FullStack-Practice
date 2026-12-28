@@ -34,3 +34,9 @@ Use GenAI to suggest cases, explain failures and review code or API docs with re
 - [ ] Latest [tested Postman export](../postman/), checked against the workspace and rerun after import.
 - [ ] Preserved execution reports and [actual screenshots](../screenshots/) indexed directly in the [README](../README.md).
 - [ ] Demonstration video or live demonstration covering the walkthrough and viva topics.
+
+## Frontend checks, 28 December 2026
+
+Run commands in [frontend](../frontend/README.md). On 28 December 2026 npm run lint and npm run build succeeded, npm audit reported zero vulnerabilities and git diff --check passed. Eight Vitest/React Testing Library checks cover authorization, login expiry, pending signup, search parameters and ranges, retries, upload limits and slot boundaries. Nine Playwright checks passed in desktop Chrome with responsive viewports. Public screens were checked at 360, 390, 768, 1024, 1280 and 1440 px. Two role walkthroughs at 390 and 1280 px exercise signup, listing creation, PNG upload, versioned edits, moderation, account controls, enquiry response, confirmation, inbox, profile update and sale. The ninth test checks return to a protected action and Escape dismissal. [Captures](../screenshots/README.md) include horizontal overflow checks.
+
+The Gateway was offline. All frontend test responses are simulated. Phase 4 live backend evidence is separate. Repeat the scenario with live accounts, real uploads, Kafka delivery, concurrent edits, rejection, cancellation, elapsed completion and a rental before final submission. Verify keyboard flow, contrast and touch behavior on physical devices.
