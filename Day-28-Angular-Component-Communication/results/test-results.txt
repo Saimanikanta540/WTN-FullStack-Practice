@@ -1,0 +1,61 @@
+> Building...
+√ Building...
+Initial chunk files                                    | Names                                               |  Raw size
+chunk-JM4XL2XO.js                                      | -                                                   |  61.04 kB | 
+chunk-IRNQKNL3.js                                      | -                                                   |  48.14 kB | 
+chunk-QRQR4MQL.js                                      | -                                                   |  29.77 kB | 
+chunk-YWGSQEGS.js                                      | -                                                   |  23.57 kB | 
+chunk-PQQ3RCZN.js                                      | -                                                   |  16.53 kB | 
+styles.css                                             | styles                                              |  11.66 kB | 
+chunk-6HXFBKHW.js                                      | -                                                   |  10.47 kB | 
+chunk-KUKXNYOP.js                                      | -                                                   |   9.82 kB | 
+chunk-UGPUXDJI.js                                      | -                                                   |   9.72 kB | 
+spec-app-components-student-student.js                 | spec-app-components-student-student                 |   7.47 kB | 
+chunk-YY5ATWKO.js                                      | -                                                   |   4.99 kB | 
+chunk-RSTWSNOR.js                                      | -                                                   |   4.75 kB | 
+spec-app-components-parent-parent.js                   | spec-app-components-parent-parent                   |   4.36 kB | 
+spec-app-app.js                                        | spec-app-app                                        |   3.97 kB | 
+chunk-474XLIKL.js                                      | -                                                   |   3.40 kB | 
+spec-app-components-student-list-student-list.js       | spec-app-components-student-list-student-list       |   3.24 kB | 
+spec-app-components-directives-demo-directives-demo.js | spec-app-components-directives-demo-directives-demo |   2.40 kB | 
+spec-app-components-child-child.js                     | spec-app-components-child-child                     |   2.06 kB | 
+spec-app-components-student-card-student-card.js       | spec-app-components-student-card-student-card       |   1.89 kB | 
+spec-app-components-pipes-demo-pipes-demo.js           | spec-app-components-pipes-demo-pipes-demo           |   1.87 kB | 
+init-testbed.js                                        | init-testbed                                        |   1.21 kB | 
+chunk-MXSYPQ6V.js                                      | -                                                   |   1.14 kB | 
+chunk-KL5QBRKJ.js                                      | -                                                   |   1.12 kB | 
+vitest-mock-patch.js                                   | vitest-mock-patch                                   | 974 bytes | 
+spec-app-components-home-home.js                       | spec-app-components-home-home                       | 558 bytes | 
+spec-app-components-footer-footer.js                   | spec-app-components-footer-footer                   | 536 bytes | 
+spec-app-components-header-header.js                   | spec-app-components-header-header                   | 533 bytes | 
+
+                                                       | Initial total                                       | 267.21 kB
+
+Application bundle generation complete. [2.331 seconds] - 2026-12-28T19:00:05.431Z
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mD:/WTN-FullStack-Practice/Day-28-Angular-Component-Communication[39m
+
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/child/child.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 262[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/student-card/student-card.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 266[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/home/home.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 78[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/footer/footer.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/header/header.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 29[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/pipes-demo/pipes-demo.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 323[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/directives-demo/directives-demo.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 548[2mms[22m[39m
+     [33m[2m✓[22m[39m toggles @if/@else and @for/@empty blocks [33m 367[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/student-list/student-list.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 675[2mms[22m[39m
+     [33m[2m✓[22m[39m displays accurate summary totals and all 5 students initially [33m 338[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/app.spec.ts [2m([22m[2m1 test[22m[2m)[22m[33m 547[2mms[22m[39m
+     [33m[2m✓[22m[39m composes Header, Home, Parent, previous demos, and Footer [33m 547[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/student/student.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 1024[2mms[22m[39m
+     [33m[2m✓[22m[39m displays initial student data via interpolation [33m 443[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/parent/parent.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1037[2mms[22m[39m
+     [33m[2m✓[22m[39m renders 5 cards and accurate initial summary totals [33m 431[2mms[22m[39m
+     [33m[2m✓[22m[39m updates details panel, selection counter, and history on StudentCard selection [33m 309[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m      Tests [22m [1m[32m29 passed[39m[22m[90m (29)[39m
+[2m   Start at [22m 00:30:05
+[2m   Duration [22m 5.86s[2m (transform 859ms, setup 7.74s, import 2.45s, tests 4.80s, environment 31.81s)[22m
+

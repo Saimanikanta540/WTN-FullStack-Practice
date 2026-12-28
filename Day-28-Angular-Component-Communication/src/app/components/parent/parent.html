@@ -1,0 +1,257 @@
+<section class="d27-section" aria-labelledby="parent-heading" data-testid="parent-component">
+  <div class="d27-section-head">
+    <div>
+      <p class="d27-eyebrow">Exercises 1–5 · Parent-Owned State &amp; Communication</p>
+      <h2 id="parent-heading" class="d27-title">ParentComponent Dashboard</h2>
+      <p class="d27-sub">
+        Owns the 5-student collection, coordinates <code>&#64;Input</code> data flow to children,
+        and handles <code>&#64;Output</code> events with immutable updates.
+      </p>
+    </div>
+  </div>
+
+  <!-- Summary Cards (computed live from parent-owned students array) -->
+  <div class="d27-summary-grid" aria-label="Parent summary cards">
+    <article class="d27-stat">
+      <span class="d27-stat-label">Total Students</span>
+      <p class="d27-stat-val" data-testid="p-summary-total">{{ totalStudents }}</p>
+      <p class="d27-stat-hint">Parent-owned collection</p>
+    </article>
+    <article class="d27-stat">
+      <span class="d27-stat-label">Active Students</span>
+      <p class="d27-stat-val" data-testid="p-summary-active">{{ activeStudents }}</p>
+      <p class="d27-stat-hint">Updates on status change</p>
+    </article>
+    <article class="d27-stat">
+      <span class="d27-stat-label">Departments</span>
+      <p class="d27-stat-val" data-testid="p-summary-depts">{{ departmentCount }}</p>
+      <p class="d27-stat-hint">Distinct branches</p>
+    </article>
+    <article class="d27-stat">
+      <span class="d27-stat-label">Average Marks</span>
+      <p class="d27-stat-val" data-testid="p-summary-avg">{{ averageMarks | number:'1.2-2' }}</p>
+      <p class="d27-stat-hint">DecimalPipe formatted</p>
+    </article>
+  </div>
+
+  <!-- Parent Controls & Parent -> Child @Input Demonstration -->
+  <article class="d27-card" data-testid="parent-controls-card">
+    <div class="d27-section-head">
+      <div>
+        <span class="d27-syntax">Parent Controls &amp; Indirect Sibling Coordination</span>
+        <h3 style="margin: 0; font-size: 1.05rem;">Select Active Student &amp; Shared &#64;Input Flags</h3>
+      </div>
+      <div class="d27-btn-row">
+        <button type="button" class="d27-btn d27-btn--primary" (click)="toggleAcademicDetails()" data-testid="toggle-academic-all-btn">
+          {{ showAcademicDetails ? 'Hide' : 'Show' }} Academic Details (All Cards)
+        </button>
+        <button type="button" class="d27-btn d27-btn--outline" (click)="clearSelection()" data-testid="clear-selection-btn">
+          Clear Selection
+        </button>
+        <button type="button" class="d27-btn d27-btn--outline" (click)="resetStudentStatuses()" data-testid="reset-statuses-btn">
+          Reset Student Statuses
+        </button>
+      </div>
+    </div>
+
+    <div class="d27-grid-2" style="margin-top: 0.9rem; align-items: end;">
+      <div class="d27-field">
+        <label for="parent-student-select">Parent Student Selector (drives <code>[student]</code> &#64;Input)</label>
+        <select
+          id="parent-student-select"
+          class="d27-input"
+          [ngModel]="selectedStudentId ?? ''"
+          (ngModelChange)="onParentSelectorChange($event)"
+          data-testid="parent-student-select"
+        >
+          @for (s of students; track s.studentId) {
+            <option [value]="s.studentId">{{ s.studentId }} — {{ s.studentName }} ({{ s.department }})</option>
+          }
+        </select>
+      </div>
+
+      <div class="d28-sibling-banner" data-testid="latest-event-banner">
+        <strong>Selection Counter:</strong>
+        <span data-testid="selection-counter">{{ selectionCount }}</span>
+        <br />
+        <span data-testid="latest-event-summary">{{ latestEventSummary }}</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- ChildComponent + Selected Student Details Panel -->
+  <div class="d27-grid-2">
+    @if (selectedStudent; as current) {
+      <app-child
+        [student]="current"
+        [title]="'Live Child Preview — ' + current.studentName"
+        [selected]="true"
+        [showAcademicDetails]="showAcademicDetails"
+        (studentSelected)="onStudentSelected($event, 'ChildComponent')"
+      ></app-child>
+    } @else {
+      <article class="d27-card" data-testid="child-empty-state">
+        <span class="d27-syntax">&#64;Input — ChildComponent</span>
+        <div class="d27-empty" style="margin-top: 0.65rem;">
+          <strong>No student selected</strong>
+          Choose a student from the selector above or click Select Student on any card.
+        </div>
+      </article>
+    }
+
+    <!-- Selected Student Details Panel (coordinated sibling output) -->
+    <article class="d27-card" data-testid="selected-details-panel">
+      <div class="d27-section-head">
+        <div>
+          <span class="d27-syntax">Parent Details Panel</span>
+          <h3 style="margin: 0; font-size: 1.08rem;">Selected Student Details</h3>
+        </div>
+        @if (selectedStudent) {
+          <button type="button" class="d27-btn d27-btn--outline" (click)="clearSelection()">
+            Clear Selection
+          </button>
+        }
+      </div>
+
+      @if (selectedStudent; as detail) {
+        @if (isSelectedHiddenByFilter) {
+          <p class="d27-note" data-testid="selected-hidden-note">
+            Note: <strong>{{ detail.studentName }}</strong> remains selected even though current filters hide their card below.
+          </p>
+        }
+        <dl class="d28-details-grid">
+          <div class="d28-detail-box"><dt>Name</dt><dd data-testid="details-name">{{ detail.studentName }}</dd></div>
+          <div class="d28-detail-box"><dt>Student ID</dt><dd data-testid="details-id">{{ detail.studentId }}</dd></div>
+          <div class="d28-detail-box"><dt>Department</dt><dd>{{ detail.department }}</dd></div>
+          <div class="d28-detail-box"><dt>Email</dt><dd>{{ detail.email }}</dd></div>
+          <div class="d28-detail-box"><dt>Marks / Grade</dt><dd>{{ detail.marks }} · {{ selectedGrade }}</dd></div>
+          <div class="d28-detail-box"><dt>Enrollment Date</dt><dd>{{ detail.enrollmentDate | date:'dd MMM yyyy' }}</dd></div>
+          <div class="d28-detail-box"><dt>Course Fee</dt><dd>{{ detail.courseFee | currency:'INR':'symbol':'1.2-2' }}</dd></div>
+          <div class="d28-detail-box">
+            <dt>Status</dt>
+            <dd>
+              <span
+                class="d27-badge"
+                [ngClass]="{ 'status-active': detail.active, 'status-inactive': !detail.active }"
+                data-testid="details-status"
+              >
+                {{ detail.active ? 'Active' : 'Inactive' }}
+              </span>
+            </dd>
+          </div>
+        </dl>
+      } @else {
+        <div class="d27-empty" style="margin-top: 0.75rem;" data-testid="details-empty-state">
+          <strong>No student selected</strong>
+          Click <em>Select Student</em> on any <code>StudentCard</code> or in <code>ChildComponent</code>.
+        </div>
+      }
+    </article>
+  </div>
+
+  <!-- Search & Filter Toolbar + Multiple Reusable StudentCards -->
+  <article class="d27-card" data-testid="student-cards-section">
+    <div class="d27-filters" role="search" aria-label="Filter student cards">
+      <div class="d27-field">
+        <label for="p-search">Search by Name or Student ID</label>
+        <input id="p-search" type="search" class="d27-input" placeholder="e.g., Priya or 102..." [(ngModel)]="searchQuery" data-testid="p-search-input" />
+      </div>
+      <div class="d27-field">
+        <label for="p-dept">Department</label>
+        <select id="p-dept" class="d27-input" [(ngModel)]="selectedDepartment" data-testid="p-dept-select">
+          @for (dept of departmentOptions; track dept) {
+            <option [value]="dept">{{ dept }}</option>
+          }
+        </select>
+      </div>
+      <div class="d27-field">
+        <label for="p-status">Status</label>
+        <select id="p-status" class="d27-input" [(ngModel)]="statusFilter" data-testid="p-status-select">
+          <option value="all">All Statuses</option>
+          <option value="active">Active Only</option>
+          <option value="inactive">Inactive Only</option>
+        </select>
+      </div>
+      <button type="button" class="d27-btn d27-btn--outline" (click)="resetFilters()" data-testid="p-reset-filters-btn">
+        Reset Filters
+      </button>
+    </div>
+
+    <div class="d27-meta-row">
+      <span data-testid="p-result-count">
+        Showing <strong>{{ filteredStudents.length }}</strong> of <strong>{{ totalStudents }}</strong> student cards
+      </span>
+      <span><code>&#64;for</code> renders reusable <code>&lt;app-student-card&gt;</code> instances</span>
+    </div>
+
+    <div class="d28-cards-grid" style="margin-top: 1rem;" data-testid="student-cards-grid">
+      @for (student of filteredStudents; track student.studentId) {
+        <app-student-card
+          [student]="student"
+          [selected]="selectedStudentId === student.studentId"
+          [showAcademicDetails]="showAcademicDetails"
+          (studentSelected)="onStudentSelected($event, 'StudentCard')"
+          (statusChangeRequested)="onStatusChangeRequested($event)"
+        ></app-student-card>
+      } @empty {
+        <div class="d27-empty" style="grid-column: 1 / -1;" data-testid="p-empty-state">
+          <strong>No students found.</strong>
+          No cards matched the current filters. Click Reset Filters to view all 5 students.
+        </div>
+      }
+    </div>
+  </article>
+
+  <!-- Communication History & Flow Reference -->
+  <div class="d27-grid-2">
+    <article class="d27-card" data-testid="communication-history-card">
+      <div class="d27-section-head">
+        <div>
+          <span class="d27-syntax">&#64;Output Event Log (max 20)</span>
+          <h3 style="margin: 0; font-size: 1.05rem;">Communication History</h3>
+        </div>
+        <button type="button" class="d27-btn d27-btn--outline" (click)="clearHistory()" data-testid="clear-history-btn">
+          Clear History
+        </button>
+      </div>
+
+      @if (history.length > 0) {
+        <ul class="d28-history-list" data-testid="history-list">
+          @for (evt of history; track evt.id) {
+            <li class="d28-history-item">
+              <span><strong>{{ evt.source }}</strong> · <code>{{ evt.eventType }}</code> — {{ evt.detail }}</span>
+              <span class="d27-sub">{{ evt.timestamp }}</span>
+            </li>
+          }
+        </ul>
+      } @else {
+        <div class="d27-empty" style="margin-top: 0.75rem;" data-testid="history-empty-state">
+          <strong>No events recorded yet</strong>
+          Click <em>Select Student</em> or <em>Request Status Change</em> in a child component.
+        </div>
+      }
+    </article>
+
+    <article class="d27-card" data-testid="communication-flow-card">
+      <span class="d27-syntax">Architecture — Unidirectional Data Flow</span>
+      <h3 style="margin: 0 0 0.4rem; font-size: 1.05rem;">How Parent, Child &amp; Siblings Communicate</h3>
+      <div class="d28-flow-row">
+        <span class="d28-flow-box">ParentComponent</span>
+        <span>&rarr; <code>[student]</code> &#64;Input &rarr;</span>
+        <span class="d28-flow-box">Child / StudentCard</span>
+      </div>
+      <div class="d28-flow-row">
+        <span class="d28-flow-box">StudentCard</span>
+        <span>&rarr; <code>(studentSelected)</code> EventEmitter &rarr;</span>
+        <span class="d28-flow-box">ParentComponent</span>
+        <span>&rarr; updates &rarr;</span>
+        <span class="d28-flow-box">ChildComponent</span>
+      </div>
+      <p class="d27-note">
+        <strong>Indirect sibling communication:</strong> <code>StudentCard</code> and
+        <code>ChildComponent</code> never share a direct reference or global service. The parent
+        owns state and propagates immutable updates downward via <code>&#64;Input</code>.
+      </p>
+    </article>
+  </div>
+</section>

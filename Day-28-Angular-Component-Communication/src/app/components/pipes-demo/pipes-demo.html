@@ -1,0 +1,74 @@
+<section class="d27-section" aria-labelledby="pipes-heading" data-testid="pipes-demo-component">
+  <div>
+    <p class="d27-eyebrow">Exercise 4 · Built-in Angular Pipes</p>
+    <h2 id="pipes-heading" class="d27-title">Interactive Pipes Demonstration</h2>
+    <p class="d27-sub">Pipes format displayed values in templates without modifying the underlying component properties.</p>
+  </div>
+
+  <!-- Interactive Controls -->
+  <article class="d27-card" data-testid="pipes-controls-card">
+    <div class="d27-summary-grid">
+      <div class="d27-field">
+        <label for="pipe-name">Student Name</label>
+        <input id="pipe-name" type="text" class="d27-input" [(ngModel)]="pipeName" data-testid="pipe-input-name" />
+      </div>
+      <div class="d27-field">
+        <label for="pipe-date">Enrollment Date</label>
+        <input id="pipe-date" type="date" class="d27-input" [(ngModel)]="pipeDate" data-testid="pipe-input-date" />
+      </div>
+      <div class="d27-field">
+        <label for="pipe-fee">Course Fee (INR)</label>
+        <input id="pipe-fee" type="number" class="d27-input" [(ngModel)]="pipeFee" data-testid="pipe-input-fee" />
+      </div>
+      <div class="d27-field">
+        <label for="pipe-dec">Decimal Number</label>
+        <input id="pipe-dec" type="number" step="0.01" class="d27-input" [(ngModel)]="pipeDecimal" data-testid="pipe-input-dec" />
+      </div>
+    </div>
+  </article>
+
+  <!-- 5 Mandatory Pipes + Chaining -->
+  <div class="d27-grid-3">
+    <article class="d27-card" data-testid="pipe-card-uppercase">
+      <span class="d27-syntax">UpperCasePipe</span>
+      <p class="d27-sub">Original: <code>{{ pipeName }}</code></p>
+      <p class="d27-sub">Syntax: <code>{{ '{{ pipeName | uppercase }}' }}</code></p>
+      <p class="d27-pipe-out" data-testid="pipe-out-upper">{{ pipeName | uppercase }}</p>
+    </article>
+
+    <article class="d27-card" data-testid="pipe-card-lowercase">
+      <span class="d27-syntax">LowerCasePipe</span>
+      <p class="d27-sub">Original: <code>{{ pipeName }}</code></p>
+      <p class="d27-sub">Syntax: <code>{{ '{{ pipeName | lowercase }}' }}</code></p>
+      <p class="d27-pipe-out" data-testid="pipe-out-lower">{{ pipeName | lowercase }}</p>
+    </article>
+
+    <article class="d27-card" data-testid="pipe-card-date">
+      <span class="d27-syntax">DatePipe</span>
+      <p class="d27-sub">Original: <code>{{ pipeDate }}</code></p>
+      <p class="d27-sub">Syntax: <code>{{ "{{ pipeDate | date:'dd MMM yyyy' }}" }}</code></p>
+      <p class="d27-pipe-out" data-testid="pipe-out-date">{{ pipeDate | date:'dd MMM yyyy' }}</p>
+    </article>
+
+    <article class="d27-card" data-testid="pipe-card-currency">
+      <span class="d27-syntax">CurrencyPipe</span>
+      <p class="d27-sub">Original: <code>{{ pipeFee }}</code></p>
+      <p class="d27-sub">Syntax: <code>{{ "{{ pipeFee | currency:'INR':'symbol':'1.2-2' }}" }}</code></p>
+      <p class="d27-pipe-out" data-testid="pipe-out-currency">{{ pipeFee | currency:'INR':'symbol':'1.2-2' }}</p>
+    </article>
+
+    <article class="d27-card" data-testid="pipe-card-decimal">
+      <span class="d27-syntax">DecimalPipe</span>
+      <p class="d27-sub">Original: <code>{{ pipeDecimal }}</code></p>
+      <p class="d27-sub">Syntax: <code>{{ "{{ pipeDecimal | number:'1.2-2' }}" }}</code></p>
+      <p class="d27-pipe-out" data-testid="pipe-out-decimal">{{ pipeDecimal | number:'1.2-2' }}</p>
+    </article>
+
+    <article class="d27-card" data-testid="pipe-card-chain">
+      <span class="d27-syntax">Pipe Chaining (SlicePipe)</span>
+      <p class="d27-sub">Original: <code>{{ pipeName }}</code></p>
+      <p class="d27-sub">Syntax: <code>{{ '{{ pipeName | uppercase | slice:0:10 }}' }}</code></p>
+      <p class="d27-pipe-out" data-testid="pipe-out-chain">{{ pipeName | uppercase | slice:0:10 }}</p>
+    </article>
+  </div>
+</section>
