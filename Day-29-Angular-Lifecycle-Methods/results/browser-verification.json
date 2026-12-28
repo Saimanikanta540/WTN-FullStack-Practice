@@ -1,0 +1,231 @@
+{
+  "timestamp": "2026-12-28T19:21:57.184Z",
+  "url": "http://localhost:4200/",
+  "passedCount": 27,
+  "totalChecks": 27,
+  "consoleLineCount": 155,
+  "consoleErrorCount": 0,
+  "pageExceptionCount": 0,
+  "consoleErrors": [],
+  "pageExceptions": [],
+  "overflowResults": [
+    {
+      "width": 1440,
+      "scrollW": 1425,
+      "innerW": 1440,
+      "ok": true
+    },
+    {
+      "width": 1024,
+      "scrollW": 1009,
+      "innerW": 1024,
+      "ok": true
+    },
+    {
+      "width": 768,
+      "scrollW": 768,
+      "innerW": 768,
+      "ok": true
+    },
+    {
+      "width": 390,
+      "scrollW": 390,
+      "innerW": 390,
+      "ok": true
+    }
+  ],
+  "checks": [
+    {
+      "id": 1,
+      "name": "Lifecycle dashboard renders successfully",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 2,
+      "name": "Initial 7 active hooks executed on mount",
+      "passed": true,
+      "detail": "{\"ngOnChanges\":1,\"ngOnInit\":2,\"ngDoCheck\":4,\"ngAfterContentInit\":1,\"ngAfterContentChecked\":4,\"ngAfterViewInit\":1,\"ngAfterViewChecked\":4}"
+    },
+    {
+      "id": 3,
+      "name": "Initial lifecycle execution order recorded",
+      "passed": true,
+      "detail": "constructor (JS)→ ngOnChanges() → ngOnInit() → ngDoCheck() → ngAfterContentInit() → ngAfterContentChecked() → ngAfterViewInit() → ngAfterViewChecked()"
+    },
+    {
+      "id": 4,
+      "name": "ngOnInit loads 5 student records",
+      "passed": true,
+      "detail": "{\"total\":\"5\",\"active\":\"4\",\"avg\":\"86.40\",\"rows\":5}"
+    },
+    {
+      "id": 5,
+      "name": "Initial average marks equals 86.40",
+      "passed": true,
+      "detail": "avg=86.40"
+    },
+    {
+      "id": 12,
+      "name": "Projected content is rendered",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 13,
+      "name": "Content lifecycle hooks execute & ContentChild ready",
+      "passed": true,
+      "detail": "ContentChild <p> ready"
+    },
+    {
+      "id": 14,
+      "name": "View lifecycle hooks execute & ViewChild ready",
+      "passed": true,
+      "detail": "ViewChild <div> ready"
+    },
+    {
+      "id": 6,
+      "name": "Changing selected student triggers ngOnChanges",
+      "passed": true,
+      "detail": "Priya Sharma"
+    },
+    {
+      "id": 7,
+      "name": "Previous and current input values recorded",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 8,
+      "name": "firstChange flag displays true and false correctly",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 9,
+      "name": "Changing title triggers ngOnChanges",
+      "passed": true,
+      "detail": "Day 29 Live Verified Title"
+    },
+    {
+      "id": 10,
+      "name": "Immutable marks update works",
+      "passed": true,
+      "detail": "marks=95"
+    },
+    {
+      "id": 11,
+      "name": "Academic visibility input toggles properly",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": 15,
+      "name": "Timer starts when component mounts",
+      "passed": true,
+      "detail": "11s"
+    },
+    {
+      "id": 16,
+      "name": "Timer updates correctly",
+      "passed": true,
+      "detail": "11s"
+    },
+    {
+      "id": 17,
+      "name": "Destroy Component triggers ngOnDestroy",
+      "passed": true,
+      "detail": "ngOnDestroy count=1"
+    },
+    {
+      "id": 18,
+      "name": "Timer stops after destruction",
+      "passed": true,
+      "detail": "12 -> 12"
+    },
+    {
+      "id": 19,
+      "name": "No destroyed-instance timer emissions occur",
+      "passed": true,
+      "detail": "DOM post-destroy=0"
+    },
+    {
+      "id": 20,
+      "name": "Recreating component starts fresh instance #2",
+      "passed": true,
+      "detail": "#2"
+    },
+    {
+      "id": 21,
+      "name": "Repeated mount/destroy cleans up resources",
+      "passed": true,
+      "detail": "inst=#3, emissions=0"
+    },
+    {
+      "id": 22,
+      "name": "Lifecycle history records genuine events",
+      "passed": true,
+      "detail": "100 visible rows"
+    },
+    {
+      "id": 23,
+      "name": "Filtering and Clear Logs work",
+      "passed": true,
+      "detail": "filtered=7, afterClear=0"
+    },
+    {
+      "id": 24,
+      "name": "Previous learning demonstrations preserved",
+      "passed": true,
+      "detail": "{\"parent\":true,\"studentList\":true,\"directives\":true,\"pipes\":true,\"student\":true}"
+    },
+    {
+      "id": 25,
+      "name": "No horizontal overflow across 1440/1024/768/390",
+      "passed": true,
+      "detail": "[{\"width\":1440,\"scrollW\":1425,\"innerW\":1440,\"ok\":true},{\"width\":1024,\"scrollW\":1009,\"innerW\":1024,\"ok\":true},{\"width\":768,\"scrollW\":768,\"innerW\":768,\"ok\":true},{\"width\":390,\"scrollW\":390,\"innerW\":390,\"ok\":true}]"
+    },
+    {
+      "id": 26,
+      "name": "No unexpected console errors or page exceptions",
+      "passed": true,
+      "detail": "errors=0, exceptions=0"
+    },
+    {
+      "id": 27,
+      "name": "No infinite change detection loops",
+      "passed": true,
+      "detail": "captured 155 console lines"
+    }
+  ],
+  "screenshotsCaptured": [
+    "01-angular-application-running.png",
+    "02-complete-lifecycle-dashboard.png",
+    "03-lifecycle-component-mounted.png",
+    "04-initial-lifecycle-sequence.png",
+    "05-ngonchanges-initial.png",
+    "06-ngoninit-student-records.png",
+    "07-ngdocheck-execution.png",
+    "08-ngaftercontentinit.png",
+    "09-ngaftercontentchecked.png",
+    "10-ngafterviewinit.png",
+    "11-ngafterviewchecked.png",
+    "12-student-input-changed.png",
+    "13-previous-current-input-values.png",
+    "14-title-input-changed.png",
+    "15-marks-input-changed.png",
+    "16-content-projection.png",
+    "17-viewchild-demonstration.png",
+    "18-timer-running.png",
+    "19-component-destroyed.png",
+    "20-ngondestroy-cleanup.png",
+    "21-timer-cleanup-verification.png",
+    "22-component-recreated.png",
+    "23-lifecycle-event-history.png",
+    "24-filtered-lifecycle-logs.png",
+    "25-browser-console-lifecycle-logs.png",
+    "26-responsive-mobile.png",
+    "27-production-build.png",
+    "28-automated-test-results.png"
+  ]
+}

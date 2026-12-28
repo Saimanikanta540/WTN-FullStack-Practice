@@ -1,0 +1,22 @@
+> Building...
+√ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-ZH2X2CGU.js    | main          | 322.78 kB |                81.74 kB
+styles-2RKUNIV2.css | styles        |  21.52 kB |                 3.14 kB
+
+                    | Initial total | 344.29 kB |                84.88 kB
+
+Application bundle generation complete. [7.844 seconds] - 2026-12-28T19:20:42.447Z
+
+node.exe : ▲ [WARNING] src/app/components/student/student.css exceeded maximum budget. Budget 4.00 kB was not met by 
+2.28 kB with a total of 6.28 kB.
+At C:\Users\saipa\AppData\Roaming\npm\npx.ps1:24 char:5
++     & "node$exe"  "$basedir/node_modules/npm/bin/npx-cli.js" $args
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (▲ [WARNING] src...tal of 6.28 kB.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+
+Output location: D:\WTN-FullStack-Practice\Day-29-Angular-Lifecycle-Methods\dist\student-angular-app
+

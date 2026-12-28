@@ -1,0 +1,79 @@
+<div class="d29-student-list" data-testid="lifecycle-student-list">
+  <div class="d27-meta-row" style="margin-top: 0; padding-top: 0; border-top: 0; margin-bottom: 0.85rem;">
+    <div>
+      <span class="d27-badge status-active" data-testid="list-init-status">
+        {{ loaded ? 'Initialized via ngOnInit()' : 'Pending initialization' }}
+      </span>
+      <span style="margin-left: 0.5rem; font-size: 0.84rem; color: var(--color-text-secondary);">
+        Instance #{{ instanceId }} · Loaded at
+        <strong class="d29-mono" data-testid="list-init-time">{{ initializedAt }}</strong>
+      </span>
+    </div>
+    <span class="d29-mono" style="font-size: 0.82rem;">
+      Total: <strong data-testid="list-total-count">{{ totalStudents }}</strong> |
+      Active: <strong data-testid="list-active-count">{{ activeStudents }}</strong> |
+      Avg: <strong data-testid="list-avg-marks">{{ averageMarks }}</strong>
+    </span>
+  </div>
+
+  <div class="d27-table-wrap">
+    <table class="d27-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Student Name</th>
+          <th>Department</th>
+          <th>Email</th>
+          <th>Marks</th>
+          <th>Grade</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (student of students; track student.studentId) {
+          <tr data-testid="init-student-row">
+            <td class="d29-mono">{{ student.studentId }}</td>
+            <td><strong>{{ student.studentName }}</strong></td>
+            <td>
+              <span
+                class="d27-badge"
+                [ngClass]="{
+                  'dept-cse': student.department === 'CSE',
+                  'dept-ece': student.department === 'ECE',
+                  'dept-it': student.department === 'IT',
+                  'dept-other': student.department !== 'CSE' && student.department !== 'ECE' && student.department !== 'IT'
+                }">
+                {{ student.department }}
+              </span>
+            </td>
+            <td style="color: var(--color-text-secondary);">{{ student.email }}</td>
+            <td style="min-width: 110px;">
+              <strong>{{ student.marks }}</strong>
+              <div class="d27-progress-track">
+                <div
+                  class="d27-progress-fill"
+                  [ngStyle]="{
+                    width: student.marks + '%',
+                    'background-color': getBarColor(student.marks)
+                  }">
+                </div>
+              </div>
+            </td>
+            <td><strong>{{ getGrade(student.marks) }}</strong></td>
+            <td>
+              <span
+                class="d27-badge"
+                [ngClass]="student.active ? 'status-active' : 'status-inactive'">
+                {{ student.active ? 'Active' : 'Inactive' }}
+              </span>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="7" class="d27-empty">No student records loaded.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

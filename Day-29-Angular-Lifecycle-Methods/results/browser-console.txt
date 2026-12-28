@@ -1,0 +1,155 @@
+[DEBUG] [vite] connecting...
+[DEBUG] [vite] connected.
+[LOG] [LifecycleDemo] constructor invoked (not an Angular lifecycle hook; @Input bindings are not yet initialized)
+[LOG] [LifecycleDemo #1] ngOnChanges {property: student, previousValue: undefined, currentValue: Object, firstChange: true}
+[LOG] [LifecycleDemo #1] ngOnChanges {property: title, previousValue: undefined, currentValue: Student Lifecycle Monitor, firstChange: true}
+[LOG] [LifecycleDemo #1] ngOnChanges {property: showAcademicDetails, previousValue: undefined, currentValue: true, firstChange: true}
+[LOG] [LifecycleDemo #1] ngOnChanges {property: instanceId, previousValue: undefined, currentValue: 1, firstChange: true}
+[LOG] [LifecycleDemo #1] ngOnChanges {property: recorder, previousValue: undefined, currentValue: LifecycleRecorder, firstChange: true}
+[LOG] [LifecycleDemo #1] ngOnInit — Initialized for #101 Arjun Kumar; RxJS interval(1000) started
+[LOG] [LifecycleDemo #1] ngDoCheck — Change detection check executed for "Student Lifecycle Monitor" (no state mutation)
+[LOG] [LifecycleDemo #1] ngAfterContentInit — Projected <p> ready: "Student information projected from LifecycleDashboard in"
+[LOG] [LifecycleDemo #1] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #1] ngAfterViewInit — ViewChild #studentView ready (<div> 1046x75px)
+[LOG] [LifecycleDemo #1] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleStudentList #1] ngOnInit — Student records loaded: 5 (active: 4, avg: 86.40)
+[LOG] [LifecycleDemo #1] ngDoCheck — Change detection check executed for "Student Lifecycle Monitor" (no state mutation)
+[LOG] [LifecycleDemo #1] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #1] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] Angular is running in development mode.
+[LOG] [LifecycleDemo #1] ngDoCheck — Change detection check executed for "Student Lifecycle Monitor" (no state mutation)
+[LOG] [LifecycleDemo #1] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #1] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #1] ngDoCheck — Change detection check executed for "Student Lifecycle Monitor" (no state mutation)
+[LOG] [LifecycleDemo #1] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #1] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #1] ngDoCheck — Change detection check executed for "Student Lifecycle Monitor" (no state mutation)
+[LOG] [LifecycleDemo #1] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #1] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #1] timer tick -> 1s
+[LOG] [LifecycleDemo #1] timer tick -> 2s
+[LOG] [LifecycleDemo #1] ngDoCheck — Change detection check executed for "Student Lifecycle Monitor" (no state mutation)
+[LOG] [LifecycleDemo #1] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #1] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #1] timer tick -> 3s
+[LOG] [LifecycleDemo #1] ngDoCheck — Change detection check executed for "Student Lifecycle Monitor" (no state mutation)
+[LOG] [LifecycleDemo #1] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #1] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #1] ngDoCheck — Change detection check executed for "Student Lifecycle Monitor" (no state mutation)
+[LOG] [LifecycleDemo #1] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #1] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #1] timer tick -> 4s
+[LOG] [LifecycleDemo #1] ngDoCheck — Change detection check executed for "Student Lifecycle Monitor" (no state mutation)
+[LOG] [LifecycleDemo #1] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #1] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #1] ngDoCheck — Change detection check executed for "Student Lifecycle Monitor" (no state mutation)
+[LOG] [LifecycleDemo #1] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #1] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #1] timer tick -> 5s
+[LOG] [LifecycleDemo #1] ngDoCheck — Change detection check executed for "Student Lifecycle Monitor" (no state mutation)
+[LOG] [LifecycleDemo #1] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #1] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #1] timer tick -> 6s
+[LOG] [LifecycleDemo #1] ngOnChanges {property: student, previousValue: Object, currentValue: Object, firstChange: false}
+[LOG] [LifecycleDemo #1] ngDoCheck — Change detection check executed for "Student Lifecycle Monitor" (no state mutation)
+[LOG] [LifecycleDemo #1] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #1] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #1] ngDoCheck — Change detection check executed for "Student Lifecycle Monitor" (no state mutation)
+[LOG] [LifecycleDemo #1] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #1] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #1] ngDoCheck — Change detection check executed for "Student Lifecycle Monitor" (no state mutation)
+[LOG] [LifecycleDemo #1] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #1] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #1] ngDoCheck — Change detection check executed for "Student Lifecycle Monitor" (no state mutation)
+[LOG] [LifecycleDemo #1] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #1] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #1] timer tick -> 7s
+[LOG] [LifecycleDemo #1] ngDoCheck — Change detection check executed for "Student Lifecycle Monitor" (no state mutation)
+[LOG] [LifecycleDemo #1] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #1] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #1] ngOnChanges {property: title, previousValue: Student Lifecycle Monitor, currentValue: Day 29 Live Verified Title, firstChange: false}
+[LOG] [LifecycleDemo #1] ngDoCheck — Change detection check executed for "Day 29 Live Verified Title" (no state mutation)
+[LOG] [LifecycleDemo #1] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #1] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #1] ngDoCheck — Change detection check executed for "Day 29 Live Verified Title" (no state mutation)
+[LOG] [LifecycleDemo #1] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #1] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #1] ngDoCheck — Change detection check executed for "Day 29 Live Verified Title" (no state mutation)
+[LOG] [LifecycleDemo #1] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #1] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #1] timer tick -> 8s
+[LOG] [LifecycleDemo #1] ngOnChanges {property: student, previousValue: Object, currentValue: Object, firstChange: false}
+[LOG] [LifecycleDemo #1] ngDoCheck — Change detection check executed for "Day 29 Live Verified Title" (no state mutation)
+[LOG] [LifecycleDemo #1] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #1] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #1] ngDoCheck — Change detection check executed for "Day 29 Live Verified Title" (no state mutation)
+[LOG] [LifecycleDemo #1] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #1] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #1] ngOnChanges {property: showAcademicDetails, previousValue: true, currentValue: false, firstChange: false}
+[LOG] [LifecycleDemo #1] ngDoCheck — Change detection check executed for "Day 29 Live Verified Title" (no state mutation)
+[LOG] [LifecycleDemo #1] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #1] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #1] ngDoCheck — Change detection check executed for "Day 29 Live Verified Title" (no state mutation)
+[LOG] [LifecycleDemo #1] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #1] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #1] ngOnChanges {property: showAcademicDetails, previousValue: false, currentValue: true, firstChange: false}
+[LOG] [LifecycleDemo #1] ngDoCheck — Change detection check executed for "Day 29 Live Verified Title" (no state mutation)
+[LOG] [LifecycleDemo #1] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #1] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #1] ngDoCheck — Change detection check executed for "Day 29 Live Verified Title" (no state mutation)
+[LOG] [LifecycleDemo #1] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #1] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #1] timer tick -> 9s
+[LOG] [LifecycleDemo #1] timer tick -> 10s
+[LOG] [LifecycleDemo #1] timer tick -> 11s
+[LOG] [LifecycleDemo #1] timer tick -> 12s
+[LOG] [LifecycleDemo #1] ngOnDestroy — RxJS timer subscription unsubscribed cleanly at 12s
+[LOG] [LifecycleDemo] constructor invoked (not an Angular lifecycle hook; @Input bindings are not yet initialized)
+[LOG] [LifecycleDemo #2] ngOnChanges {property: student, previousValue: undefined, currentValue: Object, firstChange: true}
+[LOG] [LifecycleDemo #2] ngOnChanges {property: title, previousValue: undefined, currentValue: Day 29 Live Verified Title, firstChange: true}
+[LOG] [LifecycleDemo #2] ngOnChanges {property: showAcademicDetails, previousValue: undefined, currentValue: true, firstChange: true}
+[LOG] [LifecycleDemo #2] ngOnChanges {property: instanceId, previousValue: undefined, currentValue: 2, firstChange: true}
+[LOG] [LifecycleDemo #2] ngOnChanges {property: recorder, previousValue: undefined, currentValue: LifecycleRecorder, firstChange: true}
+[LOG] [LifecycleDemo #2] ngOnInit — Initialized for #102 Priya Sharma; RxJS interval(1000) started
+[LOG] [LifecycleDemo #2] ngDoCheck — Change detection check executed for "Day 29 Live Verified Title" (no state mutation)
+[LOG] [LifecycleDemo #2] ngAfterContentInit — Projected <p> ready: "Student information projected from LifecycleDashboard in"
+[LOG] [LifecycleDemo #2] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #2] ngAfterViewInit — ViewChild #studentView ready (<div> 1046x75px)
+[LOG] [LifecycleDemo #2] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #2] ngDoCheck — Change detection check executed for "Day 29 Live Verified Title" (no state mutation)
+[LOG] [LifecycleDemo #2] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #2] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #2] ngDoCheck — Change detection check executed for "Day 29 Live Verified Title" (no state mutation)
+[LOG] [LifecycleDemo #2] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #2] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #2] timer tick -> 1s
+[LOG] [LifecycleDemo #2] ngOnDestroy — RxJS timer subscription unsubscribed cleanly at 1s
+[LOG] [LifecycleDemo] constructor invoked (not an Angular lifecycle hook; @Input bindings are not yet initialized)
+[LOG] [LifecycleDemo #3] ngOnChanges {property: student, previousValue: undefined, currentValue: Object, firstChange: true}
+[LOG] [LifecycleDemo #3] ngOnChanges {property: title, previousValue: undefined, currentValue: Day 29 Live Verified Title, firstChange: true}
+[LOG] [LifecycleDemo #3] ngOnChanges {property: showAcademicDetails, previousValue: undefined, currentValue: true, firstChange: true}
+[LOG] [LifecycleDemo #3] ngOnChanges {property: instanceId, previousValue: undefined, currentValue: 3, firstChange: true}
+[LOG] [LifecycleDemo #3] ngOnChanges {property: recorder, previousValue: undefined, currentValue: LifecycleRecorder, firstChange: true}
+[LOG] [LifecycleDemo #3] ngOnInit — Initialized for #102 Priya Sharma; RxJS interval(1000) started
+[LOG] [LifecycleDemo #3] ngDoCheck — Change detection check executed for "Day 29 Live Verified Title" (no state mutation)
+[LOG] [LifecycleDemo #3] ngAfterContentInit — Projected <p> ready: "Student information projected from LifecycleDashboard in"
+[LOG] [LifecycleDemo #3] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #3] ngAfterViewInit — ViewChild #studentView ready (<div> 1046x75px)
+[LOG] [LifecycleDemo #3] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #3] ngDoCheck — Change detection check executed for "Day 29 Live Verified Title" (no state mutation)
+[LOG] [LifecycleDemo #3] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #3] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #3] ngDoCheck — Change detection check executed for "Day 29 Live Verified Title" (no state mutation)
+[LOG] [LifecycleDemo #3] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #3] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #3] ngDoCheck — Change detection check executed for "Day 29 Live Verified Title" (no state mutation)
+[LOG] [LifecycleDemo #3] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #3] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #3] timer tick -> 1s
+[LOG] [LifecycleDemo #3] ngDoCheck — Change detection check executed for "Day 29 Live Verified Title" (no state mutation)
+[LOG] [LifecycleDemo #3] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #3] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #3] ngDoCheck — Change detection check executed for "Day 29 Live Verified Title" (no state mutation)
+[LOG] [LifecycleDemo #3] ngAfterContentChecked — Projected content checked (ref available: true)
+[LOG] [LifecycleDemo #3] ngAfterViewChecked — Component view checked (#studentView available: true)
+[LOG] [LifecycleDemo #3] timer tick -> 2s

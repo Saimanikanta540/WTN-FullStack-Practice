@@ -1,0 +1,78 @@
+<article
+  class="d28-student-card"
+  [class.d28-student-card--selected]="selected"
+  [attr.data-testid]="'student-card-' + student.studentId"
+>
+  <div class="d28-card-top">
+    <div class="d28-identity">
+      <div class="d28-avatar" [class.d28-avatar--selected]="selected" aria-hidden="true">
+        {{ initials }}
+      </div>
+      <div>
+        <h4 class="d28-name">{{ student.studentName }}</h4>
+        <p class="d28-sub">ID: {{ student.studentId }}</p>
+      </div>
+    </div>
+    <div class="d27-btn-row" style="gap: 0.35rem;">
+      @if (selected) {
+        <span class="d28-selected-pill" data-testid="card-selected-pill">Selected</span>
+      }
+      <span class="d27-badge" [ngClass]="deptClass">{{ student.department }}</span>
+    </div>
+  </div>
+
+  <dl class="d28-kv">
+    <div>
+      <dt>Email</dt>
+      <dd>{{ student.email }}</dd>
+    </div>
+    <div>
+      <dt>Status</dt>
+      <dd>
+        <span
+          class="d27-badge"
+          [ngClass]="{ 'status-active': student.active, 'status-inactive': !student.active }"
+          [attr.data-testid]="'card-status-' + student.studentId"
+        >
+          {{ student.active ? 'Active' : 'Inactive' }}
+        </span>
+      </dd>
+    </div>
+  </dl>
+
+  @if (showAcademicDetails) {
+    <div [attr.data-testid]="'card-academic-' + student.studentId">
+      <div style="display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600;">
+        <span>Marks: {{ student.marks }} / 100</span>
+        <span>Grade: {{ grade }}</span>
+      </div>
+      <div class="d27-progress-track">
+        <div
+          class="d27-progress-fill"
+          [ngStyle]="{ 'width.%': student.marks, 'background-color': marksColor }"
+        ></div>
+      </div>
+    </div>
+  }
+
+  <div class="d28-card-actions">
+    <button
+      type="button"
+      class="d27-btn d27-btn--primary"
+      style="padding: 0.42rem 0.78rem; font-size: 0.8rem;"
+      (click)="onSelect()"
+      [attr.data-testid]="'card-select-btn-' + student.studentId"
+    >
+      Select Student
+    </button>
+    <button
+      type="button"
+      class="d27-btn d27-btn--outline"
+      style="padding: 0.42rem 0.78rem; font-size: 0.8rem;"
+      (click)="onRequestStatusChange()"
+      [attr.data-testid]="'card-status-btn-' + student.studentId"
+    >
+      Request Status Change
+    </button>
+  </div>
+</article>
