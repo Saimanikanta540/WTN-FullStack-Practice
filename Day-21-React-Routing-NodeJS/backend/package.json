@@ -1,0 +1,20 @@
+{
+  "name": "day-21-nodejs-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Native Node.js HTTP server and fundamentals demonstrations for WTN Day 21",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test",
+    "demo:modules": "node examples/modules-demo.js",
+    "demo:buffer": "node examples/buffer-demo.js",
+    "demo:streams": "node examples/streams-demo.js",
+    "demo:fs": "node examples/filesystem-demo.js",
+    "demos": "node examples/modules-demo.js && node examples/buffer-demo.js && node examples/streams-demo.js && node examples/filesystem-demo.js"
+  }
+}
