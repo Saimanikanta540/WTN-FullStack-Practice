@@ -1,0 +1,138 @@
+{
+  "checks": [
+    {
+      "id": "INIT-NAME",
+      "expected": "Arjun Kumar",
+      "actual": "Arjun Kumar",
+      "status": "PASS"
+    },
+    {
+      "id": "AVATAR-OK",
+      "expected": "true",
+      "actual": "true",
+      "status": "PASS"
+    },
+    {
+      "id": "BTN-ENABLED",
+      "expected": "Contains Confirmed",
+      "actual": "true",
+      "status": "PASS"
+    },
+    {
+      "id": "BTN-DISABLED",
+      "expected": "true",
+      "actual": "true",
+      "status": "PASS"
+    },
+    {
+      "id": "COUNTER-INC",
+      "expected": "2",
+      "actual": "2",
+      "status": "PASS"
+    },
+    {
+      "id": "COUNTER-RESET",
+      "expected": "0",
+      "actual": "0",
+      "status": "PASS"
+    },
+    {
+      "id": "HIDE-DETAILS",
+      "expected": "true",
+      "actual": "true",
+      "status": "PASS"
+    },
+    {
+      "id": "2WAY-NAME",
+      "expected": "Ananya Reddy",
+      "actual": "Ananya Reddy",
+      "status": "PASS"
+    },
+    {
+      "id": "2WAY-DEPT",
+      "expected": "ECE",
+      "actual": "ECE",
+      "status": "PASS"
+    },
+    {
+      "id": "MARKS-75",
+      "expected": "B",
+      "actual": "B",
+      "status": "PASS"
+    },
+    {
+      "id": "MARKS-40",
+      "expected": "PASS",
+      "actual": "PASS",
+      "status": "PASS"
+    },
+    {
+      "id": "MARKS-35",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "status": "PASS"
+    },
+    {
+      "id": "MARKS-INVALID",
+      "expected": "true",
+      "actual": "true",
+      "status": "PASS"
+    },
+    {
+      "id": "RESET-PROFILE",
+      "expected": "Arjun Kumar / 92 / 100",
+      "actual": "Arjun Kumar / 92 / 100",
+      "status": "PASS"
+    },
+    {
+      "id": "VP-desktop1440",
+      "expected": "overflow=false",
+      "actual": "overflow=false (1425/1425)",
+      "status": "PASS"
+    },
+    {
+      "id": "VP-laptop1024",
+      "expected": "overflow=false",
+      "actual": "overflow=false (1009/1009)",
+      "status": "PASS"
+    },
+    {
+      "id": "VP-tablet768",
+      "expected": "overflow=false",
+      "actual": "overflow=false (753/753)",
+      "status": "PASS"
+    },
+    {
+      "id": "VP-mobile390",
+      "expected": "overflow=false",
+      "actual": "overflow=false (390/390)",
+      "status": "PASS"
+    }
+  ],
+  "viewports": {
+    "desktop1440": {
+      "scrollWidth": 1425,
+      "clientWidth": 1425,
+      "overflow": false
+    },
+    "laptop1024": {
+      "scrollWidth": 1009,
+      "clientWidth": 1009,
+      "overflow": false
+    },
+    "tablet768": {
+      "scrollWidth": 753,
+      "clientWidth": 753,
+      "overflow": false
+    },
+    "mobile390": {
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflow": false
+    }
+  },
+  "consoleErrors": [],
+  "exceptions": [],
+  "passed": 18,
+  "total": 18
+}

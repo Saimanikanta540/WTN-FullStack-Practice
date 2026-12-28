@@ -1,0 +1,310 @@
+<section class="profile-page" aria-label="Student Profile and Data Binding" data-testid="student-component">
+  <!-- 1. Profile Overview Card -->
+  <article class="card profile-hero-card" data-testid="profile-overview-card">
+    <div class="profile-top">
+      <div class="profile-identity">
+        <img
+          [src]="profileImage"
+          [alt]="student.studentName"
+          class="profile-avatar"
+          width="76"
+          height="76"
+          data-testid="student-avatar"
+        />
+        <div>
+          <p class="eyebrow">Student Profile Overview</p>
+          <h2 class="profile-name" data-testid="profile-name">{{ student.studentName }}</h2>
+          <p class="profile-sub">
+            ID: <strong data-testid="profile-id">{{ student.studentId }}</strong> ·
+            Department: <strong data-testid="profile-dept">{{ student.department }}</strong>
+          </p>
+          <p class="profile-email" data-testid="profile-email">{{ student.email }}</p>
+        </div>
+      </div>
+
+      <div class="profile-status-col">
+        <span
+          class="status-badge"
+          [class.status-badge--active]="student.active"
+          [class.status-badge--inactive]="!student.active"
+          data-testid="profile-status-badge"
+        >
+          {{ activeLabel }}
+        </span>
+        <button
+          type="button"
+          class="btn btn-primary"
+          [disabled]="!student.active"
+          [title]="actionButtonTitle"
+          (click)="viewAcademicDetails()"
+          data-testid="view-academic-btn"
+        >
+          View Academic Details
+        </button>
+      </div>
+    </div>
+
+    @if (actionMessage) {
+      <div class="confirm-banner" role="status" data-testid="action-message">
+        {{ actionMessage }}
+      </div>
+    }
+  </article>
+
+  <!-- 2. Academic Performance Card (toggleable) -->
+  @if (showAcademicDetails) {
+    <article class="card academic-card" data-testid="academic-details-card">
+      <div class="card-header-row">
+        <div>
+          <h3 class="card-title">Academic Performance</h3>
+          <p class="card-subtitle">Pass threshold: {{ passThreshold }} marks (decimal-safe grading)</p>
+        </div>
+        <span
+          class="result-pill"
+          [class.result-pill--pass]="isMarksValid && student.marks >= passThreshold"
+          [class.result-pill--fail]="isMarksValid && student.marks < passThreshold"
+          [class.result-pill--invalid]="!isMarksValid"
+          data-testid="academic-result-pill"
+        >
+          {{ resultStatus }}
+        </span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">Marks</span>
+          <span class="stat-value" data-testid="academic-marks">
+            {{ isMarksValid ? student.marks + ' / 100' : 'Invalid' }}
+          </span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Grade</span>
+          <span class="stat-value" data-testid="academic-grade">{{ grade }}</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Result</span>
+          <span class="stat-value" data-testid="academic-result">{{ resultStatus }}</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Status</span>
+          <span class="stat-value">{{ activeLabel }}</span>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-labels">
+          <span>Marks Progress Bar</span>
+          <span>{{ isMarksValid ? student.marks + '%' : 'Invalid range' }}</span>
+        </div>
+        <progress
+          class="marks-progress"
+          [value]="safeProgressValue"
+          max="100"
+          data-testid="marks-progress"
+        ></progress>
+      </div>
+    </article>
+  } @else {
+    <div class="hidden-banner" data-testid="academic-hidden-banner">
+      Academic details are currently hidden. Click <strong>Show Academic Details</strong> below to reveal them.
+    </div>
+  }
+
+  <!-- 3. Interactive Profile Editor (Two-Way Binding with ngModel) -->
+  <div class="two-col-grid">
+    <article class="card" data-testid="two-way-binding-card">
+      <div class="card-header-row">
+        <div>
+          <p class="syntax-tag">[(ngModel)] — Two-Way Binding</p>
+          <h3 class="card-title">Edit Student Profile</h3>
+          <p class="card-subtitle">Uses <code>FormsModule</code> so UI and component state stay synchronized both ways.</p>
+        </div>
+        <button
+          type="button"
+          class="btn btn-outline"
+          (click)="resetProfile()"
+          data-testid="reset-profile-btn"
+        >
+          Reset Profile
+        </button>
+      </div>
+
+      <form class="editor-form" (ngSubmit)="$event.preventDefault()" novalidate>
+        <div class="field-group">
+          <label for="edit-name">Student Name</label>
+          <input
+            id="edit-name"
+            name="studentName"
+            type="text"
+            class="field-input"
+            [(ngModel)]="student.studentName"
+            data-testid="input-name"
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="edit-email">Email Address</label>
+          <input
+            id="edit-email"
+            name="email"
+            type="email"
+            class="field-input"
+            [(ngModel)]="student.email"
+            data-testid="input-email"
+          />
+        </div>
+
+        <div class="form-row-two">
+          <div class="field-group">
+            <label for="edit-dept">Department</label>
+            <select
+              id="edit-dept"
+              name="department"
+              class="field-input"
+              [(ngModel)]="student.department"
+              (change)="onDepartmentChange($event)"
+              data-testid="select-department"
+            >
+              @for (dept of departments; track dept) {
+                <option [value]="dept">{{ dept }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="edit-marks">Marks (0–100)</label>
+            <input
+              id="edit-marks"
+              name="marks"
+              type="number"
+              min="0"
+              max="100"
+              step="any"
+              class="field-input"
+              [class.field-input--error]="!isMarksValid"
+              [(ngModel)]="student.marks"
+              data-testid="input-marks"
+            />
+          </div>
+        </div>
+
+        @if (!isMarksValid) {
+          <p class="field-error" role="alert" data-testid="marks-error">
+            {{ marksErrorMessage }}
+          </p>
+        }
+
+        <label class="checkbox-row" for="edit-active">
+          <input
+            id="edit-active"
+            name="active"
+            type="checkbox"
+            [(ngModel)]="student.active"
+            data-testid="checkbox-active"
+          />
+          <span>Active Student (controls <code>[disabled]</code> property binding)</span>
+        </label>
+      </form>
+    </article>
+
+    <!-- 4. Event Binding Demonstration -->
+    <article class="card" data-testid="event-binding-card">
+      <p class="syntax-tag">(event) — Event Binding</p>
+      <h3 class="card-title">Event Handling Controls</h3>
+      <p class="card-subtitle">Demonstrates <code>(click)</code>, <code>(input)</code>, and <code>(change)</code> events updating component state.</p>
+
+      <div class="counter-box">
+        <div>
+          <span class="stat-label">Click Counter</span>
+          <p class="counter-value" data-testid="counter-value">{{ clickCounter }}</p>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" (click)="incrementCounter()" data-testid="increment-btn">
+            Increment
+          </button>
+          <button type="button" class="btn btn-outline" (click)="resetCounter()" data-testid="reset-counter-btn">
+            Reset Counter
+          </button>
+        </div>
+      </div>
+
+      <div class="btn-group action-row">
+        <button type="button" class="btn btn-secondary" (click)="toggleStatus()" data-testid="toggle-status-btn">
+          Toggle Status ({{ activeLabel }})
+        </button>
+        <button type="button" class="btn btn-outline" (click)="toggleAcademicDetails()" data-testid="toggle-details-btn">
+          {{ showAcademicDetails ? 'Hide' : 'Show' }} Academic Details
+        </button>
+      </div>
+
+      <div class="field-group input-demo-group">
+        <label for="event-input-demo">Live <code>(input)</code> Event Probe</label>
+        <input
+          id="event-input-demo"
+          type="text"
+          class="field-input"
+          placeholder="Type to fire (input) event..."
+          (input)="onInputChange($event)"
+          data-testid="event-input-probe"
+        />
+      </div>
+
+      <dl class="event-log">
+        <div>
+          <dt>Latest (input) event</dt>
+          <dd data-testid="latest-input-event">{{ latestInputEvent }}</dd>
+        </div>
+        <div>
+          <dt>Latest department (change) event</dt>
+          <dd data-testid="latest-dept-event">{{ latestDepartmentEvent }}</dd>
+        </div>
+        <div>
+          <dt>Last action</dt>
+          <dd data-testid="last-action">{{ lastAction }}</dd>
+        </div>
+      </dl>
+    </article>
+  </div>
+
+  <!-- 5. Four Clearly Labelled Data Binding Demonstration Cards -->
+  <section class="bindings-section" aria-label="All four data binding demonstrations">
+    <h3 class="section-heading">Data Binding Reference (Live Outputs)</h3>
+    <div class="bindings-grid">
+      <article class="card binding-demo-card" data-testid="interpolation-demo-card">
+        <p class="syntax-tag">1. Interpolation — {{ '{{ value }}' }}</p>
+        <h4>Component &rarr; View (Text)</h4>
+        <ul class="demo-list">
+          <li><code>student.studentName</code>: <strong>{{ student.studentName }}</strong></li>
+          <li><code>student.studentId</code>: <strong>{{ student.studentId }}</strong></li>
+          <li><code>student.department</code>: <strong>{{ student.department }}</strong></li>
+          <li><code>student.email</code>: <strong>{{ student.email }}</strong></li>
+          <li><code>student.marks</code>: <strong>{{ displayMarks }}</strong></li>
+          <li><code>grade</code> / <code>resultStatus</code>: <strong>{{ grade }} ({{ resultStatus }})</strong></li>
+        </ul>
+      </article>
+
+      <article class="card binding-demo-card" data-testid="property-binding-demo-card">
+        <p class="syntax-tag">2. Property Binding — [property]="value"</p>
+        <h4>Component &rarr; View (DOM Property)</h4>
+        <div class="field-group">
+          <label for="readonly-bound-name">Readonly <code>[value]="student.studentName"</code></label>
+          <input
+            id="readonly-bound-name"
+            type="text"
+            class="field-input field-input--readonly"
+            [value]="student.studentName"
+            [title]="'Bound value: ' + student.studentName"
+            readonly
+            data-testid="readonly-name-input"
+          />
+        </div>
+        <ul class="demo-list">
+          <li><code>[src]</code>: <code>{{ profileImage }}</code></li>
+          <li><code>[alt]</code>: <code>{{ student.studentName }}</code></li>
+          <li><code>[disabled]="!student.active"</code>: <strong>{{ !student.active }}</strong></li>
+          <li><code>[value]="student.marks"</code>: <strong>{{ safeProgressValue }}/100</strong></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</section>

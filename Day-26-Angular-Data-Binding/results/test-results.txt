@@ -1,0 +1,35 @@
+> Building...
+√ Building...
+Initial chunk files                    | Names                               |  Raw size
+chunk-HMETU6YZ.js                      | -                                   |  61.29 kB | 
+chunk-LPCRYGCB.js                      | -                                   |   9.81 kB | 
+spec-app-components-student-student.js | spec-app-components-student-student |   7.44 kB | 
+chunk-GWHPPSYR.js                      | -                                   |   4.93 kB | 
+chunk-SHTMZ5XJ.js                      | -                                   |   4.57 kB | 
+chunk-423ZSILK.js                      | -                                   |   3.41 kB | 
+spec-app-app.js                        | spec-app-app                        |   2.73 kB | 
+init-testbed.js                        | init-testbed                        |   1.21 kB | 
+styles.css                             | styles                              |   1.12 kB | 
+vitest-mock-patch.js                   | vitest-mock-patch                   | 974 bytes | 
+spec-app-components-home-home.js       | spec-app-components-home-home       | 786 bytes | 
+spec-app-components-header-header.js   | spec-app-components-header-header   | 741 bytes | 
+spec-app-components-footer-footer.js   | spec-app-components-footer-footer   | 674 bytes | 
+
+                                       | Initial total                       |  99.69 kB
+
+Application bundle generation complete. [1.780 seconds] - 2026-12-28T18:38:03.912Z
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mD:/WTN-FullStack-Practice/Day-26-Angular-Data-Binding[39m
+
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/footer/footer.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 104[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/home/home.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 150[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/header/header.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 156[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/app.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 275[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/student/student.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 556[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+[2m   Start at [22m 00:08:04
+[2m   Duration [22m 3.80s[2m (transform 480ms, setup 3.51s, import 738ms, tests 1.24s, environment 10.04s)[22m
+
