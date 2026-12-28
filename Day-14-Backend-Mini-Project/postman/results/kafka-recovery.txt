@@ -1,0 +1,9 @@
+Registered delayed 35
+Acknowledged during Marks downtime 2026-12-28T11:20:44.116+05:30  INFO 20916 --- [student-service] [vice-producer-1] c.w.s.event.StudentEventProducer         : [KAFKA PRODUCER ACK] eventId=fdc52eb0-b700-4ff8-8d42-8c7f165c0546 studentId=35 topic=student-events partition=1 offset=2
+Delayed consumption matched fdc52eb0-b700-4ff8-8d42-8c7f165c0546 1 2
+Newman probe DELAYED 2 passed
+Registered offline 36
+Broker unavailable. POST 201, publication failure logged for 36
+Registered recovered 37
+Broker recovery ACK and inbox 5dd88949-0ac2-4f67-b9bf-99622aa7a4a1
+Offline student event count after recovery 0

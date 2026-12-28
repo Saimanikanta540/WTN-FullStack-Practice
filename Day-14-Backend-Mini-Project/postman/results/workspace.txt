@@ -1,0 +1,5 @@
+Personal My Workspace | WTN Day 14 | Student Management Backend Mini Project
+Collection UID 41403127-a2f471fb-bd82-4a26-ae19-059e172f46f9
+Full readback compared with local source. Identical after ignoring workspace-generated metadata, empty response examples and normalizing absent headers to empty arrays.
+Downloaded v2.1 collection schema valid. Newman rerun of export passed with gatewayBaseUrl overridden to http://localhost:18080.
+Postman Desktop import and native Runner screenshots remain outstanding.

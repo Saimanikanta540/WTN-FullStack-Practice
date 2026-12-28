@@ -1,0 +1,14 @@
+closed {"bufferedCalls":5,"failedCalls":0,"failureRate":"0.0%","failureRateThreshold":"50.0%","notPermittedCalls":0,"slowCallRate":"0.0%","slowCallRateThreshold":"100.0%","slowCalls":0,"slowFailedCalls":0,"state":"CLOSED"}
+Failure 1 {"bufferedCalls":5,"failedCalls":1,"failureRate":"20.0%","failureRateThreshold":"50.0%","notPermittedCalls":0,"slowCallRate":"0.0%","slowCallRateThreshold":"100.0%","slowCalls":0,"slowFailedCalls":0,"state":"CLOSED"}
+Failure 2 {"bufferedCalls":5,"failedCalls":2,"failureRate":"40.0%","failureRateThreshold":"50.0%","notPermittedCalls":0,"slowCallRate":"0.0%","slowCallRateThreshold":"100.0%","slowCalls":0,"slowFailedCalls":0,"state":"CLOSED"}
+Failure 3 {"bufferedCalls":5,"failedCalls":3,"failureRate":"60.0%","failureRateThreshold":"50.0%","notPermittedCalls":0,"slowCallRate":"0.0%","slowCallRateThreshold":"100.0%","slowCalls":0,"slowFailedCalls":0,"state":"OPEN"}
+Failure 4 {"bufferedCalls":5,"failedCalls":3,"failureRate":"60.0%","failureRateThreshold":"50.0%","notPermittedCalls":1,"slowCallRate":"0.0%","slowCallRateThreshold":"100.0%","slowCalls":0,"slowFailedCalls":0,"state":"OPEN"}
+Newman probe FALLBACK 2 passed
+Newman probe OPEN 2 passed
+open {"bufferedCalls":5,"failedCalls":3,"failureRate":"60.0%","failureRateThreshold":"50.0%","notPermittedCalls":2,"slowCallRate":"0.0%","slowCallRateThreshold":"100.0%","slowCalls":0,"slowFailedCalls":0,"state":"OPEN"}
+half-open {"bufferedCalls":0,"failedCalls":0,"failureRate":"-1.0%","failureRateThreshold":"50.0%","notPermittedCalls":0,"slowCallRate":"-1.0%","slowCallRateThreshold":"100.0%","slowCalls":0,"slowFailedCalls":0,"state":"HALF_OPEN"}
+Newman probe HALF_OPEN 2 passed
+Trial 1 HALF_OPEN
+Trial 2 CLOSED
+recovered {"bufferedCalls":0,"failedCalls":0,"failureRate":"-1.0%","failureRateThreshold":"50.0%","notPermittedCalls":0,"slowCallRate":"-1.0%","slowCallRateThreshold":"100.0%","slowCalls":0,"slowFailedCalls":0,"state":"CLOSED"}
+Newman probe CLOSED 2 passed

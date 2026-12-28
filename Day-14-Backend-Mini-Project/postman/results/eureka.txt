@@ -1,0 +1,5 @@
+api-gateway:18080 UP
+marks-service:8083 UP
+student-service:8084 UP
+student-service:8081 UP
+course-service:8082 UP

@@ -1,0 +1,2 @@
+Registered studentId 34
+Student 34 Course 14 Marks 20 aggregate and protected call OK, no automatic marks

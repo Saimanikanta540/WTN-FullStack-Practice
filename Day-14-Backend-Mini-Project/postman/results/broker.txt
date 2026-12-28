@@ -1,0 +1,2 @@
+[2026-12-28 11:15:42,467] INFO [KafkaRaftServer nodeId=1] Kafka Server started (kafka.server.KafkaRaftServer)
+[2026-12-28 11:21:50,696] INFO [KafkaRaftServer nodeId=1] Kafka Server started (kafka.server.KafkaRaftServer)

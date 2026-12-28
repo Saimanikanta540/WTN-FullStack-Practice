@@ -1,0 +1,8 @@
+1 gateway=student-service:8081 marks-feign=student-service:8084
+2 gateway=student-service:8084 marks-feign=student-service:8081
+3 gateway=student-service:8081 marks-feign=student-service:8084
+4 gateway=student-service:8084 marks-feign=student-service:8081
+5 gateway=student-service:8081 marks-feign=student-service:8084
+6 gateway=student-service:8084 marks-feign=student-service:8081
+7 gateway=student-service:8081 marks-feign=student-service:8084
+8 gateway=student-service:8084 marks-feign=student-service:8081

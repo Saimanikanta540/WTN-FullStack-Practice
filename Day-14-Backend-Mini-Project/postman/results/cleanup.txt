@@ -1,0 +1,6 @@
+DELETE /marks/20 204
+DELETE /courses/14 204
+DELETE /students/34 204
+DELETE /students/35 204
+DELETE /students/36 204
+DELETE /students/37 204

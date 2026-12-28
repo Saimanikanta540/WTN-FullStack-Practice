@@ -1,0 +1,6 @@
+POST students 201 38
+POST courses 201 15
+POST marks 201 21
+DELETE marks 204 21
+DELETE courses 204 15
+DELETE students 204 38

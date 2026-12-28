@@ -1,0 +1,439 @@
+{
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 69,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 78,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 69,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 64,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 64,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 135,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 64,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 14,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "negative": 21,
+  "positive": 43,
+  "distinct": 64,
+  "failures": [],
+  "rows": [
+    {
+      "request": "eureka health",
+      "method": "GET",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "student health",
+      "method": "GET",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "course health",
+      "method": "GET",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "marks health",
+      "method": "GET",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "gateway health",
+      "method": "GET",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "TC-INT-01 Eureka apps all UP",
+      "method": "GET",
+      "status": 200,
+      "tests": 6
+    },
+    {
+      "request": "TC-STU-01 Create valid student",
+      "method": "POST",
+      "status": 201,
+      "tests": 4
+    },
+    {
+      "request": "TC-STU-02 Retrieve all students",
+      "method": "GET",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "TC-STU-03 Retrieve student by ID",
+      "method": "GET",
+      "status": 200,
+      "tests": 3
+    },
+    {
+      "request": "TC-STU-04 Update existing student",
+      "method": "PUT",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "TC-CRS-01 Create valid course",
+      "method": "POST",
+      "status": 201,
+      "tests": 2
+    },
+    {
+      "request": "TC-CRS-02 Retrieve all courses",
+      "method": "GET",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "TC-CRS-03 Retrieve course by ID",
+      "method": "GET",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "TC-CRS-04 Update course",
+      "method": "PUT",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "TC-MRK-01 Create valid marks",
+      "method": "POST",
+      "status": 201,
+      "tests": 2
+    },
+    {
+      "request": "TC-MRK-13 Boundary marks = 0",
+      "method": "POST",
+      "status": 201,
+      "tests": 2
+    },
+    {
+      "request": "TC-MRK-14 Boundary marks = 100",
+      "method": "POST",
+      "status": 201,
+      "tests": 2
+    },
+    {
+      "request": "TC-MRK-02 Retrieve all marks",
+      "method": "GET",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "TC-MRK-03 Retrieve marks by ID",
+      "method": "GET",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "TC-MRK-04 Update marks",
+      "method": "PUT",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "TC-MRK-06 Retrieve marks by student",
+      "method": "GET",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "TC-MRK-07 Retrieve marks by course",
+      "method": "GET",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "Find by partial name",
+      "method": "GET",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "Filter department",
+      "method": "GET",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "Page students",
+      "method": "GET",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "Sort students",
+      "method": "GET",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "TC-MRK-08 Aggregated marks details via Gateway",
+      "method": "GET",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "TC-INT-02 Student + Course OpenFeign endpoint (CLOSED)",
+      "method": "GET",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "Gateway route health check (/api/students)",
+      "method": "GET",
+      "status": 200,
+      "tests": 1
+    },
+    {
+      "request": "TC-NEG-04 Unknown Gateway route",
+      "method": "GET",
+      "status": 404,
+      "tests": 1
+    },
+    {
+      "request": "TC-INT-03 Actuator circuitbreakers state",
+      "method": "GET",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "TC-INT-05 Consumed events by studentId (bounded poll)",
+      "method": "GET",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "History contains registration",
+      "method": "GET",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "TC-INT-06 Get consumed event by eventId",
+      "method": "GET",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "TC-INT-07 Unknown eventId returns uniform 404 (Day-14 CR-04 fix)",
+      "method": "GET",
+      "status": 404,
+      "tests": 2
+    },
+    {
+      "request": "TC-STU-06 Blank student name",
+      "method": "POST",
+      "status": 400,
+      "tests": 3
+    },
+    {
+      "request": "TC-STU-07 Invalid email format",
+      "method": "POST",
+      "status": 400,
+      "tests": 3
+    },
+    {
+      "request": "TC-STU-08 Duplicate email (case-insensitive)",
+      "method": "POST",
+      "status": 409,
+      "tests": 2
+    },
+    {
+      "request": "TC-STU-09 Missing required fields",
+      "method": "POST",
+      "status": 400,
+      "tests": 3
+    },
+    {
+      "request": "TC-STU-10 Nonexistent student GET",
+      "method": "GET",
+      "status": 404,
+      "tests": 2
+    },
+    {
+      "request": "TC-CRS-06 Duplicate course code",
+      "method": "POST",
+      "status": 409,
+      "tests": 2
+    },
+    {
+      "request": "TC-CRS-08 Blank course fields",
+      "method": "POST",
+      "status": 400,
+      "tests": 2
+    },
+    {
+      "request": "TC-CRS-09 Nonexistent course GET",
+      "method": "GET",
+      "status": 404,
+      "tests": 2
+    },
+    {
+      "request": "TC-MRK-09 Nonexistent studentId in marks",
+      "method": "POST",
+      "status": 404,
+      "tests": 2
+    },
+    {
+      "request": "TC-MRK-10 Nonexistent courseId in marks",
+      "method": "POST",
+      "status": 404,
+      "tests": 2
+    },
+    {
+      "request": "TC-MRK-11 Marks below zero",
+      "method": "POST",
+      "status": 400,
+      "tests": 2
+    },
+    {
+      "request": "TC-MRK-12 Marks above 100",
+      "method": "POST",
+      "status": 400,
+      "tests": 2
+    },
+    {
+      "request": "TC-NEG-01 Malformed JSON",
+      "method": "POST",
+      "status": 400,
+      "tests": 2
+    },
+    {
+      "request": "TC-NEG-02 Unsupported HTTP method (Day-14 CR-01 fix)",
+      "method": "DELETE",
+      "status": 405,
+      "tests": 2
+    },
+    {
+      "request": "TC-NEG-03 Unsupported Content-Type (Day-14 CR-01 fix)",
+      "method": "POST",
+      "status": 415,
+      "tests": 2
+    },
+    {
+      "request": "Unknown marks",
+      "method": "GET",
+      "status": 404,
+      "tests": 3
+    },
+    {
+      "request": "Disallowed sort",
+      "method": "GET",
+      "status": 400,
+      "tests": 3
+    },
+    {
+      "request": "Invalid size",
+      "method": "GET",
+      "status": 400,
+      "tests": 3
+    },
+    {
+      "request": "Protected missing course",
+      "method": "GET",
+      "status": 404,
+      "tests": 3
+    },
+    {
+      "request": "student API document",
+      "method": "GET",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "course API document",
+      "method": "GET",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "marks API document",
+      "method": "GET",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "Verify final aggregate",
+      "method": "GET",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "Only one event after invalid and duplicate requests",
+      "method": "GET",
+      "status": 200,
+      "tests": 2
+    },
+    {
+      "request": "TC-MRK-05 Delete temp marks (85->92)",
+      "method": "DELETE",
+      "status": 204,
+      "tests": 1
+    },
+    {
+      "request": "Delete temp marks (0)",
+      "method": "DELETE",
+      "status": 204,
+      "tests": 1
+    },
+    {
+      "request": "Delete temp marks (100)",
+      "method": "DELETE",
+      "status": 204,
+      "tests": 1
+    },
+    {
+      "request": "TC-CRS-05 Delete temp course",
+      "method": "DELETE",
+      "status": 204,
+      "tests": 1
+    },
+    {
+      "request": "TC-STU-05 Delete temp student",
+      "method": "DELETE",
+      "status": 204,
+      "tests": 1
+    }
+  ]
+}

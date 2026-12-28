@@ -1,0 +1,5 @@
+
+GROUP TOPIC PARTITION CURRENT-OFFSET LOG-END-OFFSET LAG
+marks-service-group student-events 0 6 6 0
+marks-service-group student-events 1 4 4 0
+marks-service-group student-events 2 2 2 0

@@ -1,0 +1,8 @@
+28 December 2026 | Local MySQL
+Before and after files contain row counts and SHA-256 digests of all columns ordered by primary key using the same batch client encoding.
+studentdb.students 12 -> 12 equal
+coursedb.courses 0 -> 0 equal
+marksdb.marks 0 -> 0 equal
+Read-only script 06: student_count 12, course_count 0, marks_count 0, invalid_marks 0, duplicate_emails 0.
+Temporary records only were removed through REST. No identity reset, schema change, original row deletion or sample-data execution.
+Database session access used the existing user-level environment setting. No credential is included.

@@ -1,0 +1,3 @@
+2026-12-28T11:20:14.209+05:30  WARN 20916 --- [student-service] [nio-8081-exec-3] c.w.s.config.CircuitBreakerEventLogger   : [CIRCUIT-BREAKER courseService] state transition: CLOSED -> OPEN at 2026-12-28T11:20:14.209751800+05:30[Asia/Calcutta]
+2026-12-28T11:20:29.226+05:30  WARN 20916 --- [student-service] [ransitionThread] c.w.s.config.CircuitBreakerEventLogger   : [CIRCUIT-BREAKER courseService] state transition: OPEN -> HALF_OPEN at 2026-12-28T11:20:29.226920500+05:30[Asia/Calcutta]
+2026-12-28T11:20:46.560+05:30  WARN 20916 --- [student-service] [nio-8081-exec-4] c.w.s.config.CircuitBreakerEventLogger   : [CIRCUIT-BREAKER courseService] state transition: HALF_OPEN -> CLOSED at 2026-12-28T11:20:46.560300400+05:30[Asia/Calcutta]

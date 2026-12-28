@@ -1,0 +1,376 @@
+newman
+
+WTN Day 14 | Student Management Backend Mini Project
+
+□ Health Checks and Eureka
+└ eureka health
+  GET http://localhost:8761/actuator/health [200 OK, 241B, 34ms]
+  √  HTTP 200
+  √  Response contract
+
+└ student health
+  GET http://localhost:8081/actuator/health [200 OK, 1.39kB, 7ms]
+  √  HTTP 200
+  √  Response contract
+
+└ course health
+  GET http://localhost:8082/actuator/health [200 OK, 241B, 7ms]
+  √  HTTP 200
+  √  Response contract
+
+└ marks health
+  GET http://localhost:8083/actuator/health [200 OK, 241B, 6ms]
+  √  HTTP 200
+  √  Response contract
+
+└ gateway health
+  GET http://localhost:18080/actuator/health [200 OK, 148B, 6ms]
+  √  HTTP 200
+  √  Response contract
+
+└ TC-INT-01 Eureka apps all UP
+  GET http://localhost:8761/eureka/apps [200 OK, 962B, 6ms]
+  √  HTTP 200 OK
+  √  API-GATEWAY registered
+  √  STUDENT-SERVICE registered
+  √  COURSE-SERVICE registered
+  √  MARKS-SERVICE registered
+  √  All four clients UP
+
+□ Student Registration Service
+└ TC-STU-01 Create valid student
+  POST http://localhost:18080/api/students [201 Created, 364B, 18ms]
+  √  HTTP 201 Created
+  √  Generated studentId > 0
+  √  Student fields match
+  √  Student schema
+
+└ TC-STU-02 Retrieve all students
+  GET http://localhost:18080/api/students [200 OK, 1.72kB, 10ms]
+  √  HTTP 200 OK
+  √  Contains created student
+
+└ TC-STU-03 Retrieve student by ID
+  GET http://localhost:18080/api/students/33 [200 OK, 359B, 11ms]
+  √  HTTP 200 OK
+  √  Has X-Service-Instance header
+  √  Matches studentId
+
+└ TC-STU-04 Update existing student
+  PUT http://localhost:18080/api/students/33 [200 OK, 357B, 19ms]
+  √  HTTP 200 OK
+  √  Updated department is AI
+
+□ Course Management Service
+└ TC-CRS-01 Create valid course
+  POST http://localhost:18080/api/courses [201 Created, 329B, 17ms]
+  √  HTTP 201 Created
+  √  Course code uppercased
+
+└ TC-CRS-02 Retrieve all courses
+  GET http://localhost:18080/api/courses [200 OK, 319B, 10ms]
+  √  HTTP 200 OK
+  √  Array returned
+
+└ TC-CRS-03 Retrieve course by ID
+  GET http://localhost:18080/api/courses/13 [200 OK, 317B, 8ms]
+  √  HTTP 200 OK
+  √  Matches courseId
+
+└ TC-CRS-04 Update course
+  PUT http://localhost:18080/api/courses/13 [200 OK, 316B, 19ms]
+  √  HTTP 200 OK
+  √  Description updated
+
+□ Marks Management Service
+└ TC-MRK-01 Create valid marks
+  POST http://localhost:18080/api/marks [201 Created, 266B, 29ms]
+  √  HTTP 201 Created
+  √  Marks saved as 85
+
+└ TC-MRK-13 Boundary marks = 0
+  POST http://localhost:18080/api/marks [201 Created, 265B, 28ms]
+  √  HTTP 201 Created
+  √  Marks = 0 accepted
+
+└ TC-MRK-14 Boundary marks = 100
+  POST http://localhost:18080/api/marks [201 Created, 267B, 27ms]
+  √  HTTP 201 Created
+  √  Marks = 100 accepted
+
+└ TC-MRK-02 Retrieve all marks
+  GET http://localhost:18080/api/marks [200 OK, 370B, 9ms]
+  √  HTTP 200 OK
+  √  Array returned
+
+└ TC-MRK-03 Retrieve marks by ID
+  GET http://localhost:18080/api/marks/17 [200 OK, 253B, 8ms]
+  √  HTTP 200 OK
+  √  Matches marksId
+
+└ TC-MRK-04 Update marks
+  PUT http://localhost:18080/api/marks/17 [200 OK, 253B, 30ms]
+  √  HTTP 200 OK
+  √  Updated marks is 92
+
+└ TC-MRK-06 Retrieve marks by student
+  GET http://localhost:18080/api/marks/student/33 [200 OK, 370B, 9ms]
+  √  HTTP 200 OK
+  √  Contains >= 3 records for student
+
+└ TC-MRK-07 Retrieve marks by course
+  GET http://localhost:18080/api/marks/course/13 [200 OK, 370B, 9ms]
+  √  HTTP 200 OK
+  √  Contains >= 3 records for course
+
+□ Student Search and Filtering
+└ Find by partial name
+  GET http://localhost:18080/api/students/name/Day14 [200 OK, 310B, 10ms]
+  √  HTTP 200
+  √  Response contract
+
+└ Filter department
+  GET http://localhost:18080/api/students/department/AI [200 OK, 310B, 12ms]
+  √  HTTP 200
+  √  Response contract
+
+└ Page students
+  GET http://localhost:18080/api/students/paginated?page=0&size=2&sortBy=studentId&direction=desc [200 OK, 508B, 11ms]
+  √  HTTP 200
+  √  Response contract
+
+└ Sort students
+  GET http://localhost:18080/api/students/sorted?sortBy=studentId&direction=desc [200 OK, 1.67kB, 20ms]
+  √  HTTP 200
+  √  Response contract
+
+□ OpenFeign Integration
+└ TC-MRK-08 Aggregated marks details via Gateway
+  GET http://localhost:18080/api/marks/17/details [200 OK, 531B, 24ms]
+  √  HTTP 200 OK
+  √  Aggregates student + course + marks
+
+└ TC-INT-02 Student + Course OpenFeign endpoint (CLOSED)
+  GET http://localhost:18080/api/students/33/course/13 [200 OK, 582B, 15ms]
+  √  HTTP 200 OK
+  √  Normal response, fallback=false
+
+□ API Gateway
+└ Gateway route health check (/api/students)
+  GET http://localhost:18080/api/students [200 OK, 1.72kB, 12ms]
+  √  HTTP 200 OK
+
+└ TC-NEG-04 Unknown Gateway route
+  GET http://localhost:18080/api/does-not-exist [404 Not Found, 297B, 3ms]
+  √  HTTP 404 Not Found
+
+□ Resilience4J Circuit Breaker
+└ TC-INT-03 Actuator circuitbreakers state
+  GET http://localhost:8081/actuator/circuitbreakers [200 OK, 440B, 4ms]
+  √  HTTP 200 OK
+  √  courseService CB is CLOSED
+
+□ Kafka Producer and Consumer
+└ TC-INT-05 Consumed events by studentId (bounded poll)
+  GET http://localhost:18080/api/marks/events/student/33 [200 OK, 491B, 7ms]
+  √  HTTP 200 OK
+  √  STUDENT_REGISTERED consumed
+
+□ Kafka Event History
+└ History contains registration
+  GET http://localhost:18080/api/marks/events [200 OK, 1.08kB, 7ms]
+  √  HTTP 200
+  √  Response contract
+
+└ TC-INT-06 Get consumed event by eventId
+  GET http://localhost:18080/api/marks/events/422b4166-fc73-4564-9a80-109979f84e39 [200 OK, 489B, 6ms]
+  √  HTTP 200 OK
+  √  Event ID matches
+
+└ TC-INT-07 Unknown eventId returns uniform 404 (Day-14 CR-04 fix)
+  GET http://localhost:18080/api/marks/events/does-not-exist [404 Not Found, 380B, 7ms]
+  √  HTTP 404 Not Found
+  √  Uniform error body
+
+□ Validation and Negative Tests
+└ TC-STU-06 Blank student name
+  POST http://localhost:18080/api/students [400 Bad Request, 401B, 11ms]
+  √  HTTP 400 Bad Request
+  √  fieldErrors.studentName
+  √  Structured service error
+
+└ TC-STU-07 Invalid email format
+  POST http://localhost:18080/api/students [400 Bad Request, 398B, 7ms]
+  √  HTTP 400 Bad Request
+  √  fieldErrors.email
+  √  Structured service error
+
+└ TC-STU-08 Duplicate email (case-insensitive)
+  POST http://localhost:18080/api/students [409 Conflict, 377B, 15ms]
+  √  HTTP 409 Conflict
+  √  Structured service error
+
+└ TC-STU-09 Missing required fields
+  POST http://localhost:18080/api/students [400 Bad Request, 467B, 7ms]
+  √  HTTP 400 Bad Request
+  √  All 3 fieldErrors present
+  √  Structured service error
+
+└ TC-STU-10 Nonexistent student GET
+  GET http://localhost:18080/api/students/999999 [404 Not Found, 359B, 9ms]
+  √  HTTP 404 Not Found
+  √  Structured service error
+
+└ TC-CRS-06 Duplicate course code
+  POST http://localhost:18080/api/courses [409 Conflict, 364B, 11ms]
+  √  HTTP 409 Conflict
+  √  Structured service error
+
+└ TC-CRS-08 Blank course fields
+  POST http://localhost:18080/api/courses [400 Bad Request, 437B, 8ms]
+  √  HTTP 400 Bad Request
+  √  Structured service error
+
+└ TC-CRS-09 Nonexistent course GET
+  GET http://localhost:18080/api/courses/999999 [404 Not Found, 360B, 10ms]
+  √  HTTP 404 Not Found
+  √  Structured service error
+
+└ TC-MRK-09 Nonexistent studentId in marks
+  POST http://localhost:18080/api/marks [404 Not Found, 352B, 10ms]
+  √  HTTP 404 Not Found
+  √  Structured service error
+
+└ TC-MRK-10 Nonexistent courseId in marks
+  POST http://localhost:18080/api/marks [404 Not Found, 351B, 18ms]
+  √  HTTP 404 Not Found
+  √  Structured service error
+
+└ TC-MRK-11 Marks below zero
+  POST http://localhost:18080/api/marks [400 Bad Request, 392B, 5ms]
+  √  HTTP 400 Bad Request
+  √  Structured service error
+
+└ TC-MRK-12 Marks above 100
+  POST http://localhost:18080/api/marks [400 Bad Request, 393B, 6ms]
+  √  HTTP 400 Bad Request
+  √  Structured service error
+
+└ TC-NEG-01 Malformed JSON
+  POST http://localhost:18080/api/students [400 Bad Request, 349B, 6ms]
+  √  HTTP 400 Bad Request
+  √  Structured service error
+
+└ TC-NEG-02 Unsupported HTTP method (Day-14 CR-01 fix)
+  DELETE http://localhost:18080/api/students [405 Method Not Allowed, 374B, 7ms]
+  √  HTTP 405 Method Not Allowed
+  √  Structured service error
+
+└ TC-NEG-03 Unsupported Content-Type (Day-14 CR-01 fix)
+  POST http://localhost:18080/api/students [415 Unsupported Media Type, 370B, 5ms]
+  √  HTTP 415 Unsupported Media Type
+  √  Structured service error
+
+└ Unknown marks
+  GET http://localhost:18080/api/marks/999999 [404 Not Found, 364B, 9ms]
+  √  HTTP 404
+  √  Response contract
+  √  Structured service error
+
+└ Disallowed sort
+  GET http://localhost:18080/api/students/sorted?sortBy=secret [400 Bad Request, 372B, 4ms]
+  √  HTTP 400
+  √  Response contract
+  √  Structured service error
+
+└ Invalid size
+  GET http://localhost:18080/api/students/paginated?size=0 [400 Bad Request, 375B, 8ms]
+  √  HTTP 400
+  √  Response contract
+  √  Structured service error
+
+└ Protected missing course
+  GET http://localhost:18080/api/students/33/course/999999 [404 Not Found, 371B, 16ms]
+  √  HTTP 404
+  √  Response contract
+  √  Structured service error
+
+□ OpenAPI Verification
+└ student API document
+  GET http://localhost:8081/v3/api-docs [200 OK, 10.31kB, 4ms]
+  √  HTTP 200
+  √  Response contract
+
+└ course API document
+  GET http://localhost:8082/v3/api-docs [200 OK, 5.04kB, 4ms]
+  √  HTTP 200
+  √  Response contract
+
+└ marks API document
+  GET http://localhost:8083/v3/api-docs [200 OK, 11.14kB, 10ms]
+  √  HTTP 200
+  √  Response contract
+
+□ End-to-End Workflow
+└ Verify final aggregate
+  GET http://localhost:18080/api/marks/17/details [200 OK, 531B, 21ms]
+  √  HTTP 200
+  √  Response contract
+
+└ Only one event after invalid and duplicate requests
+  GET http://localhost:18080/api/marks/events/student/33 [200 OK, 491B, 6ms]
+  √  HTTP 200
+  √  Response contract
+
+□ Failure and Recovery
+└ Fallback during outage
+
+└ Observe OPEN
+
+└ Observe HALF_OPEN
+
+└ Observe CLOSED
+
+└ Delayed delivery after restart
+
+□ Test Data Cleanup
+└ TC-MRK-05 Delete temp marks (85->92)
+  DELETE http://localhost:18080/api/marks/17 [204 No Content, 153B, 14ms]
+  √  HTTP 204 No Content
+
+└ Delete temp marks (0)
+  DELETE http://localhost:18080/api/marks/18 [204 No Content, 153B, 12ms]
+  √  HTTP 204 No Content
+
+└ Delete temp marks (100)
+  DELETE http://localhost:18080/api/marks/19 [204 No Content, 153B, 13ms]
+  √  HTTP 204 No Content
+
+└ TC-CRS-05 Delete temp course
+  DELETE http://localhost:18080/api/courses/13 [204 No Content, 153B, 11ms]
+  √  HTTP 204 No Content
+
+└ TC-STU-05 Delete temp student
+  DELETE http://localhost:18080/api/students/33 [204 No Content, 195B, 15ms]
+  √  HTTP 204 No Content
+
+┌─────────────────────────┬──────────────────┬─────────────────┐
+│                         │         executed │          failed │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              iterations │                1 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│                requests │               64 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│            test-scripts │               64 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│      prerequest-scripts │               14 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              assertions │              135 │               0 │
+├─────────────────────────┴──────────────────┴─────────────────┤
+│ total run duration: 6.2s                                     │
+├──────────────────────────────────────────────────────────────┤
+│ total data received: 41.11kB (approx)                        │
+├──────────────────────────────────────────────────────────────┤
+│ average response time: 11ms [min: 3ms, max: 34ms, s.d.: 6ms] │
+└──────────────────────────────────────────────────────────────┘
+Executions 64 43 21 []

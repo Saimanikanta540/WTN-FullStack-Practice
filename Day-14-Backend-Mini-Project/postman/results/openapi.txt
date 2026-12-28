@@ -1,0 +1,7 @@
+Eureka [["API-GATEWAY","UP"],["MARKS-SERVICE","UP"],["STUDENT-SERVICE","UP"],["COURSE-SERVICE","UP"]]
+students Day 14 - Student management 1.0 10 operations true documented
+Swagger GET /students/34 HTTP 200
+courses Day 14 - Course management 1.0 5 operations true documented
+Swagger GET /courses/14 HTTP 200
+marks Day 14 - Marks management 1.0 11 operations true documented
+Swagger GET /marks/20 HTTP 200
