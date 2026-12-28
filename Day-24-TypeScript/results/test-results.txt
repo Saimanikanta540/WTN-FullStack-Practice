@@ -1,0 +1,28 @@
+▶ Grading & Validation Boundaries
+  ✔ classifies all required numeric and decimal boundaries accurately (1.2981ms)
+  ✔ rejects negative, >100, NaN, and Infinity marks (0.9884ms)
+  ✔ handles empty arrays safely in functions and stats (0.5693ms)
+✔ Grading & Validation Boundaries (4.3997ms)
+▶ Student Class
+  ✔ constructs valid student and computes details, grade, and pass status (0.6516ms)
+  ✔ rejects invalid marks in constructor and preserves state on failed updateMarks (0.3614ms)
+✔ Student Class (1.3341ms)
+▶ Inheritance & Polymorphism
+  ✔ overrides getDetails() across Person, CollegeStudent, and ScholarshipStudent (0.5729ms)
+✔ Inheritance & Polymorphism (0.7937ms)
+▶ Interfaces
+  ✔ supports interface typing and implementing classes (1.9145ms)
+✔ Interfaces (2.1857ms)
+▶ Student Management (Exercise 6)
+  ✔ returns exact expected statistics for the five sample students (0.9598ms)
+  ✔ supports lookup, case-insensitive search, department filter, and non-mutating sort (1.6958ms)
+  ✔ handles empty student list safely (0.3023ms)
+✔ Student Management (Exercise 6) (3.355ms)
+ℹ tests 10
+ℹ suites 5
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 228.1858
