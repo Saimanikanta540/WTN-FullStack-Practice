@@ -1,0 +1,87 @@
+<section class="main-stack" data-testid="student-details">
+  <nav class="d31-breadcrumb" aria-label="Breadcrumb">
+    <a routerLink="/dashboard">Dashboard</a>
+    <span>/</span>
+    <a routerLink="/students">Students</a>
+    <span>/</span>
+    <span>{{ student()?.studentName ?? (currentId() ? '#' + currentId() : 'Details') }}</span>
+  </nav>
+
+  @if (loading()) {
+    <mat-card class="d33-card">
+      <div class="d33-loading-center" data-testid="details-loading">
+        <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
+        <span>Loading student details…</span>
+      </div>
+    </mat-card>
+  } @else if (invalidId()) {
+    <mat-card class="d33-card" data-testid="details-invalid-id">
+      <h2 class="d27-title">Invalid Student ID</h2>
+      <p class="d27-sub">Route parameter must be a positive whole number.</p>
+      <div style="margin-top: 1rem;">
+        <a mat-flat-button class="d33-btn-primary" routerLink="/students">Back to Students</a>
+      </div>
+    </mat-card>
+  } @else if (errorMessage() && !student()) {
+    <mat-card class="d33-card" data-testid="details-error-card">
+      <h2 class="d27-title">{{ errorStatus() === 404 ? 'Student Not Found' : 'Unable to Load Student' }}</h2>
+      <div class="d30-alert d30-alert--error" role="alert" style="margin-top: 0.75rem;" data-testid="details-error">
+        {{ errorMessage() }}
+      </div>
+      <div class="d27-btn-row" style="margin-top: 1rem;">
+        <a mat-flat-button class="d33-btn-primary" routerLink="/students">Back to Students</a>
+        @if (errorStatus() !== 404) {
+          <button mat-stroked-button type="button" (click)="retry()">Retry</button>
+        }
+      </div>
+    </mat-card>
+  } @else if (student(); as s) {
+    <mat-card class="d33-card" data-testid="details-loaded-card">
+      <div class="d27-section-head">
+        <div>
+          <p class="d27-eyebrow">Dynamic Route · /students/{{ s.studentId }}</p>
+          <h2 class="d27-title" data-testid="details-student-name">{{ s.studentName }}</h2>
+          <p class="d27-sub">
+            ID: <strong class="d29-mono" data-testid="details-student-id">{{ s.studentId }}</strong>
+            · {{ getDepartmentLabel(s) }}
+          </p>
+        </div>
+        <span class="d27-badge" [class.perf-pass]="getPassStatus(s.marks) === 'PASS'" [class.perf-fail]="getPassStatus(s.marks) === 'FAIL'">
+          {{ getPassStatus(s.marks) }} · Grade {{ getGrade(s.marks) }}
+        </span>
+      </div>
+
+      <dl class="d28-details-grid" style="margin-top: 1.15rem;">
+        <div class="d28-detail-box"><dt>Student ID</dt><dd class="d29-mono">{{ s.studentId }}</dd></div>
+        <div class="d28-detail-box"><dt>Department</dt><dd data-testid="details-student-dept">{{ getDepartmentLabel(s) }}</dd></div>
+        <div class="d28-detail-box"><dt>Email</dt><dd data-testid="details-student-email">{{ s.email }}</dd></div>
+        <div class="d28-detail-box">
+          <dt>Marks</dt>
+          <dd data-testid="details-student-marks">
+            {{ s.marks }} / 100
+            <div class="d27-progress-track">
+              <div class="d27-progress-fill" [ngStyle]="{ width: s.marks + '%', 'background-color': getBarColor(s.marks) }"></div>
+            </div>
+          </dd>
+        </div>
+        <div class="d28-detail-box"><dt>Grade</dt><dd>{{ getGrade(s.marks) }}</dd></div>
+        <div class="d28-detail-box"><dt>Result</dt><dd>{{ getPassStatus(s.marks) }}</dd></div>
+      </dl>
+
+      <div class="d27-btn-row" style="margin-top: 1.35rem;">
+        <a mat-stroked-button routerLink="/students" data-testid="btn-back-to-students">
+          <mat-icon svgIcon="arrow_back"></mat-icon>
+          <span>Back to Students</span>
+        </a>
+        <a mat-flat-button class="d33-btn-accent" [routerLink]="['/students', s.studentId, 'edit']" data-testid="btn-details-edit">
+          <mat-icon svgIcon="edit"></mat-icon>
+          <span>Edit Student</span>
+        </a>
+        <button mat-flat-button class="d33-btn-danger" type="button" [disabled]="deleting()" (click)="openDeleteDialog()" data-testid="btn-details-delete">
+          <mat-icon svgIcon="delete"></mat-icon>
+          <span>{{ deleting() ? 'Deleting…' : 'Delete Student' }}</span>
+        </button>
+      </div>
+    </mat-card>
+  }
+</section>

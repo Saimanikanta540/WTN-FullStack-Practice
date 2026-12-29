@@ -1,0 +1,18 @@
+<section class="main-stack" data-testid="student-registration">
+  <nav class="d31-breadcrumb" aria-label="Breadcrumb">
+    <a routerLink="/home">Home</a>
+    <span>/</span>
+    <a routerLink="/students">Students</a>
+    <span>/</span>
+    <span>Add Student</span>
+  </nav>
+
+  <app-student-editor
+    mode="add"
+    [departments]="departments()"
+    [errorMessage]="errorMessage()"
+    [saving]="saving()"
+    (save)="onSave($event)"
+    (cancel)="onCancel()">
+  </app-student-editor>
+</section>

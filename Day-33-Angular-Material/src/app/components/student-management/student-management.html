@@ -1,0 +1,211 @@
+<section class="main-stack" data-testid="student-management">
+  <mat-card class="d33-card">
+    <div class="d27-section-head">
+      <div>
+        <p class="d27-eyebrow">MatTable · MatPaginator · MatSort · MatDialog</p>
+        <h2 class="d27-title">Students Directory</h2>
+        <p class="d27-sub">
+          Client-side pagination, sorting, and combined filtering over live MySQL records
+          (<code>GET /api/students</code>).
+        </p>
+      </div>
+      <div class="d27-btn-row">
+        <a mat-flat-button class="d33-btn-primary" routerLink="/forms/reactive" data-testid="btn-add-student-route">
+          <mat-icon svgIcon="person_add"></mat-icon>
+          <span>Register Student</span>
+        </a>
+        <button mat-stroked-button type="button" [disabled]="loading()" (click)="loadStudents()" data-testid="btn-refresh-students">
+          <mat-icon svgIcon="refresh"></mat-icon>
+          <span>Refresh</span>
+        </button>
+      </div>
+    </div>
+
+    @if (errorMessage()) {
+      <div class="d30-alert d30-alert--error" role="alert" style="margin-top: 0.9rem;" data-testid="mgmt-error">
+        <span>{{ errorMessage() }}</span>
+        <button mat-stroked-button type="button" (click)="loadStudents()" data-testid="btn-retry-students">
+          Retry
+        </button>
+      </div>
+    }
+
+    <!-- Search & Filter Bar -->
+    <div class="d33-filter-grid" style="margin-top: 1.15rem;" data-testid="mat-filter-bar">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Search by name, ID, or email</mat-label>
+        <input
+          matInput
+          type="text"
+          [ngModel]="searchQuery()"
+          (ngModelChange)="onSearchChange($event)"
+          placeholder="e.g. Sai, 102, example.com"
+          data-testid="input-student-search" />
+        <mat-icon matSuffix svgIcon="search"></mat-icon>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Department</mat-label>
+        <mat-select
+          [ngModel]="departmentFilter()"
+          (ngModelChange)="onDepartmentChange($event)"
+          data-testid="select-dept-filter">
+          <mat-option value="ALL">All Departments</mat-option>
+          @for (dept of departmentOptions(); track dept) {
+            <mat-option [value]="dept">{{ dept }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Result</mat-label>
+        <mat-select
+          [ngModel]="resultFilter()"
+          (ngModelChange)="onResultChange($event)"
+          data-testid="select-result-filter">
+          <mat-option value="ALL">All Results</mat-option>
+          <mat-option value="PASS">Pass (&ge;40)</mat-option>
+          <mat-option value="FAIL">Fail (&lt;40)</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <button mat-stroked-button type="button" (click)="clearFilters()" data-testid="btn-clear-filters">
+        Clear Filters
+      </button>
+    </div>
+
+    <div class="d27-meta-row" style="margin-top: 0.9rem;">
+      <span>
+        Showing <strong data-testid="filtered-count">{{ filteredCount() }}</strong> of
+        <strong data-testid="total-count">{{ totalStudents() }}</strong> total students
+      </span>
+      <span class="d29-mono">Client-side MatPaginator (5 / 10 / 25) &amp; MatSort</span>
+    </div>
+  </mat-card>
+
+  <mat-card class="d33-card" style="padding: 0 !important; overflow: hidden;">
+    @if (loading()) {
+      <div class="d33-loading-center" data-testid="students-loading">
+        <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
+        <span>Loading students from Spring Boot / MySQL…</span>
+      </div>
+    } @else if (errorMessage() && totalStudents() === 0) {
+      <div class="d27-empty" style="margin: 1.25rem;" data-testid="students-error-empty">
+        <strong>Unable to load student records</strong>
+        Ensure Spring Boot is running on port <code>8000</code> and click <em>Retry</em>.
+      </div>
+    } @else if (totalStudents() === 0) {
+      <div class="d27-empty" style="margin: 1.25rem;" data-testid="db-empty-state">
+        <strong>No student records exist in MySQL yet</strong>
+        Use <em>Register Student</em> to create the first record.
+      </div>
+    }
+
+    <div [hidden]="loading() || totalStudents() === 0">
+      <div class="d33-table-wrap" style="border: 0; border-radius: 0;">
+        <table mat-table [dataSource]="dataSource" matSort class="d33-table" data-testid="mat-student-table">
+          <ng-container matColumnDef="studentId">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="studentId" data-testid="sort-id">ID</th>
+            <td mat-cell *matCellDef="let student" class="d29-mono"><strong>{{ student.studentId }}</strong></td>
+          </ng-container>
+
+          <ng-container matColumnDef="studentName">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="studentName" data-testid="sort-name">Student Name</th>
+            <td mat-cell *matCellDef="let student">
+              <a [routerLink]="['/students', student.studentId]" style="color: #17263d; font-weight: 700; text-decoration: none;">
+                {{ student.studentName }}
+              </a>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="department">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="department" data-testid="sort-department">Department</th>
+            <td mat-cell *matCellDef="let student">
+              <span class="d27-badge dept-cse">{{ getDepartmentLabel(student) }}</span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="email">Email</th>
+            <td mat-cell *matCellDef="let student" style="color: #64748b;">{{ student.email }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="marks">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="marks" data-testid="sort-marks">Marks</th>
+            <td mat-cell *matCellDef="let student" style="min-width: 96px;">
+              <strong>{{ student.marks }}</strong>
+              <div class="d27-progress-track">
+                <div class="d27-progress-fill" [ngStyle]="{ width: student.marks + '%', 'background-color': getBarColor(student.marks) }"></div>
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="grade">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="grade">Grade</th>
+            <td mat-cell *matCellDef="let student"><strong>{{ getGrade(student.marks) }}</strong></td>
+          </ng-container>
+
+          <ng-container matColumnDef="result">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="result">Result</th>
+            <td mat-cell *matCellDef="let student">
+              <span class="d27-badge" [class.perf-pass]="getPassStatus(student.marks) === 'PASS'" [class.perf-fail]="getPassStatus(student.marks) === 'FAIL'">
+                {{ getPassStatus(student.marks) }}
+              </span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Actions</th>
+            <td mat-cell *matCellDef="let student">
+              <div class="d33-action-icons">
+                <a
+                  mat-icon-button
+                  [routerLink]="['/students', student.studentId]"
+                  [attr.aria-label]="'View ' + student.studentName"
+                  [attr.data-testid]="'btn-view-' + student.studentId">
+                  <mat-icon svgIcon="visibility"></mat-icon>
+                </a>
+                <a
+                  mat-icon-button
+                  [routerLink]="['/students', student.studentId, 'edit']"
+                  [attr.aria-label]="'Edit ' + student.studentName"
+                  [attr.data-testid]="'btn-edit-' + student.studentId">
+                  <mat-icon svgIcon="edit" style="color: #5276bd;"></mat-icon>
+                </a>
+                <button
+                  mat-icon-button
+                  type="button"
+                  [disabled]="deletingId() === student.studentId"
+                  [attr.aria-label]="'Delete ' + student.studentName"
+                  (click)="openDeleteDialog(student)"
+                  [attr.data-testid]="'btn-delete-' + student.studentId">
+                  <mat-icon svgIcon="delete" style="color: #b91c1c;"></mat-icon>
+                </button>
+              </div>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;" [attr.data-testid]="'student-row-' + row.studentId"></tr>
+
+          <tr class="mat-row" *matNoDataRow>
+            <td class="mat-cell" [attr.colspan]="displayedColumns.length" style="padding: 2rem; text-align: center;">
+              <div data-testid="filter-empty-state" style="color: #64748b;">
+                <strong style="color: #17263d; display: block; margin-bottom: 0.25rem;">No matching students found</strong>
+                Adjust your search, department, or result filter — or click <em>Clear Filters</em>.
+              </div>
+            </td>
+          </tr>
+        </table>
+      </div>
+
+      <mat-paginator
+        [pageSize]="5"
+        [pageSizeOptions]="[5, 10, 25]"
+        showFirstLastButtons
+        aria-label="Select page of students"
+        data-testid="mat-paginator">
+      </mat-paginator>
+    </div>
+  </mat-card>
+</section>

@@ -1,0 +1,51 @@
+> Building...
+√ Building...
+Initial chunk files | Names                |  Raw size | Estimated transfer size
+chunk-EO6LARG7.js   | -                    | 206.91 kB |                59.51 kB
+chunk-4FY665JU.js   | -                    | 107.54 kB |                27.20 kB
+chunk-VBLU2DZR.js   | -                    |  98.73 kB |                19.23 kB
+main-2P53DDET.js    | main                 |  78.50 kB |                14.83 kB
+chunk-ZM5S3KZJ.js   | -                    |  48.90 kB |                 9.60 kB
+styles-3KKUGHCB.css | styles               |  30.34 kB |                 5.25 kB
+chunk-BIZTG6O5.js   | -                    |  12.64 kB |                 3.86 kB
+chunk-VGO3SS3Z.js   | -                    |   9.75 kB |                 2.31 kB
+chunk-WHT7Y2SV.js   | -                    |   7.47 kB |                 1.82 kB
+chunk-QRH7KVMD.js   | -                    |   2.54 kB |               853 bytes
+chunk-SWESHCWJ.js   | -                    | 361 bytes |               361 bytes
+chunk-ZXBWFTDC.js   | -                    | 213 bytes |               213 bytes
+
+                    | Initial total        | 603.89 kB |               145.05 kB
+
+Lazy chunk files    | Names                |  Raw size | Estimated transfer size
+chunk-EP4OB5Y7.js   | learning             | 115.72 kB |                25.51 kB
+chunk-3EEYSBDT.js   | -                    | 105.92 kB |                18.92 kB
+chunk-6SPWRD3K.js   | student-management   |  97.03 kB |                21.50 kB
+chunk-DI37NSOJ.js   | -                    |  66.28 kB |                15.13 kB
+chunk-OUKUUN23.js   | -                    |  30.68 kB |                 7.39 kB
+chunk-O7YNPF46.js   | template-driven-form |  11.33 kB |                 3.22 kB
+chunk-WQDFCGIW.js   | reactive-form        |  11.17 kB |                 3.25 kB
+chunk-B3TQA44B.js   | student-edit         |   8.89 kB |                 2.79 kB
+chunk-AJUC6NDT.js   | home                 |   7.54 kB |                 2.28 kB
+chunk-AG3YYIF6.js   | student-details      |   7.30 kB |                 2.44 kB
+chunk-KF5Z2UKI.js   | forms-comparison     |   4.82 kB |                 1.60 kB
+chunk-X6KU2WYZ.js   | not-found            |   1.19 kB |               571 bytes
+chunk-UVH7WG7V.js   | -                    | 669 bytes |               669 bytes
+
+Application bundle generation complete. [56.285 seconds] - 2026-12-29T05:22:33.022Z
+
+node.exe : ▲ [WARNING] bundle initial exceeded maximum budget. Budget 500.00 kB was not met by 103.89 kB with a total 
+of 603.89 kB.
+At C:\Users\saipa\AppData\Roaming\npm\npx.ps1:24 char:5
++     & "node$exe"  "$basedir/node_modules/npm/bin/npx-cli.js" $args
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (▲ [WARNING] bun...l of 603.89 kB.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+
+▲ [WARNING] src/app/components/student/student.css exceeded maximum budget. Budget 4.00 kB was not met by 2.28 kB with 
+a total of 6.28 kB.
+
+
+Output location: D:\WTN-FullStack-Practice\Day-33-Angular-Material\dist\student-angular-app
+

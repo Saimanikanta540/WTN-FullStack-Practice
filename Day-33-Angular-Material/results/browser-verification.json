@@ -1,0 +1,318 @@
+{
+  "day": "Day-33-Angular-Material",
+  "timestamp": "2026-12-29T05:43:47.368Z",
+  "frontendUrl": "http://localhost:4200",
+  "backendUrl": "http://localhost:8000",
+  "baselineCount": 12,
+  "finalCount": 12,
+  "passedCount": 49,
+  "totalChecks": 49,
+  "unexpectedConsoleErrors": [],
+  "pageExceptions": [],
+  "overflowResults": {
+    "1440x900": -15,
+    "1024x768": -15,
+    "768x1024": 0,
+    "390x844": 0
+  },
+  "checks": [
+    {
+      "name": "Root redirects to /dashboard",
+      "passed": true,
+      "detail": "/dashboard"
+    },
+    {
+      "name": "MatToolbar present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "MatSidenav present & open on desktop",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Toolbar API status connected",
+      "passed": true,
+      "detail": "API Connected"
+    },
+    {
+      "name": "Dashboard total matches MySQL baseline",
+      "passed": true,
+      "detail": "ui=12, db=12"
+    },
+    {
+      "name": "Dashboard pass + fail = total",
+      "passed": true,
+      "detail": "pass=10, fail=2, avg=71.04, depts=4"
+    },
+    {
+      "name": "Real MatTable rendered",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Students total matches MySQL",
+      "passed": true,
+      "detail": "ui=12"
+    },
+    {
+      "name": "Default MatPaginator page size is 5",
+      "passed": true,
+      "detail": "rows=5"
+    },
+    {
+      "name": "MatPaginator next page advances",
+      "passed": true,
+      "detail": "1 – 5 of 12 -> 6 – 10 of 12"
+    },
+    {
+      "name": "MatPaginator first page returns to 1",
+      "passed": true,
+      "detail": "1 – 5 of 12"
+    },
+    {
+      "name": "MatPaginator page size 10 shows up to 10 rows",
+      "passed": true,
+      "detail": "rows=10"
+    },
+    {
+      "name": "MatSort studentName ascending",
+      "passed": true,
+      "detail": "Anika-81584c06 | Anika-ecf29a66 | Anusha Reddy"
+    },
+    {
+      "name": "MatSort studentName descending",
+      "passed": true,
+      "detail": "Temporary-ecf29a66 | Sai Manikanta | Ravi-ecf29a66"
+    },
+    {
+      "name": "MatSort marks numeric ascending",
+      "passed": true,
+      "detail": "0, 0, 65, 72, 80, 80, 85.5, 86, 92, 92"
+    },
+    {
+      "name": "MatSort department ascending",
+      "passed": true,
+      "detail": "Computer Science | Electronics | Unassigned | Unassigned"
+    },
+    {
+      "name": "Material search filters rows",
+      "passed": true,
+      "detail": "matched=12"
+    },
+    {
+      "name": "Department filter narrows table",
+      "passed": true,
+      "detail": "dept=Computer Science, count=1"
+    },
+    {
+      "name": "Result PASS filter works",
+      "passed": true,
+      "detail": "opt=Pass (≥40), ui=10, expected=10"
+    },
+    {
+      "name": "Combined filters execute cleanly",
+      "passed": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "Empty filter results state displayed",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Clear filters restores full count",
+      "passed": true,
+      "detail": "restored=12"
+    },
+    {
+      "name": "TD Material form POST creates student",
+      "passed": true,
+      "detail": "dept=Computer Science"
+    },
+    {
+      "name": "TD generated server ID numeric",
+      "passed": true,
+      "detail": "id=57"
+    },
+    {
+      "name": "Material mat-error validation shown",
+      "passed": true,
+      "detail": "name=true, email=true, marks=true"
+    },
+    {
+      "name": "Reactive Material form POST creates student",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "RF generated server ID numeric",
+      "passed": true,
+      "detail": "id=58"
+    },
+    {
+      "name": "MatSnackBar displayed on registration",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "MySQL contains both newly created students",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Created RF student appears in MatTable",
+      "passed": true,
+      "detail": "id=58"
+    },
+    {
+      "name": "StudentDetails loads created record",
+      "passed": true,
+      "detail": "Divya Menon"
+    },
+    {
+      "name": "Student edit updates marks in MySQL",
+      "passed": true,
+      "detail": "98 / 100"
+    },
+    {
+      "name": "MySQL shows updated marks 98",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "MatDialog opens for delete confirmation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Cancel closes MatDialog without deleting",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Escape dismisses MatDialog without deleting",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Confirm delete removes RF student via API",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "MatProgressSpinner displayed while loading",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Backend error state displayed on failure",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Retry recovers student records from MySQL",
+      "passed": true,
+      "detail": "count=12"
+    },
+    {
+      "name": "Forms comparison route renders",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Zero horizontal overflow at 1440x900",
+      "passed": true,
+      "detail": "overflow=-15px"
+    },
+    {
+      "name": "Zero horizontal overflow at 1024x768",
+      "passed": true,
+      "detail": "overflow=-15px"
+    },
+    {
+      "name": "Zero horizontal overflow at 768x1024",
+      "passed": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "Zero horizontal overflow at 390x844",
+      "passed": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "Mobile MatSidenav opens in over mode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "MySQL restored to exact baseline count",
+      "passed": true,
+      "detail": "baseline=12, final=12"
+    },
+    {
+      "name": "Zero unexpected console errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Zero uncaught page exceptions",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "screenshotsCaptured": [
+    "01-angular-material-application.png",
+    "02-material-dashboard.png",
+    "03-material-toolbar.png",
+    "04-material-sidenav.png",
+    "05-active-navigation.png",
+    "06-dashboard-summary-cards.png",
+    "07-department-distribution.png",
+    "08-material-student-table.png",
+    "09-material-paginator.png",
+    "10-pagination-next-page.png",
+    "11-pagination-page-size.png",
+    "12-sort-name-ascending.png",
+    "13-sort-name-descending.png",
+    "14-sort-marks.png",
+    "15-sort-department.png",
+    "16-material-search-field.png",
+    "17-student-search-results.png",
+    "18-department-filter.png",
+    "19-result-filter.png",
+    "20-combined-filters.png",
+    "21-empty-filter-results.png",
+    "22-clear-filters.png",
+    "23-material-template-driven-form.png",
+    "24-material-reactive-form.png",
+    "25-material-form-field.png",
+    "26-material-input-validation.png",
+    "27-material-department-select.png",
+    "28-material-button-actions.png",
+    "29-student-registration-success.png",
+    "30-created-student-in-table.png",
+    "31-material-student-details.png",
+    "32-material-edit-form.png",
+    "33-student-update-success.png",
+    "34-material-delete-dialog.png",
+    "35-delete-dialog-cancelled.png",
+    "36-student-delete-success.png",
+    "37-material-snackbar.png",
+    "38-material-loading-spinner.png",
+    "39-backend-error-state.png",
+    "40-retry-successful.png",
+    "41-forms-comparison.png",
+    "42-mobile-sidebar.png",
+    "43-responsive-mobile-dashboard.png",
+    "44-responsive-mobile-table.png",
+    "45-postman-crud-results.png",
+    "46-mysql-created-record.png",
+    "47-mysql-updated-record.png",
+    "48-mysql-cleanup-verification.png",
+    "49-production-build.png",
+    "50-automated-test-results.png"
+  ],
+  "screenshotCount": 50
+}

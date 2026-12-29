@@ -1,0 +1,86 @@
+<mat-sidenav-container class="d33-shell" data-testid="mat-sidenav-container">
+  <mat-sidenav
+    #drawer
+    class="d33-sidenav"
+    [mode]="isMobile() ? 'over' : 'side'"
+    [opened]="sidenavOpened()"
+    (openedChange)="sidenavOpened.set($event)"
+    aria-label="Primary navigation drawer"
+    data-testid="mat-sidenav">
+    <a routerLink="/dashboard" class="d33-sidenav-brand" (click)="closeOnMobile()">
+      <img src="edumanage-mark.svg" alt="EduManage Logo" width="36" height="36" class="d33-logo" />
+      <div>
+        <div class="d33-brand-name">EduManage</div>
+        <div class="d33-brand-sub">Day 33 · Material 21</div>
+      </div>
+    </a>
+
+    <mat-nav-list class="d33-nav-list" aria-label="Sidebar links">
+      @for (item of navItems; track item.testId) {
+        <a
+          mat-list-item
+          [routerLink]="item.route"
+          routerLinkActive="d33-nav-active"
+          [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+          (click)="closeOnMobile()"
+          [attr.data-testid]="item.testId">
+          <mat-icon matListItemIcon [svgIcon]="item.icon"></mat-icon>
+          <span matListItemTitle>{{ item.label }}</span>
+        </a>
+      }
+    </mat-nav-list>
+
+    <div class="d33-sidenav-footer">
+      <div class="d33-sidenav-meta">Wipro TalentNext</div>
+      <div class="d33-sidenav-meta-sub">Spring Boot + MySQL (studentdb)</div>
+    </div>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="d33-content-wrap">
+    <mat-toolbar class="d33-toolbar" data-testid="mat-toolbar">
+      <button
+        mat-icon-button
+        type="button"
+        aria-label="Toggle navigation"
+        (click)="toggleSidebar()"
+        data-testid="btn-toggle-sidebar">
+        <mat-icon svgIcon="menu"></mat-icon>
+      </button>
+
+      <span class="d33-toolbar-brand">EduManage</span>
+      <span class="d33-toolbar-sep" aria-hidden="true">/</span>
+      <span class="d33-toolbar-title" data-testid="toolbar-page-title">{{ currentTitle() }}</span>
+
+      <span class="d33-toolbar-spacer"></span>
+
+      @if (backendStatus() === 'connected') {
+        <span class="d33-status-pill d33-status-pill--ok" data-testid="toolbar-backend-status">
+          <mat-icon svgIcon="check" class="d33-pill-icon"></mat-icon>
+          <span>API Connected</span>
+        </span>
+      } @else if (backendStatus() === 'offline') {
+        <button
+          mat-stroked-button
+          type="button"
+          class="d33-status-retry"
+          (click)="checkBackendStatus()"
+          data-testid="toolbar-backend-status">
+          API Offline · Retry
+        </button>
+      } @else {
+        <span class="d33-status-pill" data-testid="toolbar-backend-status">Checking API…</span>
+      }
+    </mat-toolbar>
+
+    <main class="d33-main">
+      <div class="d33-container">
+        <router-outlet></router-outlet>
+      </div>
+    </main>
+
+    <footer class="d33-footer" data-testid="footer-component">
+      <span><strong>EduManage</strong> · Day 33 — Angular Material &amp; Full CRUD Integration</span>
+      <span>Wipro TalentNext · Angular 21 · Spring Boot · MySQL</span>
+    </footer>
+  </mat-sidenav-content>
+</mat-sidenav-container>

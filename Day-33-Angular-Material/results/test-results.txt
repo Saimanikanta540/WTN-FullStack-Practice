@@ -1,0 +1,744 @@
+Using Vitest configuration file: D:\.dev-cache\temp\vitest-lowmem.config.mjs
+> Building...
+√ Building...
+Initial chunk files                                                  | Names                                                             |  Raw size
+chunk-BTSRMR37.js                                                    | -                                                                 |  78.67 kB | 
+chunk-EQDIWL27.js                                                    | -                                                                 |  57.90 kB | 
+chunk-HK2SY7P7.js                                                    | -                                                                 |  48.14 kB | 
+chunk-XQETX577.js                                                    | -                                                                 |  44.30 kB | 
+styles.css                                                           | styles                                                            |  36.75 kB | 
+chunk-YJR3GSAU.js                                                    | -                                                                 |  32.82 kB | 
+chunk-KSZSCERY.js                                                    | -                                                                 |  31.49 kB | 
+chunk-LTSP4CIG.js                                                    | -                                                                 |  29.77 kB | 
+chunk-IPW4F7DN.js                                                    | -                                                                 |  27.93 kB | 
+chunk-HSL72EKV.js                                                    | -                                                                 |  25.66 kB | 
+chunk-UM4ELYN6.js                                                    | -                                                                 |  23.57 kB | 
+spec-app-app.js                                                      | spec-app-app                                                      |  22.07 kB | 
+chunk-G3ZHDXI4.js                                                    | -                                                                 |  21.31 kB | 
+chunk-57JLVHPB.js                                                    | -                                                                 |  19.56 kB | 
+chunk-TQ323BGA.js                                                    | -                                                                 |  17.52 kB | 
+chunk-SKO5WFWX.js                                                    | -                                                                 |  17.05 kB | 
+chunk-PQQ3RCZN.js                                                    | -                                                                 |  16.53 kB | 
+chunk-UZWE6QNE.js                                                    | -                                                                 |  15.75 kB | 
+chunk-YNTJABQG.js                                                    | -                                                                 |  12.73 kB | 
+spec-app-components-header-header.js                                 | spec-app-components-header-header                                 |  11.08 kB | 
+chunk-OAIB35ST.js                                                    | -                                                                 |  10.47 kB | 
+chunk-JMGT252E.js                                                    | -                                                                 |   9.72 kB | 
+spec-app-components-lifecycle-demo-lifecycle-demo.js                 | spec-app-components-lifecycle-demo-lifecycle-demo                 |   9.70 kB | 
+chunk-CPCWZYJG.js                                                    | -                                                                 |   8.84 kB | 
+spec-app-components-student-registration-student-registration.js     | spec-app-components-student-registration-student-registration     |   6.96 kB | 
+chunk-Z5VKOOEU.js                                                    | -                                                                 |   6.49 kB | 
+chunk-D4DTSYME.js                                                    | -                                                                 |   6.43 kB | 
+spec-app-components-student-summary-student-summary.js               | spec-app-components-student-summary-student-summary               |   6.20 kB | 
+spec-app-services-student.js                                         | spec-app-services-student                                         |   5.25 kB | 
+chunk-RSTWSNOR.js                                                    | -                                                                 |   4.75 kB | 
+spec-app-components-lifecycle-dashboard-lifecycle-dashboard.js       | spec-app-components-lifecycle-dashboard-lifecycle-dashboard       |   4.62 kB | 
+chunk-A2SJKEJR.js                                                    | -                                                                 |   4.46 kB | 
+spec-app-components-parent-parent.js                                 | spec-app-components-parent-parent                                 |   4.36 kB | 
+spec-app-components-footer-footer.js                                 | spec-app-components-footer-footer                                 |   3.93 kB | 
+spec-app-components-student-management-student-management.js         | spec-app-components-student-management-student-management         |   3.91 kB | 
+chunk-CQZ5OMJR.js                                                    | -                                                                 |   3.43 kB | 
+spec-app-components-student-list-student-list.js                     | spec-app-components-student-list-student-list                     |   3.24 kB | 
+spec-app-components-student-details-student-details.js               | spec-app-components-student-details-student-details               |   2.77 kB | 
+spec-app-components-lifecycle-student-list-lifecycle-student-list.js | spec-app-components-lifecycle-student-list-lifecycle-student-list |   2.65 kB | 
+spec-app-components-dashboard-dashboard.js                           | spec-app-components-dashboard-dashboard                           |   2.59 kB | 
+spec-app-components-student-edit-student-edit.js                     | spec-app-components-student-edit-student-edit                     |   2.54 kB | 
+spec-app-components-directives-demo-directives-demo.js               | spec-app-components-directives-demo-directives-demo               |   2.40 kB | 
+spec-app-components-template-driven-form-template-driven-form.js     | spec-app-components-template-driven-form-template-driven-form     |   2.29 kB | 
+spec-app-components-child-child.js                                   | spec-app-components-child-child                                   |   2.06 kB | 
+spec-app-components-student-card-student-card.js                     | spec-app-components-student-card-student-card                     |   1.89 kB | 
+spec-app-components-reactive-form-reactive-form.js                   | spec-app-components-reactive-form-reactive-form                   |   1.88 kB | 
+spec-app-components-pipes-demo-pipes-demo.js                         | spec-app-components-pipes-demo-pipes-demo                         |   1.87 kB | 
+chunk-4GWT5ZOW.js                                                    | -                                                                 |   1.57 kB | 
+spec-app-components-student-editor-student-editor.js                 | spec-app-components-student-editor-student-editor                 |   1.47 kB | 
+spec-app-components-delete-student-dialog-delete-student-dialog.js   | spec-app-components-delete-student-dialog-delete-student-dialog   |   1.43 kB | 
+spec-app-components-home-home.js                                     | spec-app-components-home-home                                     |   1.31 kB | 
+spec-app-components-di-demo-di-demo.js                               | spec-app-components-di-demo-di-demo                               |   1.22 kB | 
+init-testbed.js                                                      | init-testbed                                                      |   1.21 kB | 
+spec-app-components-student-student.js                               | spec-app-components-student-student                               |   1.19 kB | 
+chunk-MXSYPQ6V.js                                                    | -                                                                 |   1.14 kB | 
+spec-app-components-learning-learning.js                             | spec-app-components-learning-learning                             |   1.14 kB | 
+spec-app-components-not-found-not-found.js                           | spec-app-components-not-found-not-found                           |   1.00 kB | 
+vitest-mock-patch.js                                                 | vitest-mock-patch                                                 | 974 bytes | 
+spec-app-components-forms-comparison-forms-comparison.js             | spec-app-components-forms-comparison-forms-comparison             | 962 bytes | 
+chunk-KUOYTZR5.js                                                    | -                                                                 | 892 bytes | 
+chunk-2PDDPKJK.js                                                    | -                                                                 | 318 bytes | 
+
+                                                                     | Initial total                                                     | 732.17 kB
+
+Lazy chunk files                                                     | Names                                                             |  Raw size
+chunk-5L2XNPDF.js                                                    | student-details                                                   |  21.46 kB | 
+chunk-GLINOOKL.js                                                    | learning                                                          | 566 bytes | 
+chunk-LEB5VIQQ.js                                                    | student-management                                                | 284 bytes | 
+chunk-S6NDN3NS.js                                                    | template-driven-form                                              | 226 bytes | 
+chunk-JSTYDEVZ.js                                                    | reactive-form                                                     | 214 bytes | 
+chunk-TNPT7MRN.js                                                    | student-edit                                                      | 212 bytes | 
+chunk-GG5JJLAI.js                                                    | home                                                              | 168 bytes | 
+chunk-GF5O7BHY.js                                                    | forms-comparison                                                  | 160 bytes | 
+chunk-XVJUZT2G.js                                                    | not-found                                                         | 146 bytes | 
+
+Application bundle generation complete. [14.670 seconds] - 2026-12-29T05:33:11.884Z
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mD:/WTN-FullStack-Practice/Day-33-Angular-Material[39m
+
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/parent/parent.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1988[2mms[22m[39m
+     [33m[2m✓[22m[39m renders 5 cards and accurate initial summary totals [33m 775[2mms[22m[39m
+     [33m[2m✓[22m[39m updates details panel, selection counter, and history on StudentCard selection [33m 399[2mms[22m[39m
+     [33m[2m✓[22m[39m filters cards by department, name/ID search, status, and resets cleanly [33m 336[2mms[22m[39m
+[90mstderr[2m | src/app/components/student-details/student-details.spec.ts[2m > [22m[2mStudentDetails (Dynamic Route)[2m > [22m[2mswitches reactively between different student IDs
+[22m[39mERROR Error: Error retrieving icon :arrow_back! Unable to find icon with the name ":arrow_back"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :edit! Unable to find icon with the name ":edit"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :delete! Unable to find icon with the name ":delete"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+
+[90mstderr[2m | src/app/components/student-details/student-details.spec.ts[2m > [22m[2mStudentDetails (Dynamic Route)[2m > [22m[2mswitches reactively between different student IDs
+[22m[39mERROR Error: Error retrieving icon :arrow_back! Unable to find icon with the name ":arrow_back"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :edit! Unable to find icon with the name ":edit"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :delete! Unable to find icon with the name ":delete"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/student-details/student-details.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 2537[2mms[22m[39m
+     [33m[2m✓[22m[39m handles invalid ID without sending an HTTP request [33m 1955[2mms[22m[39m
+     [33m[2m✓[22m[39m switches reactively between different student IDs [33m 312[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/lifecycle-dashboard/lifecycle-dashboard.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1006[2mms[22m[39m
+     [33m[2m✓[22m[39m mounts, destroys, recreates LifecycleDemo and updates immutable inputs via DOM actions [33m 651[2mms[22m[39m
+     [33m[2m✓[22m[39m recreates LifecycleStudentList via DOM buttons and increments ngOnInit execution count [33m 348[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/template-driven-form/template-driven-form.spec.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1087[2mms[22m[39m
+     [33m[2m✓[22m[39m loads departments, blocks invalid submit, and posts valid student via MatFormField [33m 1086[2mms[22m[39m
+[90mstderr[2m | src/app/components/dashboard/dashboard.spec.ts[2m > [22m[2mDashboard (Angular Material)[2m > [22m[2mloads real students, computes stats/distribution, and handles error + retry
+[22m[39mERROR Error: Error retrieving icon :person_add! Unable to find icon with the name ":person_add"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :people! Unable to find icon with the name ":people"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :refresh! Unable to find icon with the name ":refresh"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :visibility! Unable to find icon with the name ":visibility"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :visibility! Unable to find icon with the name ":visibility"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/dashboard/dashboard.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 221[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/student-edit/student-edit.spec.ts [2m([22m[2m1 test[22m[2m)[22m[33m 613[2mms[22m[39m
+     [33m[2m✓[22m[39m loads record, populates via patchValue, supports Reset Changes, Cancel without PUT, and PUT update [33m 613[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/student-list/student-list.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 400[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/student/student.spec.ts [2m([22m[2m1 test[22m[2m)[22m[33m 358[2mms[22m[39m
+     [33m[2m✓[22m[39m consumes DemoStudentService via constructor DI and updates in-memory state [33m 357[2mms[22m[39m
+[90mstderr[2m | src/app/components/student-management/student-management.spec.ts[2m > [22m[2mStudentManagement (MatTable / Paginator / Sort / Dialog)[2m > [22m[2mpaginates at default size 5, filters by search/dept/result, sorts numerically, and clears filters
+[22m[39mERROR Error: Error retrieving icon :person_add! Unable to find icon with the name ":person_add"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :refresh! Unable to find icon with the name ":refresh"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :search! Unable to find icon with the name ":search"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :visibility! Unable to find icon with the name ":visibility"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :edit! Unable to find icon with the name ":edit"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :delete! Unable to find icon with the name ":delete"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :visibility! Unable to find icon with the name ":visibility"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :edit! Unable to find icon with the name ":edit"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :delete! Unable to find icon with the name ":delete"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :visibility! Unable to find icon with the name ":visibility"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :edit! Unable to find icon with the name ":edit"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :delete! Unable to find icon with the name ":delete"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :visibility! Unable to find icon with the name ":visibility"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :edit! Unable to find icon with the name ":edit"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :delete! Unable to find icon with the name ":delete"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :visibility! Unable to find icon with the name ":visibility"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :edit! Unable to find icon with the name ":edit"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :delete! Unable to find icon with the name ":delete"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :visibility! Unable to find icon with the name ":visibility"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :edit! Unable to find icon with the name ":edit"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :delete! Unable to find icon with the name ":delete"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :visibility! Unable to find icon with the name ":visibility"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :edit! Unable to find icon with the name ":edit"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :delete! Unable to find icon with the name ":delete"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :visibility! Unable to find icon with the name ":visibility"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :edit! Unable to find icon with the name ":edit"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :delete! Unable to find icon with the name ":delete"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :visibility! Unable to find icon with the name ":visibility"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :edit! Unable to find icon with the name ":edit"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :delete! Unable to find icon with the name ":delete"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/learning/learning.spec.ts [2m([22m[2m1 test[22m[2m)[22m[33m 383[2mms[22m[39m
+     [33m[2m✓[22m[39m renders isolated learning archive demos with lifecycle dashboard closed initially [33m 383[2mms[22m[39m
+[90mstderr[2m | src/app/components/student-management/student-management.spec.ts[2m > [22m[2mStudentManagement (MatTable / Paginator / Sort / Dialog)[2m > [22m[2mcalls DELETE only when MatDialog confirms deletion
+[22m[39mERROR Error: Error retrieving icon :person_add! Unable to find icon with the name ":person_add"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :refresh! Unable to find icon with the name ":refresh"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :search! Unable to find icon with the name ":search"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :visibility! Unable to find icon with the name ":visibility"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :edit! Unable to find icon with the name ":edit"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :delete! Unable to find icon with the name ":delete"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :visibility! Unable to find icon with the name ":visibility"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :edit! Unable to find icon with the name ":edit"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :delete! Unable to find icon with the name ":delete"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :visibility! Unable to find icon with the name ":visibility"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :edit! Unable to find icon with the name ":edit"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+ERROR Error: Error retrieving icon :delete! Unable to find icon with the name ":delete"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/student-management/student-management.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 1937[2mms[22m[39m
+     [33m[2m✓[22m[39m paginates at default size 5, filters by search/dept/result, sorts numerically, and clears filters [33m 1390[2mms[22m[39m
+     [33m[2m✓[22m[39m calls DELETE only when MatDialog confirms deletion [33m 546[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/reactive-form/reactive-form.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 287[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/directives-demo/directives-demo.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 184[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/di-demo/di-demo.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 115[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/student-card/student-card.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/header/header.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/app.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 243[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/lifecycle-demo/lifecycle-demo.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 143[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/services/student.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/forms-comparison/forms-comparison.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/home/home.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 29[2mms[22m[39m
+[90mstdout[2m | src/app/components/lifecycle-student-list/lifecycle-student-list.spec.ts[2m > [22m[2mLifecycleStudentList[2m > [22m[2mcreates independent copies of student records so mutations do not affect SAMPLE_STUDENTS
+[22m[39m[LifecycleStudentList #1] ngOnInit — Student records loaded: 5 (active: 4, avg: 86.40)
+[LifecycleStudentList #1] ngOnDestroy — Student list instance #1 destroyed (5 records released)
+[LifecycleStudentList #1] ngOnInit — Student records loaded: 5 (active: 4, avg: 86.40)
+[LifecycleStudentList #1] ngOnDestroy — Student list instance #1 destroyed (5 records released)
+
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/lifecycle-student-list/lifecycle-student-list.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 76[2mms[22m[39m
+[90mstderr[2m | src/app/components/delete-student-dialog/delete-student-dialog.spec.ts[2m > [22m[2mDeleteStudentDialog[2m > [22m[2mdisplays student details and closes with false on Cancel and true on Confirm
+[22m[39mERROR Error: Error retrieving icon :warning! Unable to find icon with the name ":warning"
+    at Object.error [90m(file:///D:/WTN-FullStack-Practice/Day-33-Angular-Material/[39mnode_modules/[4m@angular/material[24m/fesm2022/icon.mjs:227:40[90m)[39m
+    at ConsumerObserver.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:124:33[90m)[39m
+    at SafeSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at SafeSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at OperatorSubscriber.Subscriber._error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:84:30[90m)[39m
+    at OperatorSubscriber.Subscriber.error [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Subscriber.js:60:18[90m)[39m
+    at Observable.init [as _subscribe] [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\observable\throwError.js:8:58[90m)[39m
+    at Observable._trySubscribe [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:41:25[90m)[39m
+    at [90mD:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\Observable.js:35:31
+    at Object.errorContext [90m(D:\WTN-FullStack-Practice\Day-33-Angular-Material\[39mnode_modules\[4mrxjs[24m\dist\cjs\internal\util\errorContext.js:22:9[90m)[39m
+
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/delete-student-dialog/delete-student-dialog.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 233[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/student-editor/student-editor.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 40[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/pipes-demo/pipes-demo.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 171[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/student-registration/student-registration.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 58[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/footer/footer.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/child/child.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/not-found/not-found.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/student-summary/student-summary.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 12[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m29 passed[39m[22m[90m (29)[39m
+[2m      Tests [22m [1m[32m55 passed[39m[22m[90m (55)[39m
+[2m   Start at [22m 11:03:13
+[2m   Duration [22m 15.53s[2m (transform 2.34s, setup 3.14s, import 7.27s, tests 12.30s, environment 102.00s)[22m
+
