@@ -111,7 +111,6 @@ WTN-FullStack-Practice/
 │   ├── frontend/
 │   ├── postman/
 │   └── screenshots/
-├── AGENTS.md
 └── README.md
 ```
 

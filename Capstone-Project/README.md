@@ -16,7 +16,7 @@ Agents and owners will list properties for rent or sale. Customers will find app
 | Who owns each operation and how do failures propagate? | [Architecture and diagram](docs/ARCHITECTURE.md) |
 | Where is state stored? | [Database design](docs/DATABASE_DESIGN.md) |
 | What will clients send and receive? | [REST contracts](docs/API_CONTRACTS.md) and [Kafka events](docs/KAFKA_EVENTS.md) |
-| What is next and how will we verify it? | [Seven phases](docs/IMPLEMENTATION_PLAN.md), [test plan](docs/TESTING_STRATEGY.md) and [contributor guide](AGENTS.md) |
+| What is next and how will we verify it? | [Seven phases](docs/IMPLEMENTATION_PLAN.md) and [test plan](docs/TESTING_STRATEGY.md) |
 
 ## Planned local deployment
 
