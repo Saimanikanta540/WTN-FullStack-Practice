@@ -1,0 +1,39 @@
+<section class="main-stack" data-testid="learning-page">
+  <div class="d27-card">
+    <p class="d27-eyebrow">Isolated In-Memory Sandbox · Never Modifies MySQL</p>
+    <h2 class="d27-title">Learning Archive (Days 26–30)</h2>
+    <p class="d27-sub">
+      Preserves earlier Angular concepts using an isolated <code>DemoStudentService</code>.
+      The live REST API application on <code>/students</code> and <code>/add-student</code> uses
+      <code>HttpClient</code> against Spring Boot and MySQL.
+    </p>
+  </div>
+
+  <app-di-demo></app-di-demo>
+  <app-student></app-student>
+
+  <div class="d27-card d30-archive-toggle">
+    <div>
+      <p class="d27-eyebrow">Day 29 Archive · On-Demand Mount</p>
+      <p class="d27-sub" style="margin: 0;">
+        Open only when observing lifecycle hooks and the RxJS <code>interval(1000)</code> timer.
+      </p>
+    </div>
+    <button
+      type="button"
+      class="d27-btn d27-btn--outline"
+      (click)="toggleLifecycleArchive()"
+      data-testid="btn-toggle-lifecycle-archive">
+      {{ showLifecycleArchive() ? 'Hide Lifecycle Demo' : 'Open Lifecycle Demo' }}
+    </button>
+  </div>
+
+  @if (showLifecycleArchive()) {
+    <app-lifecycle-dashboard></app-lifecycle-dashboard>
+  }
+
+  <app-parent></app-parent>
+  <app-student-list></app-student-list>
+  <app-directives-demo></app-directives-demo>
+  <app-pipes-demo></app-pipes-demo>
+</section>

@@ -1,0 +1,35 @@
+<h2 mat-dialog-title style="display: flex; align-items: center; gap: 0.5rem; color: #991b1b;" data-testid="delete-dialog-title">
+  <mat-icon svgIcon="warning" style="color: #dc2626;"></mat-icon>
+  <span>Confirm Delete Student</span>
+</h2>
+
+<mat-dialog-content data-testid="delete-dialog-content">
+  <p style="margin: 0; font-size: 0.94rem; line-height: 1.55;">
+    Are you sure you want to permanently delete
+    <strong data-testid="dialog-student-name">{{ data.studentName }}</strong>
+    (ID: <strong class="d29-mono" data-testid="dialog-student-id">#{{ data.studentId }}</strong>)
+    from MySQL (<code>studentdb.students</code>)?
+  </p>
+  <p style="margin: 0.65rem 0 0; font-size: 0.84rem; color: #64748b;">
+    This sends <code>DELETE /api/students/{{ data.studentId }}</code> and cannot be undone.
+    Press <strong>Escape</strong> or click <strong>Cancel</strong> to abort without changes.
+  </p>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" style="gap: 0.5rem;">
+  <button
+    mat-stroked-button
+    type="button"
+    (click)="cancel()"
+    data-testid="btn-dialog-cancel">
+    Cancel
+  </button>
+  <button
+    mat-flat-button
+    type="button"
+    class="d33-btn-danger"
+    (click)="confirm()"
+    data-testid="btn-dialog-confirm">
+    Confirm Delete
+  </button>
+</mat-dialog-actions>

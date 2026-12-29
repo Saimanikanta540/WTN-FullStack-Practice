@@ -1,0 +1,310 @@
+{
+  "day": "Day-34-Angular-Mini-Project",
+  "timestamp": "2026-12-29T05:58:48.193Z",
+  "frontendUrl": "http://localhost:4200",
+  "backendUrl": "http://localhost:8000",
+  "baselineCount": 12,
+  "finalCount": 12,
+  "studentsIdentical": true,
+  "deptsIdentical": true,
+  "passedCount": 49,
+  "totalChecks": 49,
+  "unexpectedConsoleErrors": [],
+  "pageExceptions": [],
+  "overflowResults": {
+    "1440x900": -15,
+    "1024x768": -15,
+    "768x1024": 0,
+    "390x844": 0
+  },
+  "checks": [
+    {
+      "name": "Root redirects to lazy /dashboard",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "MatToolbar present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "MatSidenav open on desktop",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Local SVG icons rendered (zero missing)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Toolbar backend status connected",
+      "passed": true,
+      "detail": "API Connected"
+    },
+    {
+      "name": "Dashboard total matches MySQL baseline",
+      "passed": true,
+      "detail": "ui=12, db=12"
+    },
+    {
+      "name": "Dashboard pass + fail = total",
+      "passed": true,
+      "detail": "pass=10, fail=2"
+    },
+    {
+      "name": "Real MatTable rendered",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Default MatPaginator page size is 5",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Search filters student directory",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Department filter narrows table",
+      "passed": true,
+      "detail": "dept=Computer Science, count=1"
+    },
+    {
+      "name": "Combined filters execute cleanly",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Page size 10 displays up to 10 rows",
+      "passed": true,
+      "detail": "rows=10"
+    },
+    {
+      "name": "MatSort numeric marks ascending",
+      "passed": true,
+      "detail": "0, 0, 65, 72, 80, 80, 85.5, 86, 92, 92"
+    },
+    {
+      "name": "MatPaginator next page advances",
+      "passed": true,
+      "detail": "1 – 5 of 12 -> 6 – 10 of 12"
+    },
+    {
+      "name": "Single sidebar active link highlight on TD route",
+      "passed": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "TD form accepts 0 marks and creates student",
+      "passed": true,
+      "detail": "dept=Computer Science"
+    },
+    {
+      "name": "TD generated ID valid",
+      "passed": true,
+      "detail": "id=61"
+    },
+    {
+      "name": "Single sidebar active link highlight on RF route",
+      "passed": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "Empty invalid form blocks submission",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Invalid email validation shown",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Invalid marks >100 validation shown",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Zero invalid POST requests sent",
+      "passed": true,
+      "detail": "sent=0"
+    },
+    {
+      "name": "Reactive form creates student via POST",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "RF generated ID valid",
+      "passed": true,
+      "detail": "id=62"
+    },
+    {
+      "name": "Created RF student appears in MatTable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "StudentDetails loads created student",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Created student persists across browser refresh",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Edit persists marks=98 via PUT",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "MatDialog opens with focus management",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Cancel keeps student record intact",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Escape dismisses MatDialog without deleting",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Confirm delete removes RF student",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Deleted student returns 404 from backend",
+      "passed": true,
+      "detail": "status=404"
+    },
+    {
+      "name": "Loading spinner displayed during slow GET",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Error banner shown on simulated backend outage",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Retry recovers baseline student records",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Forms comparison route renders",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Learning archive renders optimized StudentComponent",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Zero horizontal overflow at 1440x900",
+      "passed": true,
+      "detail": "overflow=-15px"
+    },
+    {
+      "name": "Zero horizontal overflow at 1024x768",
+      "passed": true,
+      "detail": "overflow=-15px"
+    },
+    {
+      "name": "Zero horizontal overflow at 768x1024",
+      "passed": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "Zero horizontal overflow at 390x844",
+      "passed": true,
+      "detail": "overflow=0px"
+    },
+    {
+      "name": "Mobile sidebar opens in over mode",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Unknown route renders NotFound page",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Baseline student rows 100% preserved",
+      "passed": true,
+      "detail": "baseline=12, final=12"
+    },
+    {
+      "name": "Baseline department rows 100% preserved",
+      "passed": true,
+      "detail": "depts=4"
+    },
+    {
+      "name": "Zero unexpected console errors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Zero uncaught page exceptions",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "screenshotsCaptured": [
+    "01-final-edumanage-dashboard.png",
+    "02-dashboard-summary-cards.png",
+    "03-department-distribution.png",
+    "04-material-toolbar.png",
+    "05-material-sidebar.png",
+    "06-final-student-directory.png",
+    "07-student-search.png",
+    "08-department-filter.png",
+    "09-combined-filters.png",
+    "10-student-sorting.png",
+    "11-material-pagination.png",
+    "12-page-size-selection.png",
+    "13-template-driven-registration.png",
+    "14-reactive-registration.png",
+    "15-form-validation.png",
+    "16-invalid-email-validation.png",
+    "17-invalid-marks-validation.png",
+    "18-student-registration-success.png",
+    "19-created-student-in-table.png",
+    "20-student-details.png",
+    "21-reactive-edit-form.png",
+    "22-student-update-success.png",
+    "23-material-delete-dialog.png",
+    "24-delete-cancelled.png",
+    "25-student-deleted-successfully.png",
+    "26-loading-state.png",
+    "27-backend-error-state.png",
+    "28-retry-successful.png",
+    "29-forms-comparison.png",
+    "30-angular-learning-archive.png",
+    "31-optimized-student-profile.png",
+    "32-mobile-dashboard.png",
+    "33-mobile-sidebar.png",
+    "34-mobile-student-table.png",
+    "35-mobile-registration-form.png",
+    "36-production-build-results.png",
+    "37-performance-comparison.png",
+    "38-automated-test-results.png",
+    "39-postman-regression-results.png",
+    "40-mysql-integrity-verification.png"
+  ],
+  "screenshotCount": 40
+}

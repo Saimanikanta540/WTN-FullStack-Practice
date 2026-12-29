@@ -1,0 +1,175 @@
+<section class="d27-section" aria-labelledby="directives-heading" data-testid="directives-demo-component">
+  <div>
+    <p class="d27-eyebrow">Exercises 1, 2 &amp; 3 · Structural Control Flow &amp; Attribute Directives</p>
+    <h2 id="directives-heading" class="d27-title">Control Flow &amp; Attribute Directives</h2>
+    <p class="d27-sub">Live demonstrations of <code>&#64;if</code>, <code>&#64;for</code>, <code>&#64;switch</code>, <code>ngClass</code>, and <code>ngStyle</code>.</p>
+  </div>
+
+  <!-- Control Flow Cards -->
+  <div class="d27-grid-3">
+    <!-- @if -->
+    <article class="d27-card" data-testid="if-demo-card">
+      <span class="d27-syntax">&#64;if / &#64;else</span>
+      <h3 style="margin: 0 0 0.5rem; font-size: 1rem;">Conditional Rendering</h3>
+      <button type="button" class="d27-btn d27-btn--primary" (click)="toggleIfBlock()" data-testid="toggle-if-btn">
+        {{ showIfBlock ? 'Hide' : 'Show' }} Student Notice
+      </button>
+      <div style="margin-top: 0.75rem;">
+        @if (showIfBlock) {
+          <p class="d27-note" style="margin: 0;" data-testid="if-visible-msg">
+            Student <strong>Arjun Kumar</strong> (ID 101) is currently visible via <code>&#64;if</code>.
+          </p>
+        } @else {
+          <p class="d27-empty" style="padding: 0.75rem; margin: 0;" data-testid="if-hidden-msg">
+            Notice hidden — rendered by the <code>&#64;else</code> branch.
+          </p>
+        }
+      </div>
+    </article>
+
+    <!-- @for -->
+    <article class="d27-card" data-testid="for-demo-card">
+      <span class="d27-syntax">&#64;for / &#64;empty / $index</span>
+      <h3 style="margin: 0 0 0.5rem; font-size: 1rem;">List Iteration &amp; Empty Fallback</h3>
+      <button type="button" class="d27-btn d27-btn--outline" (click)="toggleForItems()" data-testid="toggle-for-btn">
+        {{ showForItems ? 'Simulate Empty List' : 'Restore Sample Items' }}
+      </button>
+      <div style="margin-top: 0.75rem;">
+        @for (item of (showForItems ? sampleList : []); track item.studentId; let idx = $index) {
+          <div style="padding: 0.35rem 0; border-bottom: 1px solid var(--color-border); font-size: 0.86rem;">
+            {{ idx + 1 }}. {{ item.studentName }} ({{ item.department }})
+          </div>
+        } @empty {
+          <p class="d27-empty" style="padding: 0.75rem; margin: 0;" data-testid="for-empty-msg">
+            <code>&#64;empty</code> triggered: No students in preview list.
+          </p>
+        }
+      </div>
+    </article>
+
+    <!-- @switch -->
+    <article class="d27-card" data-testid="switch-demo-card">
+      <span class="d27-syntax">&#64;switch / &#64;case / &#64;default</span>
+      <h3 style="margin: 0 0 0.5rem; font-size: 1rem;">Department Switch</h3>
+      <div class="d27-field">
+        <label for="switch-dept">Select Department</label>
+        <select id="switch-dept" class="d27-input" [(ngModel)]="selectedSwitchDept" data-testid="switch-dept-select">
+          @for (dept of departments; track dept) {
+            <option [value]="dept">{{ dept }}</option>
+          }
+        </select>
+      </div>
+      <div class="d27-note" data-testid="switch-output">
+        @switch (selectedSwitchDept) {
+          @case ('CSE') { <strong>Computer Science Engineering</strong> }
+          @case ('ECE') { <strong>Electronics &amp; Communication Engineering</strong> }
+          @case ('IT') { <strong>Information Technology</strong> }
+          @default { <strong>{{ selectedSwitchDept }} — Other Department</strong> }
+        }
+      </div>
+    </article>
+  </div>
+
+  <!-- Traditional vs Modern Directives Comparison (Angular 21 Compatibility Finding) -->
+  <article class="d27-card" data-testid="traditional-comparison-card">
+    <span class="d27-syntax">Exercise 2 · Compatibility Finding (Angular 21.2.28)</span>
+    <h3 style="margin: 0 0 0.45rem; font-size: 1.05rem;">Traditional Structural Directives vs Modern Control Flow</h3>
+    <p class="d27-sub">
+      Verified in <code>@angular/common/types/_common_module-chunk.d.ts</code>: <code>NgIf</code>,
+      <code>NgForOf</code>, and <code>NgSwitch</code> remain present in Angular 21.2.28 but are
+      <strong>marked <code>@deprecated</code></strong> in favor of built-in control flow
+      (<code>&#64;if</code>, <code>&#64;for</code>, <code>&#64;switch</code>).
+    </p>
+    <div class="d27-table-wrap" style="margin-top: 0.75rem;">
+      <table class="d27-table">
+        <thead>
+          <tr>
+            <th>Legacy Syntax (Deprecated in v21)</th>
+            <th>Modern Built-in Control Flow</th>
+            <th>Why Modern is Preferred</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>&lt;div *ngIf="active"&gt;...&lt;/div&gt;</code></td>
+            <td><code>&#64;if (active) &#123; ... &#125; &#64;else &#123; ... &#125;</code></td>
+            <td>Built into compiler, no <code>CommonModule</code> import needed</td>
+          </tr>
+          <tr>
+            <td><code>&lt;li *ngFor="let s of list; trackBy: fn"&gt;</code></td>
+            <td><code>&#64;for (s of list; track s.studentId) &#123; ... &#125; &#64;empty &#123; ... &#125;</code></td>
+            <td>Mandatory tracking &amp; native <code>&#64;empty</code> block</td>
+          </tr>
+          <tr>
+            <td><code>[ngSwitch]="dept"</code> / <code>*ngSwitchCase</code></td>
+            <td><code>&#64;switch (dept) &#123; &#64;case ('CSE') &#123; ... &#125; &#125;</code></td>
+            <td>Cleaner nesting, strict type narrowing</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <!-- Attribute Directives: ngClass & ngStyle -->
+  <div class="d27-grid-2">
+    <article class="d27-card" data-testid="ngclass-demo-card">
+      <span class="d27-syntax">[ngClass] — Dynamic CSS Classes</span>
+      <h3 style="margin: 0 0 0.45rem; font-size: 1.05rem;">Status &amp; Performance Classes</h3>
+      <p class="d27-sub">Toggles semantic CSS classes based on boolean state and marks thresholds.</p>
+      <div class="d27-btn-row" style="margin-top: 0.9rem;">
+        <button type="button" class="d27-btn d27-btn--accent" (click)="toggleDemoActive()" data-testid="ngclass-toggle-btn">
+          Toggle Active Status
+        </button>
+        <span
+          class="d27-badge"
+          [ngClass]="{ 'status-active': demoActive, 'status-inactive': !demoActive }"
+          data-testid="ngclass-status-badge"
+        >
+          {{ demoActive ? 'Active' : 'Inactive' }}
+        </span>
+        <span
+          class="d27-badge"
+          [ngClass]="{
+            'perf-high': isDemoMarksValid && demoMarks >= 90,
+            'perf-good': isDemoMarksValid && demoMarks >= 75 && demoMarks < 90,
+            'perf-mid': isDemoMarksValid && demoMarks >= 40 && demoMarks < 75,
+            'perf-fail': !isDemoMarksValid || demoMarks < 40
+          }"
+          data-testid="ngclass-perf-badge"
+        >
+          {{ performanceLabel }}
+        </span>
+      </div>
+    </article>
+
+    <article class="d27-card" data-testid="ngstyle-demo-card">
+      <span class="d27-syntax">[ngStyle] — Dynamic Inline Styles</span>
+      <h3 style="margin: 0 0 0.45rem; font-size: 1.05rem;">Dynamic Marks Bar Color &amp; Width</h3>
+      <div class="d27-field" style="margin-top: 0.5rem;">
+        <label for="ngstyle-marks">Adjust Marks (0–100): <strong>{{ isDemoMarksValid ? demoMarks : 'Invalid' }}</strong></label>
+        <input
+          id="ngstyle-marks"
+          type="range"
+          min="0"
+          max="100"
+          [(ngModel)]="demoMarks"
+          data-testid="ngstyle-slider"
+        />
+      </div>
+      <div class="d27-progress-track" style="height: 16px; margin-top: 0.75rem;">
+        <div
+          class="d27-progress-fill"
+          [ngStyle]="{
+            'width.%': safeDemoMarks,
+            'background-color': marksColor
+          }"
+          data-testid="ngstyle-bar"
+        ></div>
+      </div>
+      <p class="d27-sub" style="margin-top: 0.55rem;">
+        Applied color: <code data-testid="ngstyle-color">{{ marksColor }}</code>
+        (&ge;90 Green · &ge;75 Blue · &ge;40 Amber · &lt;40 Red)
+      </p>
+    </article>
+  </div>
+</section>

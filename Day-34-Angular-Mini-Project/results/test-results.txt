@@ -1,0 +1,136 @@
+
+> student-angular-app@0.0.0 test:ci
+> ng test --watch=false --runner-config=vitest-lowmem.config.mjs
+
+Using Vitest configuration file: D:\WTN-FullStack-Practice\Day-34-Angular-Mini-Project\vitest-lowmem.config.mjs
+> Building...
+√ Building...
+Initial chunk files                                                  | Names                                                             |  Raw size
+chunk-SU4EJZZO.js                                                    | -                                                                 |  78.67 kB | 
+chunk-TBNUKR7J.js                                                    | -                                                                 |  50.69 kB | 
+chunk-HK2SY7P7.js                                                    | -                                                                 |  48.14 kB | 
+chunk-OTR6R3JM.js                                                    | -                                                                 |  44.88 kB | 
+styles.css                                                           | styles                                                            |  36.83 kB | 
+chunk-YJR3GSAU.js                                                    | -                                                                 |  32.82 kB | 
+chunk-KSZSCERY.js                                                    | -                                                                 |  31.49 kB | 
+chunk-LTSP4CIG.js                                                    | -                                                                 |  29.77 kB | 
+chunk-7U7OGMG5.js                                                    | -                                                                 |  26.07 kB | 
+chunk-HSL72EKV.js                                                    | -                                                                 |  25.66 kB | 
+chunk-UM4ELYN6.js                                                    | -                                                                 |  23.57 kB | 
+chunk-G3ZHDXI4.js                                                    | -                                                                 |  21.31 kB | 
+chunk-57JLVHPB.js                                                    | -                                                                 |  19.56 kB | 
+chunk-TQ323BGA.js                                                    | -                                                                 |  17.52 kB | 
+chunk-AMAEQICH.js                                                    | -                                                                 |  17.05 kB | 
+spec-app-app.js                                                      | spec-app-app                                                      |  16.97 kB | 
+chunk-PQQ3RCZN.js                                                    | -                                                                 |  16.53 kB | 
+chunk-UZWE6QNE.js                                                    | -                                                                 |  15.75 kB | 
+chunk-YNTJABQG.js                                                    | -                                                                 |  12.73 kB | 
+spec-app-components-header-header.js                                 | spec-app-components-header-header                                 |  10.99 kB | 
+chunk-OAIB35ST.js                                                    | -                                                                 |  10.47 kB | 
+chunk-JMGT252E.js                                                    | -                                                                 |   9.72 kB | 
+spec-app-components-lifecycle-demo-lifecycle-demo.js                 | spec-app-components-lifecycle-demo-lifecycle-demo                 |   9.70 kB | 
+chunk-CPCWZYJG.js                                                    | -                                                                 |   8.84 kB | 
+spec-app-components-student-registration-student-registration.js     | spec-app-components-student-registration-student-registration     |   6.90 kB | 
+chunk-Z5VKOOEU.js                                                    | -                                                                 |   6.49 kB | 
+chunk-AXRCZO5S.js                                                    | -                                                                 |   6.43 kB | 
+spec-app-components-student-management-student-management.js         | spec-app-components-student-management-student-management         |   6.36 kB | 
+spec-app-components-student-summary-student-summary.js               | spec-app-components-student-summary-student-summary               |   6.20 kB | 
+spec-app-services-student.js                                         | spec-app-services-student                                         |   5.25 kB | 
+chunk-UVJYRQS2.js                                                    | -                                                                 |   4.92 kB | 
+chunk-RSTWSNOR.js                                                    | -                                                                 |   4.75 kB | 
+spec-app-components-lifecycle-dashboard-lifecycle-dashboard.js       | spec-app-components-lifecycle-dashboard-lifecycle-dashboard       |   4.62 kB | 
+chunk-A2SJKEJR.js                                                    | -                                                                 |   4.46 kB | 
+spec-app-components-parent-parent.js                                 | spec-app-components-parent-parent                                 |   4.36 kB | 
+spec-app-components-footer-footer.js                                 | spec-app-components-footer-footer                                 |   3.93 kB | 
+spec-app-components-reactive-form-reactive-form.js                   | spec-app-components-reactive-form-reactive-form                   |   3.71 kB | 
+chunk-CQZ5OMJR.js                                                    | -                                                                 |   3.43 kB | 
+spec-app-components-template-driven-form-template-driven-form.js     | spec-app-components-template-driven-form-template-driven-form     |   3.42 kB | 
+spec-app-components-student-list-student-list.js                     | spec-app-components-student-list-student-list                     |   3.24 kB | 
+spec-app-components-student-details-student-details.js               | spec-app-components-student-details-student-details               |   2.81 kB | 
+spec-app-components-dashboard-dashboard.js                           | spec-app-components-dashboard-dashboard                           |   2.76 kB | 
+spec-app-components-lifecycle-student-list-lifecycle-student-list.js | spec-app-components-lifecycle-student-list-lifecycle-student-list |   2.65 kB | 
+spec-app-components-student-edit-student-edit.js                     | spec-app-components-student-edit-student-edit                     |   2.48 kB | 
+spec-app-components-directives-demo-directives-demo.js               | spec-app-components-directives-demo-directives-demo               |   2.40 kB | 
+spec-app-components-child-child.js                                   | spec-app-components-child-child                                   |   2.06 kB | 
+spec-app-components-student-card-student-card.js                     | spec-app-components-student-card-student-card                     |   1.89 kB | 
+chunk-M2ZEAIID.js                                                    | -                                                                 |   1.88 kB | 
+spec-app-components-pipes-demo-pipes-demo.js                         | spec-app-components-pipes-demo-pipes-demo                         |   1.87 kB | 
+chunk-4GWT5ZOW.js                                                    | -                                                                 |   1.57 kB | 
+spec-app-components-delete-student-dialog-delete-student-dialog.js   | spec-app-components-delete-student-dialog-delete-student-dialog   |   1.52 kB | 
+spec-app-components-student-editor-student-editor.js                 | spec-app-components-student-editor-student-editor                 |   1.47 kB | 
+spec-app-utils-material-icons.js                                     | spec-app-utils-material-icons                                     |   1.30 kB | 
+spec-app-components-home-home.js                                     | spec-app-components-home-home                                     |   1.25 kB | 
+spec-app-components-di-demo-di-demo.js                               | spec-app-components-di-demo-di-demo                               |   1.22 kB | 
+init-testbed.js                                                      | init-testbed                                                      |   1.21 kB | 
+spec-app-components-student-student.js                               | spec-app-components-student-student                               |   1.19 kB | 
+chunk-MXSYPQ6V.js                                                    | -                                                                 |   1.14 kB | 
+spec-app-components-learning-learning.js                             | spec-app-components-learning-learning                             |   1.14 kB | 
+vitest-mock-patch.js                                                 | vitest-mock-patch                                                 | 974 bytes | 
+spec-app-components-not-found-not-found.js                           | spec-app-components-not-found-not-found                           | 914 bytes | 
+chunk-KUOYTZR5.js                                                    | -                                                                 | 892 bytes | 
+spec-app-components-forms-comparison-forms-comparison.js             | spec-app-components-forms-comparison-forms-comparison             | 872 bytes | 
+chunk-2PDDPKJK.js                                                    | -                                                                 | 318 bytes | 
+
+                                                                     | Initial total                                                     | 732.02 kB
+
+Lazy chunk files                                                     | Names                                                             |  Raw size
+chunk-5L2XNPDF.js                                                    | student-details                                                   |  21.46 kB | 
+chunk-XJ65KI2Y.js                                                    | learning                                                          | 566 bytes | 
+chunk-OY3UYQX7.js                                                    | student-management                                                | 284 bytes | 
+chunk-U4U4W2HO.js                                                    | dashboard                                                         | 238 bytes | 
+chunk-S6NDN3NS.js                                                    | template-driven-form                                              | 226 bytes | 
+chunk-JSTYDEVZ.js                                                    | reactive-form                                                     | 214 bytes | 
+chunk-TNPT7MRN.js                                                    | student-edit                                                      | 212 bytes | 
+chunk-GG5JJLAI.js                                                    | home                                                              | 168 bytes | 
+chunk-GF5O7BHY.js                                                    | forms-comparison                                                  | 160 bytes | 
+chunk-XVJUZT2G.js                                                    | not-found                                                         | 146 bytes | 
+
+Application bundle generation complete. [4.027 seconds] - 2026-12-29T05:56:36.933Z
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mD:/WTN-FullStack-Practice/Day-34-Angular-Mini-Project[39m
+
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/student-details/student-details.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 667[2mms[22m[39m
+     [33m[2m✓[22m[39m handles invalid ID without sending an HTTP request [33m 475[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/reactive-form/reactive-form.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 292[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/student-management/student-management.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1134[2mms[22m[39m
+     [33m[2m✓[22m[39m paginates at default size 5, filters by search/dept/result, resets page, sorts numerically, and clears filters [33m 674[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/parent/parent.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 370[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/template-driven-form/template-driven-form.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 194[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/lifecycle-dashboard/lifecycle-dashboard.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 173[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/student-list/student-list.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 160[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/student-edit/student-edit.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 102[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/directives-demo/directives-demo.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 84[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/learning/learning.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 103[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/dashboard/dashboard.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 62[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/lifecycle-demo/lifecycle-demo.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 47[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/di-demo/di-demo.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 29[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/app.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 49[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/delete-student-dialog/delete-student-dialog.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 37[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/pipes-demo/pipes-demo.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 70[2mms[22m[39m
+[90mstdout[2m | src/app/components/lifecycle-student-list/lifecycle-student-list.spec.ts[2m > [22m[2mLifecycleStudentList[2m > [22m[2mcreates independent copies of student records so mutations do not affect SAMPLE_STUDENTS
+[22m[39m[LifecycleStudentList #1] ngOnInit — Student records loaded: 5 (active: 4, avg: 86.40)
+[LifecycleStudentList #1] ngOnDestroy — Student list instance #1 destroyed (5 records released)
+[LifecycleStudentList #1] ngOnInit — Student records loaded: 5 (active: 4, avg: 86.40)
+[LifecycleStudentList #1] ngOnDestroy — Student list instance #1 destroyed (5 records released)
+
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/lifecycle-student-list/lifecycle-student-list.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 66[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/student-editor/student-editor.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 46[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/student/student.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 90[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/child/child.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/student-registration/student-registration.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 46[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/services/student.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/home/home.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/student-card/student-card.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/utils/material-icons.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/header/header.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/forms-comparison/forms-comparison.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/not-found/not-found.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/footer/footer.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[45m student-angular-app [49m[39m src/app/components/student-summary/student-summary.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 23[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m30 passed[39m[22m[90m (30)[39m
+[2m      Tests [22m [1m[32m60 passed[39m[22m[90m (60)[39m
+[2m   Start at [22m 11:26:37
+[2m   Duration [22m 5.11s[2m (transform 919ms, setup 996ms, import 2.08s, tests 4.06s, environment 36.20s)[22m
+

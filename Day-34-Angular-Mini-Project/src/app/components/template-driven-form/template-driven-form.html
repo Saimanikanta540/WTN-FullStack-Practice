@@ -1,0 +1,155 @@
+<section class="main-stack" data-testid="template-driven-page">
+  <div class="d32-tabs" aria-label="Form approach navigation">
+    <a routerLink="/forms/template-driven" routerLinkActive="d32-tab--active" class="d32-tab">Template-Driven Form</a>
+    <a routerLink="/forms/reactive" routerLinkActive="d32-tab--active" class="d32-tab">Reactive Form</a>
+    <a routerLink="/forms/comparison" routerLinkActive="d32-tab--active" class="d32-tab">Compare Both</a>
+  </div>
+
+  <mat-card class="d33-card">
+    <p class="d27-eyebrow">Angular Material · Template-Driven Forms (FormsModule)</p>
+    <h2 class="d27-title">Register Student — Template-Driven</h2>
+    <p class="d27-sub">
+      Uses <code>mat-form-field</code>, <code>matInput</code>, <code>mat-select</code>, and
+      <code>mat-error</code> with <code>ngForm</code> / <code>ngModel</code> validation.
+    </p>
+
+    @if (deptError()) {
+      <div class="d30-alert d30-alert--error" role="alert" style="margin-top: 0.9rem;" data-testid="td-dept-error">
+        <span>Unable to load departments: {{ deptError() }}</span>
+        <button mat-stroked-button type="button" (click)="loadDepartments()">Retry</button>
+      </div>
+    }
+
+    @if (createdStudent(); as created) {
+      <div class="d30-alert d30-alert--success" role="status" style="margin-top: 0.9rem;" data-testid="td-success">
+        <div>
+          <strong>Student registered successfully!</strong>
+          ID: <strong class="d29-mono" data-testid="td-created-id">#{{ created.studentId }}</strong> · {{ created.studentName }}
+        </div>
+        <div class="d27-btn-row">
+          <a mat-flat-button class="d33-btn-primary" [routerLink]="['/students', created.studentId]">View Student</a>
+          <button mat-stroked-button type="button" (click)="resetForm(studentForm)">Register Another</button>
+        </div>
+      </div>
+    }
+
+    @if (apiError()) {
+      <div class="d30-alert d30-alert--error" role="alert" style="margin-top: 0.9rem;" data-testid="td-api-error">
+        {{ apiError() }}
+      </div>
+    }
+
+    <form #studentForm="ngForm" (ngSubmit)="onSubmit(studentForm)" novalidate style="margin-top: 1.15rem;" data-testid="td-form">
+      <div class="d33-form-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Student Name</mat-label>
+          <input
+            matInput
+            id="td-name"
+            name="studentName"
+            [(ngModel)]="student.studentName"
+            #studentName="ngModel"
+            required
+            minlength="3"
+            [pattern]="namePattern"
+            [disabled]="submitting()"
+            data-testid="td-input-name" />
+          <mat-hint>Minimum 3 letters</mat-hint>
+          @if (studentName.errors?.['required'] || isWhitespaceName) {
+            <mat-error data-testid="td-err-name-required">Student name is required.</mat-error>
+          } @else if (studentName.errors?.['minlength'] || isTrimmedNameTooShort) {
+            <mat-error data-testid="td-err-name-minlength">Student name must contain at least 3 characters.</mat-error>
+          } @else if (studentName.errors?.['pattern']) {
+            <mat-error data-testid="td-err-name-pattern">Enter a valid student name.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Department</mat-label>
+          <mat-select
+            id="td-dept"
+            name="departmentId"
+            [(ngModel)]="student.departmentId"
+            #departmentId="ngModel"
+            required
+            [disabled]="submitting() || loadingDepartments() || departments().length === 0"
+            data-testid="td-select-dept">
+            @for (dept of departments(); track dept.departmentId) {
+              <mat-option [value]="dept.departmentId">{{ dept.departmentName }}</mat-option>
+            }
+          </mat-select>
+          <mat-hint>{{ loadingDepartments() ? 'Loading from /departments…' : 'Loaded from MySQL' }}</mat-hint>
+          @if (departmentId.errors?.['required']) {
+            <mat-error data-testid="td-err-dept-required">Please select a department.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email Address</mat-label>
+          <input
+            matInput
+            id="td-email"
+            name="email"
+            type="email"
+            [(ngModel)]="student.email"
+            #email="ngModel"
+            required
+            email
+            [disabled]="submitting()"
+            data-testid="td-input-email" />
+          @if (email.errors?.['required']) {
+            <mat-error data-testid="td-err-email-required">Email is required.</mat-error>
+          } @else if (email.errors?.['email']) {
+            <mat-error data-testid="td-err-email-format">Enter a valid email address.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Marks (0–100)</mat-label>
+          <input
+            matInput
+            id="td-marks"
+            name="marks"
+            type="number"
+            min="0"
+            max="100"
+            step="any"
+            [(ngModel)]="student.marks"
+            #marks="ngModel"
+            required
+            [disabled]="submitting()"
+            data-testid="td-input-marks" />
+          <mat-hint>0 to 100 inclusive</mat-hint>
+          @if (marks.errors?.['required'] && student.marks !== 0) {
+            <mat-error data-testid="td-err-marks-required">Marks are required.</mat-error>
+          } @else if (isMarksOutOfRangeLow) {
+            <mat-error data-testid="td-err-marks-min">Marks cannot be below 0.</mat-error>
+          } @else if (isMarksOutOfRangeHigh) {
+            <mat-error data-testid="td-err-marks-max">Marks cannot exceed 100.</mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      <div class="d27-btn-row" style="margin-top: 1.25rem;">
+        <button
+          mat-flat-button
+          class="d33-btn-primary"
+          type="submit"
+          [disabled]="submitting() || loadingDepartments() || departments().length === 0"
+          data-testid="td-submit-btn">
+          @if (submitting()) {
+            <span>Registering…</span>
+          } @else {
+            <span>Register Student</span>
+          }
+        </button>
+        <button mat-stroked-button type="button" [disabled]="submitting()" (click)="resetForm(studentForm)" data-testid="td-reset-btn">
+          Reset Form
+        </button>
+        <button mat-stroked-button type="button" [disabled]="submitting()" (click)="cancel()" data-testid="td-cancel-btn">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </mat-card>
+</section>

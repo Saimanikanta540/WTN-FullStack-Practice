@@ -1,0 +1,151 @@
+<section class="main-stack" data-testid="dashboard-page">
+  <mat-card class="d33-card">
+    <div class="d27-section-head">
+      <div>
+        <p class="d27-eyebrow">Angular Material 21 · Live MySQL Analytics</p>
+        <h2 class="d27-title">Student Management Dashboard</h2>
+        <p class="d27-sub">
+          Real-time statistics calculated from <code>GET /api/students</code>
+          (<code>Day-04-Exception-Handling</code> + MySQL <code>studentdb</code>).
+        </p>
+      </div>
+      <div class="d27-btn-row">
+        <a mat-flat-button class="d33-btn-primary" routerLink="/forms/reactive" data-testid="dash-quick-register">
+          <mat-icon svgIcon="person_add"></mat-icon>
+          <span>Register Student</span>
+        </a>
+        <a mat-flat-button class="d33-btn-accent" routerLink="/students" data-testid="dash-view-students">
+          <mat-icon svgIcon="people"></mat-icon>
+          <span>View All Students</span>
+        </a>
+        <button mat-stroked-button type="button" [disabled]="loading()" (click)="loadDashboard()" data-testid="dash-refresh-btn">
+          <mat-icon svgIcon="refresh"></mat-icon>
+          <span>Refresh</span>
+        </button>
+      </div>
+    </div>
+
+    @if (errorMessage()) {
+      <div class="d30-alert d30-alert--error" role="alert" style="margin-top: 1rem;" data-testid="dash-error">
+        <span>{{ errorMessage() }}</span>
+        <button mat-stroked-button type="button" (click)="loadDashboard()" data-testid="dash-retry-btn">Retry</button>
+      </div>
+    }
+  </mat-card>
+
+  @if (loading()) {
+    <mat-card class="d33-card">
+      <div class="d33-loading-center" data-testid="dash-loading">
+        <mat-progress-spinner mode="indeterminate" diameter="42"></mat-progress-spinner>
+        <span>Loading dashboard statistics from MySQL…</span>
+      </div>
+    </mat-card>
+  } @else if (!errorMessage()) {
+    <div class="d31-summary-grid-5" data-testid="dash-summary-cards">
+      <mat-card class="d30-stat">
+        <div class="d27-stat-label">Total Students</div>
+        <p class="d30-stat-val" data-testid="dash-total">{{ totalStudents() }}</p>
+      </mat-card>
+      <mat-card class="d30-stat">
+        <div class="d27-stat-label">Departments</div>
+        <p class="d30-stat-val" data-testid="dash-depts">{{ totalDepartments() }}</p>
+      </mat-card>
+      <mat-card class="d30-stat">
+        <div class="d27-stat-label">Average Marks</div>
+        <p class="d30-stat-val" data-testid="dash-avg">{{ averageMarks() }}</p>
+      </mat-card>
+      <mat-card class="d30-stat">
+        <div class="d27-stat-label">Passed (&ge;40)</div>
+        <p class="d30-stat-val" style="color: #166534;" data-testid="dash-passed">{{ passedStudents() }}</p>
+      </mat-card>
+      <mat-card class="d30-stat">
+        <div class="d27-stat-label">Failed (&lt;40)</div>
+        <p class="d30-stat-val" style="color: #991b1b;" data-testid="dash-failed">{{ failedStudents() }}</p>
+      </mat-card>
+    </div>
+
+    <div class="d27-grid-2">
+      <mat-card class="d33-card" data-testid="dash-dept-distribution">
+        <p class="d27-eyebrow">Department Distribution</p>
+        <h3 class="d27-title" style="font-size: 1.1rem;">Students by Department</h3>
+        <div class="d33-dept-bars">
+          @for (item of departmentDistribution(); track item.name) {
+            <div>
+              <div class="d33-dept-row-head">
+                <span>{{ item.name }}</span>
+                <span class="d29-mono">{{ item.count }} ({{ item.percent }}%)</span>
+              </div>
+              <div class="d27-progress-track">
+                <div class="d27-progress-fill" [style.width.%]="item.percent" style="background: #5276bd;"></div>
+              </div>
+            </div>
+          } @empty {
+            <p class="d27-sub">No student records available.</p>
+          }
+        </div>
+      </mat-card>
+
+      <mat-card class="d33-card" data-testid="dash-performance-overview">
+        <p class="d27-eyebrow">Performance Overview</p>
+        <h3 class="d27-title" style="font-size: 1.1rem;">Pass / Fail Breakdown</h3>
+        <div style="margin-top: 1rem;">
+          <div class="d33-dept-row-head">
+            <span>Pass Rate (&ge;40 marks)</span>
+            <span class="d29-mono">{{ passRate() }}%</span>
+          </div>
+          <div class="d27-progress-track" style="height: 14px;">
+            <div class="d27-progress-fill" [style.width.%]="passRate()" style="background: #16a34a;"></div>
+          </div>
+          <p class="d27-sub" style="margin-top: 0.75rem;">
+            <strong>{{ passedStudents() }}</strong> passed · <strong>{{ failedStudents() }}</strong> failed
+            out of <strong>{{ totalStudents() }}</strong> total database records.
+          </p>
+        </div>
+      </mat-card>
+    </div>
+
+    <mat-card class="d33-card" data-testid="dash-recent-students">
+      <div class="d27-section-head">
+        <div>
+          <p class="d27-eyebrow">Latest Records by Server ID</p>
+          <h3 class="d27-title" style="font-size: 1.1rem;">Recent Students</h3>
+        </div>
+        <a mat-stroked-button routerLink="/students">Manage All</a>
+      </div>
+      <div class="d27-table-wrap" style="margin-top: 0.85rem;">
+        <table class="d27-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Department</th>
+              <th>Marks</th>
+              <th>Result</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (s of recentStudents(); track s.studentId) {
+              <tr>
+                <td class="d29-mono"><strong>{{ s.studentId }}</strong></td>
+                <td>{{ s.studentName }}</td>
+                <td><span class="d27-badge dept-cse">{{ getDepartmentLabel(s) }}</span></td>
+                <td class="d29-mono">{{ s.marks }} ({{ getGrade(s.marks) }})</td>
+                <td>
+                  <span class="d27-badge" [class.perf-pass]="getResult(s.marks) === 'PASS'" [class.perf-fail]="getResult(s.marks) === 'FAIL'">
+                    {{ getResult(s.marks) }}
+                  </span>
+                </td>
+                <td>
+                  <a mat-icon-button [routerLink]="['/students', s.studentId]" [attr.aria-label]="'View ' + s.studentName">
+                    <mat-icon svgIcon="visibility"></mat-icon>
+                  </a>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </mat-card>
+  }
+</section>

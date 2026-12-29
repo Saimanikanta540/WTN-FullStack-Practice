@@ -1,0 +1,126 @@
+<section class="main-stack" data-testid="reactive-form-page">
+  <div class="d32-tabs" aria-label="Form approach navigation">
+    <a routerLink="/forms/template-driven" routerLinkActive="d32-tab--active" class="d32-tab">Template-Driven Form</a>
+    <a routerLink="/forms/reactive" routerLinkActive="d32-tab--active" class="d32-tab">Reactive Form</a>
+    <a routerLink="/forms/comparison" routerLinkActive="d32-tab--active" class="d32-tab">Compare Both</a>
+  </div>
+
+  <mat-card class="d33-card">
+    <div class="d27-section-head">
+      <div>
+        <p class="d27-eyebrow">Angular Material · Reactive Forms (FormBuilder)</p>
+        <h2 class="d27-title">Register Student — Reactive Form</h2>
+        <p class="d27-sub">
+          Typed <code>FormGroup</code> using <code>mat-form-field</code>, <code>matInput</code>,
+          <code>mat-select</code>, and <code>mat-error</code> connected to <code>POST /api/students</code>.
+        </p>
+      </div>
+      <button mat-stroked-button type="button" [disabled]="submitting() || departments().length === 0" (click)="loadDemoValues()" data-testid="rf-demo-btn">
+        Load Demo Values
+      </button>
+    </div>
+
+    @if (deptError()) {
+      <div class="d30-alert d30-alert--error" role="alert" style="margin-top: 0.9rem;" data-testid="rf-dept-error">
+        <span>Unable to load departments: {{ deptError() }}</span>
+        <button mat-stroked-button type="button" (click)="loadDepartments()">Retry</button>
+      </div>
+    }
+
+    @if (createdStudent(); as created) {
+      <div class="d30-alert d30-alert--success" role="status" style="margin-top: 0.9rem;" data-testid="rf-success">
+        <div>
+          <strong>Student registered via Reactive Form!</strong>
+          ID: <strong class="d29-mono" data-testid="rf-created-id">#{{ created.studentId }}</strong> · {{ created.studentName }}
+        </div>
+        <div class="d27-btn-row">
+          <a mat-flat-button class="d33-btn-primary" [routerLink]="['/students', created.studentId]">View Student</a>
+          <button mat-stroked-button type="button" (click)="resetForm()">Register Another</button>
+        </div>
+      </div>
+    }
+
+    @if (apiError()) {
+      <div class="d30-alert d30-alert--error" role="alert" style="margin-top: 0.9rem;" data-testid="rf-api-error">
+        {{ apiError() }}
+      </div>
+    }
+
+    <form [formGroup]="studentForm" (ngSubmit)="onSubmit()" novalidate style="margin-top: 1.15rem;" data-testid="rf-form">
+      <div class="d33-form-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Student Name</mat-label>
+          <input matInput formControlName="studentName" required data-testid="rf-input-name" />
+          <mat-hint>Minimum 3 letters</mat-hint>
+          @if (studentForm.controls.studentName.hasError('required')) {
+            <mat-error data-testid="rf-err-name-required">Student name is required.</mat-error>
+          } @else if (studentForm.controls.studentName.hasError('minlength')) {
+            <mat-error data-testid="rf-err-name-minlength">Student name must contain at least 3 characters.</mat-error>
+          } @else if (studentForm.controls.studentName.hasError('pattern')) {
+            <mat-error data-testid="rf-err-name-pattern">Enter a valid student name.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Department</mat-label>
+          <mat-select formControlName="departmentId" required data-testid="rf-select-dept">
+            @for (dept of departments(); track dept.departmentId) {
+              <mat-option [value]="dept.departmentId">{{ dept.departmentName }}</mat-option>
+            }
+          </mat-select>
+          <mat-hint>{{ loadingDepartments() ? 'Loading from /departments…' : 'Loaded from MySQL' }}</mat-hint>
+          @if (studentForm.controls.departmentId.hasError('required')) {
+            <mat-error data-testid="rf-err-dept-required">Please select a department.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email Address</mat-label>
+          <input matInput type="email" formControlName="email" required data-testid="rf-input-email" />
+          @if (studentForm.controls.email.hasError('required')) {
+            <mat-error data-testid="rf-err-email-required">Email is required.</mat-error>
+          } @else if (studentForm.controls.email.hasError('email')) {
+            <mat-error data-testid="rf-err-email-format">Enter a valid email address.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Marks (0–100)</mat-label>
+          <input matInput type="number" min="0" max="100" step="any" formControlName="marks" required data-testid="rf-input-marks" />
+          <mat-hint>0 to 100 inclusive</mat-hint>
+          @if (studentForm.controls.marks.hasError('required')) {
+            <mat-error data-testid="rf-err-marks-required">Marks are required.</mat-error>
+          } @else if (studentForm.controls.marks.hasError('min')) {
+            <mat-error data-testid="rf-err-marks-min">Marks cannot be below 0.</mat-error>
+          } @else if (studentForm.controls.marks.hasError('max')) {
+            <mat-error data-testid="rf-err-marks-max">Marks cannot exceed 100.</mat-error>
+          }
+        </mat-form-field>
+      </div>
+
+      <div class="d27-btn-row" style="margin-top: 1.25rem;">
+        <button
+          mat-flat-button
+          class="d33-btn-primary"
+          type="submit"
+          [disabled]="submitting() || loadingDepartments() || departments().length === 0"
+          data-testid="rf-submit-btn">
+          {{ submitting() ? 'Registering…' : 'Register Student' }}
+        </button>
+        <button mat-stroked-button type="button" [disabled]="submitting()" (click)="resetForm()" data-testid="rf-reset-btn">
+          Reset Form
+        </button>
+        <button mat-stroked-button type="button" [disabled]="submitting()" (click)="cancel()" data-testid="rf-cancel-btn">
+          Cancel
+        </button>
+      </div>
+    </form>
+
+    <div class="d32-status-grid" data-testid="rf-status-panel">
+      <div class="d32-status-chip"><span class="d27-stat-label">Validation Status</span><strong data-testid="rf-status-value">{{ formStatus() }}</strong></div>
+      <div class="d32-status-chip"><span class="d27-stat-label">Pristine / Dirty</span><strong>{{ studentForm.pristine ? 'Pristine' : 'Dirty' }}</strong></div>
+      <div class="d32-status-chip"><span class="d27-stat-label">Touched</span><strong>{{ studentForm.touched ? 'Touched' : 'Untouched' }}</strong></div>
+      <div class="d32-status-chip"><span class="d27-stat-label">valueChanges</span><strong class="d29-mono">{{ valueChangeCount() }}</strong></div>
+    </div>
+  </mat-card>
+</section>

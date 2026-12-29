@@ -1,0 +1,273 @@
+<section class="profile-page" aria-label="Student Profile via Constructor Injection" data-testid="student-component">
+  <article class="d27-card profile-hero-card" data-testid="profile-overview-card">
+    <div class="profile-top">
+      <div class="profile-identity">
+        <img
+          [src]="profileImage"
+          [alt]="student.studentName"
+          class="profile-avatar"
+          width="76"
+          height="76"
+          data-testid="student-avatar"
+        />
+        <div>
+          <p class="d27-eyebrow">
+            Refactored StudentComponent · Constructor Injection
+            <span class="d30-instance-id" style="margin-left: 0.4rem;" data-testid="student-service-id">
+              {{ studentService.instanceId }}
+            </span>
+          </p>
+          <h2 class="profile-name" data-testid="profile-name">{{ student.studentName }}</h2>
+          <p class="profile-sub">
+            ID: <strong data-testid="profile-id">{{ student.studentId }}</strong> ·
+            Department: <strong data-testid="profile-dept">{{ student.department }}</strong>
+          </p>
+          <p class="profile-email" data-testid="profile-email">{{ student.email }}</p>
+        </div>
+      </div>
+
+      <div class="profile-status-col">
+        <span
+          class="status-badge"
+          [class.status-badge--active]="student.active"
+          [class.status-badge--inactive]="!student.active"
+          data-testid="profile-status-badge"
+        >
+          {{ activeLabel }}
+        </span>
+        <button
+          type="button"
+          class="d27-btn d27-btn--primary"
+          [disabled]="!student.active || !hasStudent"
+          [title]="actionButtonTitle"
+          (click)="viewAcademicDetails()"
+          data-testid="view-academic-btn"
+        >
+          View Academic Details
+        </button>
+      </div>
+    </div>
+
+    @if (actionMessage) {
+      <div class="confirm-banner" role="status" data-testid="action-message">
+        {{ actionMessage }}
+      </div>
+    }
+  </article>
+
+  @if (showAcademicDetails) {
+    <article class="d27-card academic-card" data-testid="academic-details-card">
+      <div class="card-header-row">
+        <div>
+          <h3 class="card-title">Academic Performance</h3>
+          <p class="card-subtitle">Reads directly from shared <code>StudentService</code> (pass threshold: {{ passThreshold }})</p>
+        </div>
+        <span
+          class="result-pill"
+          [class.result-pill--pass]="isMarksValid && student.marks >= passThreshold"
+          [class.result-pill--fail]="isMarksValid && student.marks < passThreshold"
+          [class.result-pill--invalid]="!isMarksValid"
+          data-testid="academic-result-pill"
+        >
+          {{ resultStatus }}
+        </span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="d27-stat stat-compact">
+          <span class="d27-stat-label">Marks</span>
+          <span class="stat-value" data-testid="academic-marks">
+            {{ isMarksValid ? student.marks + ' / 100' : 'Invalid' }}
+          </span>
+        </div>
+        <div class="d27-stat stat-compact">
+          <span class="d27-stat-label">Grade</span>
+          <span class="stat-value" data-testid="academic-grade">{{ grade }}</span>
+        </div>
+        <div class="d27-stat stat-compact">
+          <span class="d27-stat-label">Result</span>
+          <span class="stat-value" data-testid="academic-result">{{ resultStatus }}</span>
+        </div>
+        <div class="d27-stat stat-compact">
+          <span class="d27-stat-label">Service Count</span>
+          <span class="stat-value" data-testid="profile-service-count">{{ studentService.totalStudents() }}</span>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-labels">
+          <span>Marks Progress Bar</span>
+          <span>{{ isMarksValid ? student.marks + '%' : 'Invalid range' }}</span>
+        </div>
+        <progress
+          class="marks-progress"
+          [value]="safeProgressValue"
+          max="100"
+          data-testid="marks-progress"
+        ></progress>
+      </div>
+    </article>
+  } @else {
+    <div class="hidden-banner" data-testid="academic-hidden-banner">
+      Academic details are currently hidden. Click <strong>Show Academic Details</strong> below to reveal them.
+    </div>
+  }
+
+  <div class="two-col-grid">
+    <article class="d27-card" data-testid="two-way-binding-card">
+      <div class="card-header-row">
+        <div>
+          <p class="d27-syntax">Service-Backed Two-Way Editing</p>
+          <h3 class="card-title">Edit Shared Selected Student</h3>
+          <p class="card-subtitle">Edits call <code>studentService.updateStudent()</code> and sync everywhere instantly.</p>
+        </div>
+        <button
+          type="button"
+          class="d27-btn d27-btn--outline"
+          (click)="resetProfile()"
+          data-testid="reset-profile-btn"
+        >
+          Reset Profile
+        </button>
+      </div>
+
+      <form class="editor-form" (ngSubmit)="$event.preventDefault()" novalidate>
+        <div class="field-group">
+          <label for="edit-name">Student Name</label>
+          <input
+            id="edit-name"
+            name="studentName"
+            type="text"
+            class="field-input"
+            [ngModel]="student.studentName"
+            (ngModelChange)="updateName($event)"
+            data-testid="input-name"
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="edit-email">Email Address</label>
+          <input
+            id="edit-email"
+            name="email"
+            type="email"
+            class="field-input"
+            [ngModel]="student.email"
+            (ngModelChange)="updateEmail($event)"
+            data-testid="input-email"
+          />
+        </div>
+
+        <div class="form-row-two">
+          <div class="field-group">
+            <label for="edit-dept">Department</label>
+            <select
+              id="edit-dept"
+              name="department"
+              class="field-input"
+              [ngModel]="student.department"
+              (ngModelChange)="updateDepartment($event)"
+              data-testid="select-department"
+            >
+              @for (dept of departments; track dept) {
+                <option [value]="dept">{{ dept }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="edit-marks">Marks (0–100)</label>
+            <input
+              id="edit-marks"
+              name="marks"
+              type="number"
+              min="0"
+              max="100"
+              step="any"
+              class="field-input"
+              [class.field-input--error]="!!serviceError"
+              [ngModel]="student.marks"
+              (ngModelChange)="updateMarks($event)"
+              data-testid="input-marks"
+            />
+          </div>
+        </div>
+
+        @if (serviceError) {
+          <p class="field-error" role="alert" data-testid="marks-error">
+            {{ serviceError }}
+          </p>
+        }
+
+        <label class="checkbox-row" for="edit-active">
+          <input
+            id="edit-active"
+            name="active"
+            type="checkbox"
+            [ngModel]="student.active"
+            (ngModelChange)="updateActive($event)"
+            data-testid="checkbox-active"
+          />
+          <span>Active Student (persisted in shared <code>StudentService</code>)</span>
+        </label>
+      </form>
+    </article>
+
+    <article class="d27-card" data-testid="event-binding-card">
+      <p class="d27-syntax">(event) — Event Binding</p>
+      <h3 class="card-title">Event Handling Controls</h3>
+      <p class="card-subtitle">Demonstrates <code>(click)</code>, <code>(input)</code>, and <code>(change)</code> alongside service DI.</p>
+
+      <div class="counter-box">
+        <div>
+          <span class="d27-stat-label">Click Counter</span>
+          <p class="counter-value" data-testid="counter-value">{{ clickCounter }}</p>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="d27-btn d27-btn--primary" (click)="incrementCounter()" data-testid="increment-btn">
+            Increment
+          </button>
+          <button type="button" class="d27-btn d27-btn--outline" (click)="resetCounter()" data-testid="reset-counter-btn">
+            Reset Counter
+          </button>
+        </div>
+      </div>
+
+      <div class="btn-group action-row">
+        <button type="button" class="d27-btn d27-btn--accent" (click)="toggleStatus()" data-testid="toggle-status-btn">
+          Toggle Status ({{ activeLabel }})
+        </button>
+        <button type="button" class="d27-btn d27-btn--outline" (click)="toggleAcademicDetails()" data-testid="toggle-details-btn">
+          {{ showAcademicDetails ? 'Hide' : 'Show' }} Academic Details
+        </button>
+      </div>
+
+      <div class="field-group input-demo-group">
+        <label for="event-input-demo">Live <code>(input)</code> Event Probe</label>
+        <input
+          id="event-input-demo"
+          type="text"
+          class="field-input"
+          placeholder="Type to fire (input) event..."
+          (input)="onInputChange($event)"
+          data-testid="event-input-probe"
+        />
+      </div>
+
+      <dl class="event-log">
+        <div>
+          <dt>Latest (input) event</dt>
+          <dd data-testid="latest-input-event">{{ latestInputEvent }}</dd>
+        </div>
+        <div>
+          <dt>Latest department (change) event</dt>
+          <dd data-testid="latest-dept-event">{{ latestDepartmentEvent }}</dd>
+        </div>
+        <div>
+          <dt>Last action</dt>
+          <dd data-testid="last-action">{{ lastAction }}</dd>
+        </div>
+      </dl>
+    </article>
+  </div>
+</section>
